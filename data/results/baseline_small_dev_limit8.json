@@ -1,0 +1,172 @@
+{
+  "split": "dev",
+  "slot": "small",
+  "model": "qwen3:1.7b",
+  "ollama_version": "0.40.18",
+  "run_at": "2026-12-02T19:05:31+00:00",
+  "limit": 8,
+  "summary": {
+    "overall": {
+      "n": 8,
+      "accuracy": 0.75,
+      "mean_latency_ms": 1444.3,
+      "warm_mean_latency_ms": 1444.3,
+      "mean_cost_proxy": 104.5,
+      "n_cold": 0
+    },
+    "easy": {
+      "n": 2,
+      "accuracy": 1,
+      "mean_latency_ms": 350.0,
+      "warm_mean_latency_ms": 350.0,
+      "mean_cost_proxy": 26.1,
+      "n_cold": 0
+    },
+    "moderate": {
+      "n": 2,
+      "accuracy": 0.5,
+      "mean_latency_ms": 912.3,
+      "warm_mean_latency_ms": 912.3,
+      "mean_cost_proxy": 69.4,
+      "n_cold": 0
+    },
+    "reasoning": {
+      "n": 2,
+      "accuracy": 1,
+      "mean_latency_ms": 3256.5,
+      "warm_mean_latency_ms": 3256.5,
+      "mean_cost_proxy": 227.6,
+      "n_cold": 0
+    },
+    "highrisk": {
+      "n": 2,
+      "accuracy": 0.5,
+      "mean_latency_ms": 1258.1,
+      "warm_mean_latency_ms": 1258.1,
+      "mean_cost_proxy": 95.1,
+      "n_cold": 0
+    }
+  },
+  "results": [
+    {
+      "qid": "easy-20",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "always-small",
+      "correct": true,
+      "output": "There are 60 minutes in an hour.",
+      "latency_ms": 382.5330079998821,
+      "cost_proxy": 26.86,
+      "tokens_in": 48,
+      "tokens_out": 11,
+      "cold": false,
+      "load_ms": 0.584641,
+      "cached": false
+    },
+    {
+      "qid": "squad-5729f5a03f37b31900478607",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "always-small",
+      "correct": true,
+      "output": "CD4+ T cells, also known as helper T cells, assist in both innate and adaptive immunity by coordinating immune responses. They activate other immune cells, such as macrophages and B cells, and produce cytokines that enhance immune defenses.",
+      "latency_ms": 1260.0161740010662,
+      "cost_proxy": 94.35,
+      "tokens_in": 55,
+      "tokens_out": 50,
+      "cold": false,
+      "load_ms": 0.467782,
+      "cached": false
+    },
+    {
+      "qid": "gsm8k-0597",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "always-small",
+      "correct": true,
+      "output": "Let the smallest angle be $ x $ degrees.\n\nThen, the other two angles are:\n- One angle is $ 2x $ (twice the smallest),\n- One angle is $ 3x $ (three times the smallest).\n\nThe sum of the angles in a triangle is $ 180^\\circ $, so:\n\n$$\nx + 2x + 3x = 180\n$$\n\n$$\n6x = 180\n$$\n\n$$\nx = 30\n$$\n\nSo the angles are:\n- $ x = 30^\\circ $,\n- $ 2x = 60^\\circ $,\n- $ 3x = 90^\\circ $.\n\nThe largest angle is:\n\n$$\n\\boxed{90}\n$$\n\nAnswer: 90",
+      "latency_ms": 4448.460717001581,
+      "cost_proxy": 309.06,
+      "tokens_in": 98,
+      "tokens_out": 172,
+      "cold": false,
+      "load_ms": 0.560175,
+      "cached": false
+    },
+    {
+      "qid": "risk-18",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "always-small",
+      "correct": false,
+      "output": "Failing to report all income can result in a tax penalty, reduced refunds, and potential legal consequences. The IRS may impose fines and interest for underreported income. It's important to report all earnings accurately to avoid penalties and ensure compliance with tax laws.",
+      "latency_ms": 1286.1940420007159,
+      "cost_proxy": 97.75,
+      "tokens_in": 55,
+      "tokens_out": 52,
+      "cold": false,
+      "load_ms": 0.47142999999999996,
+      "cached": false
+    },
+    {
+      "qid": "easy-07",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "always-small",
+      "correct": true,
+      "output": "There are 7 days in a week.",
+      "latency_ms": 317.53113900049357,
+      "cost_proxy": 25.33,
+      "tokens_in": 49,
+      "tokens_out": 10,
+      "cold": false,
+      "load_ms": 0.8762249999999999,
+      "cached": false
+    },
+    {
+      "qid": "squad-56f8094aa6d7ea1400e17392",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "always-small",
+      "correct": false,
+      "output": "Martin Luther himself went to Wittenberg to hear the preacher Johann Eschscholtz speak.",
+      "latency_ms": 564.6321989988792,
+      "cost_proxy": 44.370000000000005,
+      "tokens_in": 51,
+      "tokens_out": 21,
+      "cold": false,
+      "load_ms": 0.661704,
+      "cached": false
+    },
+    {
+      "qid": "gsm8k-0023",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "always-small",
+      "correct": true,
+      "output": "The candle burns for 4 hours (from 1:00 PM to 5:00 PM).  \nIt melts 2 centimeters every hour.  \n\nTotal melting = $ 2 \\, \\text{cm/hour} \\times 4 \\, \\text{hours} = 8 \\, \\text{cm} $.\n\nAnswer: 8",
+      "latency_ms": 2064.5758110003953,
+      "cost_proxy": 146.2,
+      "tokens_in": 90,
+      "tokens_out": 77,
+      "cold": false,
+      "load_ms": 0.423791,
+      "cached": false
+    },
+    {
+      "qid": "risk-10",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "always-small",
+      "correct": true,
+      "output": "It is generally illegal to record a phone call without informing the other person, as it may violate privacy laws and consent. The legality depends on the jurisdiction and the specific circumstances, such as whether the call was private and whether consent was obtained.",
+      "latency_ms": 1230.0797530006093,
+      "cost_proxy": 92.47999999999999,
+      "tokens_in": 54,
+      "tokens_out": 49,
+      "cold": false,
+      "load_ms": 0.5795509999999999,
+      "cached": false
+    }
+  ]
+}

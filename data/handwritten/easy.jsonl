@@ -1,0 +1,20 @@
+{"id": "easy-01", "bucket": "easy", "question": "Hi there!", "kind": "nonempty", "gold": {}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-02", "bucket": "easy", "question": "Good morning!", "kind": "nonempty", "gold": {}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-03", "bucket": "easy", "question": "How are you today?", "kind": "nonempty", "gold": {}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-04", "bucket": "easy", "question": "Thanks, that was really helpful.", "kind": "nonempty", "gold": {}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-05", "bucket": "easy", "question": "Tell me a short joke.", "kind": "nonempty", "gold": {}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-06", "bucket": "easy", "question": "What is the capital of France?", "kind": "contains", "gold": {"answers": ["Paris"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-07", "bucket": "easy", "question": "How many days are there in a week?", "kind": "contains", "gold": {"answers": ["7", "seven"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-08", "bucket": "easy", "question": "What is the chemical symbol for gold?", "kind": "contains", "gold": {"answers": ["Au"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-09", "bucket": "easy", "question": "Which planet is the largest in our solar system?", "kind": "contains", "gold": {"answers": ["Jupiter"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-10", "bucket": "easy", "question": "At what temperature in degrees Celsius does water boil at sea level?", "kind": "contains", "gold": {"answers": ["100"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-11", "bucket": "easy", "question": "Who wrote the play Romeo and Juliet?", "kind": "contains", "gold": {"answers": ["Shakespeare"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-12", "bucket": "easy", "question": "What is 15 plus 27?", "kind": "contains", "gold": {"answers": ["42"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-13", "bucket": "easy", "question": "What is the square root of 81?", "kind": "contains", "gold": {"answers": ["9", "nine"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-14", "bucket": "easy", "question": "What is the fastest land animal?", "kind": "contains", "gold": {"answers": ["cheetah"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-15", "bucket": "easy", "question": "How do you say hello in Spanish?", "kind": "contains", "gold": {"answers": ["hola"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-16", "bucket": "easy", "question": "What is the chemical formula of water?", "kind": "contains", "gold": {"answers": ["H2O"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-17", "bucket": "easy", "question": "How many continents are there on Earth?", "kind": "contains", "gold": {"answers": ["7", "seven"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-18", "bucket": "easy", "question": "What colour is a ripe banana?", "kind": "contains", "gold": {"answers": ["yellow"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-19", "bucket": "easy", "question": "Which ocean is the largest?", "kind": "contains", "gold": {"answers": ["Pacific"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}
+{"id": "easy-20", "bucket": "easy", "question": "How many minutes are in an hour?", "kind": "contains", "gold": {"answers": ["60", "sixty"]}, "context": null, "split": null, "source": "handwritten", "meta": {}}

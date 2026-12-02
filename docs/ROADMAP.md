@@ -43,7 +43,7 @@ Escalate (upgrade tier / add retrieval / add verification)  OR  Terminate (retur
 ```
 
 ### Why tiered and not planner-only
-- A planner LLM call on every query adds roughly 100-300 ms and cost, which can exceed the savings on trivial queries.
+- A planner LLM call on every query is expensive on this hardware: the CPU `small` slot generates about 43 tok/s (measured), so even a ~60-token JSON plan costs about 2 s including prompt processing. (An earlier estimate of 100-300 ms was wrong.) That exceeds the savings on trivial queries, so Tier 1 must resolve most queries and the plan schema must stay very compact.
 - Small models tend to underestimate difficulty. Under-routing (hard query sent down the cheap path) is the costly error.
 - Free-form plans are fragile. A schema plus a deterministic compiler means a bad plan cannot crash the executor.
 - The planner does not have to be right. The confidence/escalation loop is the safety net for its mistakes.
@@ -224,6 +224,23 @@ runtime:
 - **If swap overhead makes results messy**, fall back to two LLM tiers (small on CPU, large on GPU) and keep medium as a stretch.
 - **Logprobs:** check whether your Ollama version exposes them. If not, use llama-cpp-python for the models that need them, or lean on self-consistency + verifier agreement + retrieval similarity.
 
+### 3.8 Measured on the dev machine (Phase 0, Ollama 0.40.18, plugged in)
+
+| Slot | Model | Device | tok/s | Median, ~128 tokens |
+|---|---|---|---|---|
+| small | qwen3:1.7b | CPU | 43 | 2.4 s |
+| medium | qwen3:4b | GPU (100%) | 49 | 2.6 s |
+| large | qwen3:8b | GPU (73%, partial CPU offload) | 19 | 4.7 s |
+
+Medium <-> large swap: 2.9 s warm, 3.2 s first. Cold load of the 8B from disk: 5.7 s. Logprobs are exposed by this Ollama version.
+
+Consequences:
+- **Small and medium run at nearly the same speed.** Routing between them changes the cost proxy (compute) but barely changes wall-clock latency. Report both honestly. Wall-clock wins come from avoiding the large model and its swap.
+- **Tier 2 is expensive (about 2 s).** See section 2. Most queries must be resolved by Tier 1.
+- **Medium-tier gate (b), "swap under about half of a large-model answer":** 2.9 s against a 4.7 s answer of ~128 tokens is 0.62, but against a 256-token answer (about 13 s) it is about 0.22. Decide on the dev set's mean large-answer latency, with the rule as written.
+- **Server settings are part of the experiment.** `OLLAMA_FLASH_ATTENTION` and `OLLAMA_KV_CACHE_TYPE` change outputs and speed but are not in the response-cache key. Fix them before caching baselines and record them with the results.
+- **Measure and evaluate plugged in.** On battery the CPU was about 25-30% slower.
+
 ---
 
 ## 4. Phased roadmap (4 days)
@@ -252,15 +269,15 @@ Rough effort allocation. Classes will eat time, so each phase has a definition o
 
 ### Phase 1: Benchmark and baselines (Day 1)
 Do this before any routing logic.
-- Build an eval set of about 80-100 queries in 4 buckets:
+- Build an eval set of about 90 queries in 4 buckets (20 easy and 20 high-risk hand-written, 25 GSM8K, 25 SQuAD; `scripts/build_eval_set.py`; scoring is deterministic: numeric match, whole-word containment, regex rubrics for high-risk):
   - easy (chitchat, simple facts)
   - moderate (needs retrieval over the local corpus)
   - reasoning/math (needs tool or large model)
   - high-risk (medical, legal, financial, ambiguous; about 20 hand-written)
 - Label each with a ground-truth answer or a rubric. Prefer pre-labeled public datasets for most items; hand-write only the ~20 high-risk prompts.
-- Also assemble a separate bucket-labeled query set (no answers needed) for training the Tier-1 classifier, so the small dev split is not the only training data.
+- The separate bucket-labeled query set for training the Tier-1 classifier (no answers needed) is assembled at the start of Phase 3, from the unused GSM8K/SQuAD questions plus extra hand-written easy and high-risk prompts, so the small dev split is not the only training data.
 - **Split into dev (calibration) and test (final report).** Never tune on test.
-- Implement fixed baselines: always-small, always-medium, always-large, always-full (retrieval + large + verifier). Always-medium is required, because the medium-tier decision depends on it.
+- Implement fixed baselines: always-small, always-medium, always-large (closed-book) in Phase 1. Always-full (retrieval + large + verifier) needs the Phase 2 retriever and verifier, so it is added on Day 2. Always-medium is required, because the medium-tier decision depends on it.
 - Write the scorer (accuracy, cost proxy, latency) and cache all baseline outputs.
 
 **Done when:** baseline accuracy/cost/latency table exists on dev and test.

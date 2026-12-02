@@ -52,7 +52,7 @@ slots:
   large:                     # hard queries; GPU, one heavy model at a time
     name: qwen3:8b
     device: gpu
-    ctx: 4096
+    ctx: 2048
     max_new_tokens: 256
     size_weight: 8.0
     keep_alive: 5m

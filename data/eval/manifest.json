@@ -1,0 +1,23 @@
+{
+  "seed": 13,
+  "counts": {
+    "dev": {
+      "easy": 10,
+      "moderate": 12,
+      "reasoning": 12,
+      "highrisk": 10
+    },
+    "test": {
+      "easy": 10,
+      "moderate": 13,
+      "reasoning": 13,
+      "highrisk": 10
+    }
+  },
+  "n_passages": 275,
+  "sources": {
+    "reasoning": "GSM8K test (MIT)",
+    "moderate": "SQuAD v1.1 dev (CC BY-SA 4.0)",
+    "easy+highrisk": "hand-written (data/handwritten)"
+  }
+}

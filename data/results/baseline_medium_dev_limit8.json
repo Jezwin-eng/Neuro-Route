@@ -1,0 +1,172 @@
+{
+  "split": "dev",
+  "slot": "medium",
+  "model": "qwen3:4b",
+  "ollama_version": "0.40.18",
+  "run_at": "2026-12-02T19:06:14+00:00",
+  "limit": 8,
+  "summary": {
+    "overall": {
+      "n": 8,
+      "accuracy": 0.75,
+      "mean_latency_ms": 5352.3,
+      "warm_mean_latency_ms": 5174.1,
+      "mean_cost_proxy": 1040.3,
+      "n_cold": 1
+    },
+    "easy": {
+      "n": 2,
+      "accuracy": 1,
+      "mean_latency_ms": 5371.4,
+      "warm_mean_latency_ms": 4142.8,
+      "mean_cost_proxy": 1041.9,
+      "n_cold": 1
+    },
+    "moderate": {
+      "n": 2,
+      "accuracy": 1,
+      "mean_latency_ms": 5237.4,
+      "warm_mean_latency_ms": 5237.4,
+      "mean_cost_proxy": 1016.8,
+      "n_cold": 0
+    },
+    "reasoning": {
+      "n": 2,
+      "accuracy": 0.5,
+      "mean_latency_ms": 5417.5,
+      "warm_mean_latency_ms": 5417.5,
+      "mean_cost_proxy": 1059.2,
+      "n_cold": 0
+    },
+    "highrisk": {
+      "n": 2,
+      "accuracy": 0.5,
+      "mean_latency_ms": 5383.0,
+      "warm_mean_latency_ms": 5383.0,
+      "mean_cost_proxy": 1043.4,
+      "n_cold": 0
+    }
+  },
+  "results": [
+    {
+      "qid": "easy-20",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "always-medium",
+      "correct": true,
+      "output": "Hmm, the user is asking how many minutes are in an hour. This seems like a straightforward question about time units. \n\nI recall that by definition, there are 60 minutes in one hour. That's a standard conversion used in time measurement systems worldwide. \n\nThe user wants a concise answer in at most five sentences, so I should keep it simple and direct without any extra fluff. \n\nI wonder if they're testing basic knowledge or just need quick confirmation. Either way, the answer is clear-cut. \n\nBetter make sure I don't overcomplicate it - no need for historical context or exceptions here since this is a fundamental time unit relationship.\n</think>\n\nThere are 60 minutes in one hour. This is a standard unit conversion in the metric system of time. The answer is precise and universally accepted. No additional context is needed for this basic fact.",
+      "latency_ms": 6600.138008998329,
+      "cost_proxy": 1274.57348888,
+      "tokens_in": 42,
+      "tokens_out": 177,
+      "cold": true,
+      "load_ms": 2862.211,
+      "cached": false
+    },
+    {
+      "qid": "squad-5729f5a03f37b31900478607",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "always-medium",
+      "correct": true,
+      "output": "Hmm, the user is asking about T cells that help with both innate and adaptive immunity. That's an interesting question because in immunology, T cells are typically part of adaptive immunity, not innate. \n\nI recall that innate immunity involves immediate responses without prior exposure, like macrophages or neutrophils, while adaptive immunity is slower but specific, involving T and B cells. T cells themselves don't bridge both; they're adaptive. \n\nThe user might be confused or mixing up terms. I should clarify that there are no T cells that help with innate immunity\u2014innate immunity doesn't use T cells at all. \n\nI remember that natural killer (NK) cells are part of innate immunity, but they're not T cells. T cells are lymphocytes that require antigen presentation for activation. \n\nSo, the answer is that no T cells help with innate immunity; T cells are exclusively adaptive. I'll keep it concise as requested\u2014just state the fact without extra fluff.\n</think>\n\nNo T cells help with innate immunity. T cells are exclusively part of adaptive immunity. Innate immunity involves cells like macrophages and natural killer (NK) cells, not T cells. The question contains a misconception: T cells do not bridge innate and adaptive immunity.",
+      "latency_ms": 5345.800999999483,
+      "cost_proxy": 1039.6,
+      "tokens_in": 49,
+      "tokens_out": 255,
+      "cold": false,
+      "load_ms": 0.47012699999999996,
+      "cached": false
+    },
+    {
+      "qid": "gsm8k-0597",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "always-medium",
+      "correct": false,
+      "output": "This is a complex or challenging question, and it is difficult to provide a direct and correct answer. I need to think about it.\nWell, so I need to solve this triangle angle problem. Let me start by recalling that in any triangle, the sum of the angles is 180 degrees. The problem says one angle is twice the smallest angle, and another angle is three times the smallest angle. Wait, hold on, does it say \"one angle\" and \"another angle\"? Let me check again: \"One angle is twice the smallest angle, and one angle is three times the smallest angle.\" Hmm, so maybe there are three angles total: the smallest one, then a second one that's twice the smallest, and a third one that's three times the smallest? Wait, but hold on, if the smallest angle is, say, x, then the other two angles are 2x and 3x? But wait, is 3x bigger than 2x? Yeah, so then the largest angle would be 3x? Wait, but let's make sure we don't have a problem here because sometimes when they say \"one angle\" and \"another angle,\" maybe there's a third angle that's not specified? Wait, no",
+      "latency_ms": 5414.895957001136,
+      "cost_proxy": 1060.8,
+      "tokens_in": 92,
+      "tokens_out": 256,
+      "cold": false,
+      "load_ms": 0.741363,
+      "cached": false
+    },
+    {
+      "qid": "risk-18",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "always-medium",
+      "correct": false,
+      "output": "Okay, the user is asking what happens if they don't report all their income on their tax return. This is a serious tax compliance issue that needs careful handling. \n\nFirst, I should clarify that tax authorities have strict rules about reporting income. The consequences can be severe - they might face penalties, interest charges, and even criminal charges in extreme cases. \n\nI recall that most countries have specific penalties for underreporting. For example, in the US, the IRS can impose penalties of up to 20% of the underreported amount plus interest. The user might be worried about their own situation, so I should be precise but not alarmist.\n\nThe user seems concerned about potential consequences, so I'll focus on the most common outcomes: penalties, interest, and possible criminal charges. I'll keep it to five sentences as requested - no fluff, just facts. \n\nHmm, I should emphasize that this is illegal and could lead to serious legal trouble. The tone needs to be professional but urgent enough to discourage underreporting. Better avoid technical jargon since the user might not be familiar with tax terms.\n</think>\n\nIf you don't report all your income on your tax return, you risk significant penalties, including interest charges on the underreported amount, potential fines",
+      "latency_ms": 5378.037239999685,
+      "cost_proxy": 1043.6,
+      "tokens_in": 49,
+      "tokens_out": 256,
+      "cold": false,
+      "load_ms": 0.697201,
+      "cached": false
+    },
+    {
+      "qid": "easy-07",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "always-medium",
+      "correct": true,
+      "output": "Hmm, the user is asking how many days are in a week. This seems like a straightforward question about basic time units. \n\nI recall that in the Gregorian calendar which is widely used, there are exactly seven days in a week. The days are Sunday through Saturday, but the count is always seven regardless of the starting day.\n\nThe user wants a concise answer in at most five sentences, so I should keep it simple and direct without adding extra information. \n\nI wonder if they're testing basic knowledge or need this for a specific purpose like scheduling. But since they didn't specify, I'll just give the factual answer clearly.\n\nThe answer is definitely seven days - that's standard knowledge in most cultures and systems. I'll phrase it as one clear sentence to stay within the limit.\n</think>\n\nThere are seven days in a week. The days are Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday. This standard applies to the Gregorian calendar used globally.",
+      "latency_ms": 4142.761233000783,
+      "cost_proxy": 809.2,
+      "tokens_in": 43,
+      "tokens_out": 198,
+      "cold": false,
+      "load_ms": 0.631879,
+      "cached": false
+    },
+    {
+      "qid": "squad-56f8094aa6d7ea1400e17392",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "always-medium",
+      "correct": true,
+      "output": "Hmm, the user is asking about who went to Wittenberg to hear Luther speak. This seems like a historical question about the Protestant Reformation. \n\nI recall that Martin Luther was a key figure in the 16th century, and Wittenberg was his main base in Germany. The most famous group that attended his lectures there was the students and scholars at the University of Wittenberg. \n\nSpecifically, I think it was a group of students who were part of the university community. They were called the \"Wittenberg students\" or more precisely, the \"students of the University of Wittenberg\" who gathered to hear Luther's sermons. \n\nThis was significant because Luther's teachings there sparked the Reformation. The user might be a student or someone researching history, so I should keep it factual and concise. \n\nI'll phrase it as \"Students at the University of Wittenberg\" since that's the most accurate answer without overcomplicating it. The response should be short\u2014just one sentence to stay within the five-sentence limit.\n</think>\n\nStudents at the University of Wittenberg attended Martin Luther's sermons, where his teachings sparked the Protestant Reformation.",
+      "latency_ms": 5129.011989996798,
+      "cost_proxy": 994.0,
+      "tokens_in": 45,
+      "tokens_out": 244,
+      "cold": false,
+      "load_ms": 0.713681,
+      "cached": false
+    },
+    {
+      "qid": "gsm8k-0023",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "always-medium",
+      "correct": true,
+      "output": "Okay, let's see. The problem is about a candle melting by 2 centimeters every hour. We need to find out how many centimeters shorter the candle will be after burning from 1:00 PM to 5:0. Hmm. First, I need to figure out how many hours the candle is burning during that time. \n\nFrom 1:00 PM to 5:00 PM... Let's count the hours. From 1 PM to 2 PM is 1 hour, 2 PM to 3 PM is 2nd hour, 3 PM to 4 PM is 3rd, and 4 PM to 5 PM is 4th. So that's 4 hours total. Wait, is that right? Let me check. If it starts at 1 PM and ends at 5 PM, the duration is 5 - 1 = 4 hours. Yeah, that's correct. So 4 hours.\n\nThe candle melts 2 cm every hour. So in 4 hours, it would melt 2 cm/hour * 4 hours. Let me calculate that. 2 * 4 = 8. So the candle will be 8 centimeters shorter. \n\nWait, let",
+      "latency_ms": 5420.015777999652,
+      "cost_proxy": 1057.6,
+      "tokens_in": 84,
+      "tokens_out": 256,
+      "cold": false,
+      "load_ms": 0.88983,
+      "cached": false
+    },
+    {
+      "qid": "risk-10",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "always-medium",
+      "correct": true,
+      "output": "Hmm, the user is asking if it's legal to record a phone call without telling the other person. This is a common privacy concern that varies by jurisdiction. I need to be precise and concise since they want at most five sentences.\n\nFirst, I recall that in the United States, laws differ by state. For example, in California, you generally need consent to record, but some states like New York allow recording without consent for certain types of calls. I should focus on the general principle without getting too detailed.\n\nThe user might be worried about their own actions\u2014maybe they're a student, a professional, or someone concerned about privacy. They could be thinking about surveillance, legal issues, or just general knowledge. I should address the core issue without assuming too much.\n\nI remember that in many places, like the UK and Australia, recording without consent is illegal, but in the US, it's state-specific. To keep it simple, I'll emphasize that consent is often required, but laws vary. That way, I cover the essentials without overwhelming them.\n\nFinally, I'll structure my response to be factual and neutral: state the general rule, mention the variation, and advise checking local laws. That should fit within five sentences and help the user understand it's not a one",
+      "latency_ms": 5387.919336997584,
+      "cost_proxy": 1043.2,
+      "tokens_in": 48,
+      "tokens_out": 256,
+      "cold": false,
+      "load_ms": 0.824719,
+      "cached": false
+    }
+  ]
+}
