@@ -1,0 +1,10 @@
+# Phase 0 (current)
+pyyaml>=6
+pytest>=7
+
+# Added as later phases land (kept here so the plan is visible):
+# numpy, scikit-learn        - Tier-1 gate classifier, confidence fusion
+# sentence-transformers      - embedder (MiniLM-class)
+# faiss-cpu                  - retriever index
+# streamlit, matplotlib      - demo UI and result plots
+# pytesseract / openai-whisper (or faster-whisper) - optional modality preprocessors

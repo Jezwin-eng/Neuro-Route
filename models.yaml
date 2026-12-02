@@ -1,0 +1,69 @@
+# NeuroRoute model slots.
+#
+# Models are NOT hard-wired: each slot is a role with constraints. Swap a model by
+# editing `name` and then run:   python -m neuroroute.clients.check_config
+# The checker estimates fit against the `hardware` block below. Estimates are
+# heuristics: always confirm with `nvidia-smi` / `htop` and re-measure
+# (python scripts/measure.py). Measured values live in measurements.json, keyed by
+# model name, so changing a model automatically marks its old measurements stale.
+
+hardware:
+  gpu_vram_gb: 6.0           # RTX 3050
+  usable_vram_gb: 5.2        # leave ~0.8 GB for display/driver/CUDA overhead
+  ram_gb: 16.0
+  ram_budget_gb: 10.0        # OS + Python + CPU models + embeddings + index; rest = page cache
+  q4_gb_per_bparam: 0.58     # Q4 weights GB ~= params(B) * 0.55-0.6
+  kv_allowance_gb: 0.6       # flat KV-cache allowance at ctx<=4096 (heuristic, verify)
+  heavy_gpu_model_gb: 3.0    # above this, only one such model can be resident at a time
+  cpu_max_params_b: 2.0      # CPU slot should stay <= ~2B Q4 for usable token speed
+  large_max_ctx: 4096
+
+runtime:
+  ollama_url: http://localhost:11434
+  request_timeout_s: 600
+  temperature: 0.0           # deterministic -> cacheable baselines
+  seed: 42
+  cold_load_threshold_ms: 250  # load_duration above this counts as a (re)load / swap
+  cost_w_in: 0.1             # prefill tokens are cheaper than generated tokens
+  cost_w_out: 1.0
+  cache_path: data/cache/responses.sqlite   # relative to the repo root
+  trace_dir: runs
+
+# Slot fields: name (ollama tag), device (cpu|gpu), ctx, max_new_tokens,
+# size_weight (approx params in billions), keep_alive, think (null = don't send;
+# false = disable thinking mode on models that support it).
+slots:
+  small:                     # Tier-2 planner + easy answers; CPU, always resident
+    name: qwen3:1.7b
+    device: cpu              # forced with num_gpu: 0
+    ctx: 4096
+    max_new_tokens: 256
+    size_weight: 1.7
+    keep_alive: -1
+    think: false
+  medium:                    # moderate queries; GPU
+    name: qwen3:4b
+    device: gpu
+    ctx: 4096
+    max_new_tokens: 256
+    size_weight: 4.0
+    keep_alive: 5m
+    think: false
+  large:                     # hard queries; GPU, one heavy model at a time
+    name: qwen3:8b
+    device: gpu
+    ctx: 4096
+    max_new_tokens: 256
+    size_weight: 8.0
+    keep_alive: 5m
+    think: false
+  verifier:                  # separate ROLE (own prompt), same weights as `large` by default
+    same_weights_as: large
+    prompt: prompts/verifier.txt
+  # To use an independent verifier model instead, replace the block above with a
+  # full slot definition (name/device/ctx/...), and re-run the checker.
+
+embedder:
+  name: sentence-transformers/all-MiniLM-L6-v2
+  device: cpu
+  size_gb: 0.1

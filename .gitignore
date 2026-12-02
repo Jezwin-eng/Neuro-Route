@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.env
+
+# run artifacts (regenerable)
+runs/
+data/cache/
+*.sqlite
+
+# measurements.json IS committed: it documents the hardware results
