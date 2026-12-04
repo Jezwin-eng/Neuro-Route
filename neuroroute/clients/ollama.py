@@ -48,6 +48,19 @@ class OllamaBackend:
     def version(self) -> str:
         return str(self._request("/api/version").get("version", "unknown"))
 
+    def embed(self, model: str, inputs: list[str], options: dict[str, Any] | None = None,
+            keep_alive: int | str | None = None) -> tuple[list[list[float]], int, float]:
+        """Embed texts. Returns (vectors, prompt_token_count, wall_ms)."""
+        payload: dict[str, Any] = {"model": model, "input": inputs}
+        if options:
+            payload["options"] = options
+        if keep_alive is not None:
+            payload["keep_alive"] = keep_alive
+        t0 = time.perf_counter()
+        resp = self._request("/api/embed", payload)
+        wall_ms = (time.perf_counter() - t0) * 1000.0
+        return resp["embeddings"], int(resp.get("prompt_eval_count", 0)), wall_ms
+
     def ps(self) -> list[dict[str, Any]]:
         """Currently loaded models; `size_vram` > 0 means (part of) it is on the GPU."""
         return self._request("/api/ps").get("models", [])

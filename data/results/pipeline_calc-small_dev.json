@@ -1,0 +1,253 @@
+{
+  "split": "dev",
+  "pipeline": "calc-small",
+  "limit": null,
+  "summary": {
+    "overall": {
+      "n": 12,
+      "accuracy": 0.5833,
+      "mean_latency_ms": 1187.1,
+      "warm_mean_latency_ms": 1001.3,
+      "mean_cost_proxy": 95.9,
+      "n_cold": 1
+    },
+    "reasoning": {
+      "n": 12,
+      "accuracy": 0.5833,
+      "mean_latency_ms": 1187.1,
+      "warm_mean_latency_ms": 1001.3,
+      "mean_cost_proxy": 95.9,
+      "n_cold": 1
+    }
+  },
+  "results": [
+    {
+      "qid": "gsm8k-0597",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": false,
+      "output": "",
+      "latency_ms": 3230.288906999931,
+      "cost_proxy": 238.946960694862,
+      "tokens_in": 128,
+      "tokens_out": 36,
+      "cold": true,
+      "load_ms": 2036.330131,
+      "cached": true,
+      "extra": {
+        "tool_error": "unknown name 'smallest'",
+        "program": "angle1 = 2 * smallest  \nangle2 = 3 * smallest  \nangle1 + angle2 + smallest = 180  \nanswer = round(angle1)"
+      }
+    },
+    {
+      "qid": "gsm8k-0023",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 8",
+      "latency_ms": 505.70229400000244,
+      "cost_proxy": 47.6,
+      "tokens_in": 120,
+      "tokens_out": 16,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "start = 2  \nhours = 4  \nanswer = start * hours"
+      }
+    },
+    {
+      "qid": "gsm8k-0094",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": false,
+      "output": "Answer: 192",
+      "latency_ms": 1304.575504000013,
+      "cost_proxy": 105.57,
+      "tokens_in": 131,
+      "tokens_out": 49,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "rabbit_pets = 12\ndog_pets = 60\ncat_pets = dog_pets * 2\ntotal_pets = dog_pets + cat_pets + rabbit_pets\nanswer = total_pets"
+      }
+    },
+    {
+      "qid": "gsm8k-0379",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 21",
+      "latency_ms": 442.6162179993298,
+      "cost_proxy": 43.52,
+      "tokens_in": 116,
+      "tokens_out": 14,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "answer = 23 + 42 - 44"
+      }
+    },
+    {
+      "qid": "gsm8k-0110",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 45",
+      "latency_ms": 1133.2497649998459,
+      "cost_proxy": 91.29,
+      "tokens_in": 167,
+      "tokens_out": 37,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "Marcell = 3 * 14  \nBeatrice = 2 * 24  \naverage = (Marcell + Beatrice) / 2  \nanswer = average"
+      }
+    },
+    {
+      "qid": "gsm8k-1113",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: -3",
+      "latency_ms": 667.5047489995904,
+      "cost_proxy": 59.33,
+      "tokens_in": 119,
+      "tokens_out": 23,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "temperature = 2  \ntemperature = temperature - 8  \ntemperature = temperature + 3  \nanswer = temperature"
+      }
+    },
+    {
+      "qid": "gsm8k-0024",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 26",
+      "latency_ms": 625.0739729991892,
+      "cost_proxy": 55.92999999999999,
+      "tokens_in": 119,
+      "tokens_out": 21,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "original_price = 19.50 / 0.75  \nanswer = original_price"
+      }
+    },
+    {
+      "qid": "gsm8k-0776",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 800",
+      "latency_ms": 922.4517519999154,
+      "cost_proxy": 78.2,
+      "tokens_in": 110,
+      "tokens_out": 35,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "price = 1000  \ndiscount = 20  \nfinal_price = price - (price * discount / 100)  \nanswer = final_price"
+      }
+    },
+    {
+      "qid": "gsm8k-1229",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 36",
+      "latency_ms": 1046.7325660008555,
+      "cost_proxy": 86.02,
+      "tokens_in": 126,
+      "tokens_out": 38,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "price = 40  \nprice = price + (price * 0.80)  \nprice = price - (price * 0.50)  \nanswer = price"
+      }
+    },
+    {
+      "qid": "gsm8k-0615",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": false,
+      "output": "Answer: 23",
+      "latency_ms": 2529.2565810002543,
+      "cost_proxy": 188.01999999999998,
+      "tokens_in": 166,
+      "tokens_out": 94,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "price_rock = 2.50  \nnum_rock = 2  \nprice_coral = 2.00  \nnum_coral = 3  \nprice_fish = 0.50  \nnum_fish = 20  \ncost_food = 2.00  \ntotal = price_rock * num_rock + price_coral * num_coral + price_fish * num_fish + cost_food  \nanswer = total"
+      }
+    },
+    {
+      "qid": "gsm8k-0311",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": false,
+      "output": "Answer: 25",
+      "latency_ms": 482.4714149999636,
+      "cost_proxy": 44.370000000000005,
+      "tokens_in": 121,
+      "tokens_out": 14,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "answer = 3 * 5 + 2 * 5"
+      }
+    },
+    {
+      "qid": "gsm8k-0638",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "calc-small",
+      "correct": false,
+      "output": "Answer: 42.5",
+      "latency_ms": 1354.9649339997814,
+      "cost_proxy": 111.85999999999999,
+      "tokens_in": 118,
+      "tokens_out": 54,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "apple_price = 5.20\norange_price = 3.30\ntotal_apples = 5 * apple_price\ntotal_oranges = 5 * orange_price\ntotal_cost = total_apples + total_oranges\nanswer = total_cost"
+      }
+    }
+  ]
+}

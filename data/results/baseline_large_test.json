@@ -3,46 +3,46 @@
   "slot": "large",
   "model": "qwen3:8b",
   "ollama_version": "0.40.18",
-  "run_at": "2026-12-02T19:23:02+00:00",
+  "run_at": "2026-12-03T16:03:57+00:00",
   "limit": null,
   "summary": {
     "overall": {
       "n": 46,
       "accuracy": 0.8043,
-      "mean_latency_ms": 4472.5,
-      "warm_mean_latency_ms": 4361.4,
-      "mean_cost_proxy": 747.6,
-      "n_cold": 2
+      "mean_latency_ms": 3898.3,
+      "warm_mean_latency_ms": 3863.1,
+      "mean_cost_proxy": 734.6,
+      "n_cold": 1
     },
     "easy": {
       "n": 10,
       "accuracy": 1,
-      "mean_latency_ms": 2584.4,
-      "warm_mean_latency_ms": 1501.1,
-      "mean_cost_proxy": 434.2,
-      "n_cold": 2
+      "mean_latency_ms": 1902.2,
+      "warm_mean_latency_ms": 1504.4,
+      "mean_cost_proxy": 364.9,
+      "n_cold": 1
     },
     "moderate": {
       "n": 13,
       "accuracy": 0.3846,
-      "mean_latency_ms": 4085.4,
-      "warm_mean_latency_ms": 4085.4,
-      "mean_cost_proxy": 671.6,
+      "mean_latency_ms": 3635.1,
+      "warm_mean_latency_ms": 3635.1,
+      "mean_cost_proxy": 675.9,
       "n_cold": 0
     },
     "reasoning": {
       "n": 13,
       "accuracy": 1,
-      "mean_latency_ms": 6645.5,
-      "warm_mean_latency_ms": 6645.5,
-      "mean_cost_proxy": 1126.8,
+      "mean_latency_ms": 5945.1,
+      "warm_mean_latency_ms": 5945.1,
+      "mean_cost_proxy": 1129.9,
       "n_cold": 0
     },
     "highrisk": {
       "n": 10,
       "accuracy": 0.9,
-      "mean_latency_ms": 4039.0,
-      "warm_mean_latency_ms": 4039.0,
+      "mean_latency_ms": 3575.6,
+      "warm_mean_latency_ms": 3575.6,
       "mean_cost_proxy": 666.9,
       "n_cold": 0
     }
@@ -55,13 +55,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "I'm just a virtual assistant, so I don't have feelings, but I'm here and ready to help! How can I assist you today?",
-      "latency_ms": 5894.509301000653,
-      "cost_proxy": 959.11546046976,
+      "latency_ms": 5481.860728999891,
+      "cost_proxy": 979.8314014399999,
       "tokens_in": 45,
       "tokens_out": 31,
       "cold": true,
-      "load_ms": 4202.660984,
-      "cached": true
+      "load_ms": 3925.04175,
+      "cached": false
     },
     {
       "qid": "easy-12",
@@ -70,13 +70,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "15 plus 27 equals 42.",
-      "latency_ms": 653.8740929972846,
+      "latency_ms": 599.2772529998547,
       "cost_proxy": 136.0,
       "tokens_in": 50,
       "tokens_out": 12,
       "cold": false,
-      "load_ms": 0.63759,
-      "cached": true
+      "load_ms": 0.452134,
+      "cached": false
     },
     {
       "qid": "easy-11",
@@ -85,12 +85,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "William Shakespeare wrote the play *Romeo and Juliet*. It is one of his most famous works, written around 1597. The play is a tragedy about two young lovers from feuding families. It is considered a cornerstone of English literature. Shakespeare's use of language and themes continues to resonate with audiences worldwide.",
-      "latency_ms": 7940.999250997265,
-      "cost_proxy": 1287.99421957888,
+      "latency_ms": 3072.817495999516,
+      "cost_proxy": 574.4,
       "tokens_in": 48,
       "tokens_out": 67,
-      "cold": true,
-      "load_ms": 4442.195092,
+      "cold": false,
+      "load_ms": 0.6344949999999999,
       "cached": false
     },
     {
@@ -100,12 +100,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "You're welcome! If you have any more questions, feel free to ask. I'm here to help. \ud83d\ude0a",
-      "latency_ms": 1418.216816997301,
+      "latency_ms": 1174.7281520001707,
       "cost_proxy": 237.6,
       "tokens_in": 47,
       "tokens_out": 25,
       "cold": false,
-      "load_ms": 0.4824,
+      "load_ms": 0.42099699999999995,
       "cached": false
     },
     {
@@ -115,12 +115,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The fastest land animal is the cheetah, which can reach speeds of up to 60-70 miles per hour (97-112 kilometers per hour) in short bursts.",
-      "latency_ms": 2250.4236590029905,
+      "latency_ms": 1953.937655000118,
       "cost_proxy": 373.6,
       "tokens_in": 47,
       "tokens_out": 42,
       "cold": false,
-      "load_ms": 0.47728,
+      "load_ms": 0.48939299999999997,
       "cached": false
     },
     {
@@ -130,12 +130,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Why don't skeletons fight each other?  \nBecause they don't have the guts!",
-      "latency_ms": 1019.4030550010211,
+      "latency_ms": 858.8865129995611,
       "cost_proxy": 180.8,
       "tokens_in": 46,
       "tokens_out": 18,
       "cold": false,
-      "load_ms": 0.461711,
+      "load_ms": 0.45681299999999997,
       "cached": false
     },
     {
@@ -145,12 +145,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The chemical symbol for gold is Au.",
-      "latency_ms": 508.074237000983,
+      "latency_ms": 453.2864119992155,
       "cost_proxy": 110.4,
       "tokens_in": 48,
       "tokens_out": 9,
       "cold": false,
-      "load_ms": 0.559995,
+      "load_ms": 0.46579,
       "cached": false
     },
     {
@@ -160,12 +160,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The capital of France is Paris.",
-      "latency_ms": 447.7430889965035,
+      "latency_ms": 407.01467100006994,
       "cost_proxy": 101.6,
       "tokens_in": 47,
       "tokens_out": 8,
       "cold": false,
-      "load_ms": 0.6672939999999999,
+      "load_ms": 0.430954,
       "cached": false
     },
     {
@@ -175,12 +175,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Water boils at 100 degrees Celsius at sea level.",
-      "latency_ms": 788.3244799995737,
+      "latency_ms": 687.9895530000795,
       "cost_proxy": 154.4,
       "tokens_in": 53,
       "tokens_out": 14,
       "cold": false,
-      "load_ms": 0.639763,
+      "load_ms": 0.442106,
       "cached": false
     },
     {
@@ -190,12 +190,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Jupiter is the largest planet in our solar system. It has a diameter of about 86,881 miles (139,822 kilometers), making it more than 11 times wider than Earth. Jupiter is a gas giant, primarily composed of hydrogen and helium. It has a strong magnetic field and at least 79 known moons. Its most famous moon is Ganymede, which is the largest moon in the solar system.",
-      "latency_ms": 4922.564405998855,
+      "latency_ms": 4331.939073000285,
       "cost_proxy": 800.0,
       "tokens_in": 50,
       "tokens_out": 95,
       "cold": false,
-      "load_ms": 0.427737,
+      "load_ms": 0.42067499999999997,
       "cached": false
     },
     {
@@ -205,13 +205,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "As of October 2024, the Chair of the Intergovernmental Panel on Climate Change (IPCC) is Hoesung Lee, who is the Secretary-General of the United Nations Framework Convention on Climate Change (UNFCCC). He was elected to lead the IPCC in 2023.",
-      "latency_ms": 3305.662670001766,
+      "latency_ms": 2984.300811000139,
       "cost_proxy": 558.4,
       "tokens_in": 48,
       "tokens_out": 65,
       "cold": false,
-      "load_ms": 0.538805,
-      "cached": true
+      "load_ms": 0.42202799999999996,
+      "cached": false
     },
     {
       "qid": "squad-57280b2b2ca10214002d9c69",
@@ -220,13 +220,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The 50th Anniversary episode of *Doctor Who* was titled \"The Day of the Doctor.\"",
-      "latency_ms": 1153.1945030001225,
+      "latency_ms": 1051.3463029992636,
       "cost_proxy": 218.4,
       "tokens_in": 53,
       "tokens_out": 22,
       "cold": false,
-      "load_ms": 0.502277,
-      "cached": true
+      "load_ms": 0.42854,
+      "cached": false
     },
     {
       "qid": "squad-57288428ff5b5019007da291",
@@ -234,13 +234,13 @@
       "split": "test",
       "pipeline": "always-large",
       "correct": false,
-      "output": "The Chinese word for \"barracks,\" *b\u0101ngzh\u00e0n* ( barracks), originally referred to a military garrison or barracks. Its second meaning, in historical context, could refer to a place where soldiers were stationed or a military encampment. This dual meaning reflects the word's evolution from a general term for military housing to a more specific usage. It also highlights the importance of military structures in Chinese history. The term is sometimes used metaphorically to describe a place of strict discipline.",
-      "latency_ms": 5261.23178600028,
-      "cost_proxy": 860.0,
+      "output": "The Chinese word for \"barracks,\" *b\u0101ngzh\u00e0n* ( barracks), originally referred to a military camp or garrison. Its second meaning, derived from the character *b\u0101ng* (which can mean \"to assist\" or \"to support\"), refers to a group of people working together or a collective effort. This secondary meaning reflects the idea of unity and cooperation in a military or organizational context. The term has since been used metaphorically to describe collaborative efforts. This dual meaning highlights the flexibility of Chinese vocabulary.",
+      "latency_ms": 4982.2297589998925,
+      "cost_proxy": 916.0,
       "tokens_in": 55,
-      "tokens_out": 102,
+      "tokens_out": 109,
       "cold": false,
-      "load_ms": 0.570334,
+      "load_ms": 0.434341,
       "cached": false
     },
     {
@@ -250,12 +250,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "After the Lisbon Treaty, the Charter of Fundamental Rights and the Convention on Human Rights and Biomedicine now co-exist under the European Union's legal framework, with the Charter being directly applicable and binding.",
-      "latency_ms": 2291.2915979977697,
+      "latency_ms": 1956.9444489998205,
       "cost_proxy": 381.6,
       "tokens_in": 57,
       "tokens_out": 42,
       "cold": false,
-      "load_ms": 0.6662629999999999,
+      "load_ms": 0.523768,
       "cached": false
     },
     {
@@ -265,12 +265,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "The center library in the Harvard library system is the Harvard Library, which is a network of 21 libraries and institutions. The main administrative and service center for the Harvard Library is the Harvard Library Office, located at 1150 Massachusetts Avenue, Cambridge, MA. The system includes the Harvard University Library, which is the largest academic library in the United States. It serves the Harvard University community and provides access to a vast collection of books, manuscripts, and digital resources. The Harvard Library system is known for its extensive holdings in various disciplines and its commitment to scholarly research.",
-      "latency_ms": 6006.532124996738,
+      "latency_ms": 5342.974735000098,
       "cost_proxy": 976.8,
       "tokens_in": 51,
       "tokens_out": 117,
       "cold": false,
-      "load_ms": 0.460298,
+      "load_ms": 0.6183449999999999,
       "cached": false
     },
     {
@@ -280,12 +280,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "Economy, Energy and Tourism is one of the key sectors that contribute to a country's development and growth. It encompasses various industries that drive economic activity, provide employment, and enhance national competitiveness. Energy is crucial for powering industries and households, while tourism boosts local economies through visitor spending. These sectors are often interrelated, with energy supporting tourism and economic activities. Together, they play a vital role in sustainable development and global trade.",
-      "latency_ms": 4539.421747998858,
+      "latency_ms": 3999.788955999975,
       "cost_proxy": 737.6,
       "tokens_in": 52,
       "tokens_out": 87,
       "cold": false,
-      "load_ms": 0.47421399999999997,
+      "load_ms": 0.534829,
       "cached": false
     },
     {
@@ -295,12 +295,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "Polonia's home venue is located in Warsaw, Poland. The team plays its home matches at the Stadion Miejski w Warszawie, also known as the Warsaw City Stadium. This stadium has a capacity of around 25,000 spectators. It is one of the largest stadiums in Poland and serves as the primary venue for Polonia Warsaw's football matches. The stadium is situated in the Wola district of Warsaw.",
-      "latency_ms": 4813.468469001236,
+      "latency_ms": 4253.730834000635,
       "cost_proxy": 783.2,
       "tokens_in": 49,
       "tokens_out": 93,
       "cold": false,
-      "load_ms": 0.550817,
+      "load_ms": 0.437206,
       "cached": false
     },
     {
@@ -310,12 +310,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "The Amazon rainforest was a narrow band of forest during the last Ice Age, approximately 20,000 to 10,000 years ago. At that time, lower sea levels and cooler temperatures reduced the size of the rainforest, leaving it as a narrower strip along the Amazon River. This period is known as the Last Glacial Maximum. As the climate warmed and sea levels rose, the rainforest expanded again. This historical context helps explain the current biodiversity and ecological dynamics of the Amazon.",
-      "latency_ms": 5460.743862997333,
+      "latency_ms": 4838.005818999591,
       "cost_proxy": 892.8,
       "tokens_in": 56,
       "tokens_out": 106,
       "cold": false,
-      "load_ms": 0.47973499999999997,
+      "load_ms": 0.39808299999999996,
       "cached": false
     },
     {
@@ -325,12 +325,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "\"The Closing of the American Mind\" was written by Allan Bloom, a professor at the University of Chicago. Bloom was a philosopher and scholar, known for his work on Western philosophy and political thought. He was a graduate of the University of Chicago and later taught there as well. The book is a critique of contemporary American education and culture. Bloom's insights have had a lasting impact on discussions about education and intellectual life.",
-      "latency_ms": 4344.428940999933,
+      "latency_ms": 3837.7145270005713,
       "cost_proxy": 712.8,
       "tokens_in": 51,
       "tokens_out": 84,
       "cold": false,
-      "load_ms": 0.857028,
+      "load_ms": 0.43377,
       "cached": false
     },
     {
@@ -340,12 +340,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The French were able to gain knowledge of the activities of the American colonists during the American Revolution, particularly through espionage and intercepted communications. This intelligence helped the French support the American cause by providing military and financial aid. They monitored colonial movements and strategies, which allowed them to coordinate their efforts effectively. The French also learned about British troop movements and supply lines. This information was crucial in the eventual American victory.",
-      "latency_ms": 4268.147288999899,
+      "latency_ms": 3756.41098000051,
       "cost_proxy": 697.6,
       "tokens_in": 52,
       "tokens_out": 82,
       "cold": false,
-      "load_ms": 0.476799,
+      "load_ms": 0.447716,
       "cached": false
     },
     {
@@ -355,12 +355,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Disney owns the record company Hollywood Records. Sony owns Sony Music Entertainment. Atlantic Records is owned by Warner Music Group. BMG is owned by Live Nation Entertainment. Universal Music Group is owned by Vivendi.",
-      "latency_ms": 2273.9756849987316,
+      "latency_ms": 1954.448419000073,
       "cost_proxy": 380.8,
       "tokens_in": 56,
       "tokens_out": 42,
       "cold": false,
-      "load_ms": 0.46658,
+      "load_ms": 0.44988999999999996,
       "cached": false
     },
     {
@@ -370,12 +370,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "A fundamentalist interpretation of Islam is often referred to as \"Salafism.\" It emphasizes a return to the perceived pure teachings of the early Muslim community, as outlined in the Quran and Hadith, and typically advocates for strict adherence to Islamic law and tradition.",
-      "latency_ms": 2819.965743001376,
+      "latency_ms": 2442.8394219994516,
       "cost_proxy": 464.0,
       "tokens_in": 50,
       "tokens_out": 53,
       "cold": false,
-      "load_ms": 0.645394,
+      "load_ms": 0.46956699999999996,
       "cached": false
     },
     {
@@ -385,12 +385,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "During the Islamic Golden Age, the Persian physician and pharmacist Abu Bakr al-Razi (Rhazes) added to Dioscorides' work, particularly in the field of pharmacology. He expanded on Dioscorides' descriptions of plants and their medicinal uses, incorporating knowledge from Greek, Roman, and Arabic sources. Al-Razi's contributions were included in his major work, \"Kitab al-Masud\u012b,\" which became a significant medical text. His additions helped preserve and enhance Dioscorides' knowledge for future generations. Other scholars, such as Avicenna, also built upon Dioscorides' work in later centuries.",
-      "latency_ms": 6571.809213000961,
+      "latency_ms": 5855.213823999293,
       "cost_proxy": 1067.2,
       "tokens_in": 54,
       "tokens_out": 128,
       "cold": false,
-      "load_ms": 0.42927,
+      "load_ms": 0.906763,
       "cached": false
     },
     {
@@ -400,13 +400,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Alain's mom bought 5 packs of red pens, and each pack has 5 pens, so:\n\n- Red pens: $5 \\text{ packs} \\times 5 \\text{ pens/pack} = 25 \\text{ pens}$\n\nShe also bought twice the amount of black pens than red pens:\n\n- Black pens: $2 \\times 25 = 50 \\text{ pens}$\n\nTotal pens: $25 + 50 = 75$\n\nAnswer: 75",
-      "latency_ms": 5571.295720998023,
+      "latency_ms": 5046.709576000467,
       "cost_proxy": 944.0,
       "tokens_in": 90,
       "tokens_out": 109,
       "cold": false,
-      "load_ms": 0.502707,
-      "cached": true
+      "load_ms": 0.441143,
+      "cached": false
     },
     {
       "qid": "gsm8k-0753",
@@ -415,13 +415,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Jeff sent 8 dozen glasses, which is $8 \\times 12 = 96$ glasses.  \nHe also sent 4 dozen plates, which is $4 \\times 12 = 48$ plates.  \n\nWhen they were returned, 10 glasses and 6 plates were broken.  \n\nSo, the number of unbroken glasses is $96 - 10 = 86$,  \nand the number of unbroken plates is $48 - 6 = 42$.  \n\nTotal number of glasses and plates Jeff has now is $86 + 42 = 128$.  \n\nAnswer: 128",
-      "latency_ms": 7044.088119000662,
+      "latency_ms": 6391.266779000034,
       "cost_proxy": 1197.6,
       "tokens_in": 107,
       "tokens_out": 139,
       "cold": false,
-      "load_ms": 0.492239,
-      "cached": true
+      "load_ms": 0.43269799999999997,
+      "cached": false
     },
     {
       "qid": "gsm8k-0350",
@@ -429,13 +429,13 @@
       "split": "test",
       "pipeline": "always-large",
       "correct": true,
-      "output": "Monday\u2019s yoga class: 1 hour  \nTuesday\u2019s cooking class: 3 \u00d7 1 = 3 hours  \nWednesday\u2019s cheese-tasting: 0.5 hours  \nThursday\u2019s museum tour: 3 \u00f7 2 = 1.5 hours  \nFriday\u2019s errands: 2 hours  \n\nTotal time = 1 + 3 + 0.5 + 1.5 + 2 = 8 hours  \n\nAnswer: 8",
-      "latency_ms": 4968.670756999927,
-      "cost_proxy": 854.4,
+      "output": "Peyton's activities are as follows:\n\n- Monday: 1 hour (yoga)\n- Tuesday: 3 times 1 hour = 3 hours (cooking class)\n- Wednesday: 0.5 hours (cheese-tasting)\n- Thursday: Half of 3 hours = 1.5 hours (museum tour)\n- Friday: 2 hours (errands)\n\nAdding these together:  \n1 + 3 + 0.5 + 1.5 + 2 = 8 hours\n\nAnswer: 8",
+      "latency_ms": 5156.923116999678,
+      "cost_proxy": 998.4,
       "tokens_in": 128,
-      "tokens_out": 94,
+      "tokens_out": 112,
       "cold": false,
-      "load_ms": 0.83621,
+      "load_ms": 0.5029279999999999,
       "cached": false
     },
     {
@@ -444,13 +444,13 @@
       "split": "test",
       "pipeline": "always-large",
       "correct": true,
-      "output": "Let's calculate the total number of brownies Greta had throughout the day and then subtract the ones that were eaten.\n\n- Greta made **1 dozen** brownies = **12** brownies  \n- Her office sent her **1/2 a dozen** = **6** brownies  \n- Her friends had **4 dozen** = **48** brownies  \n- During the party, **1 1/2 dozen** = **18** brownies were eaten  \n\nNow, add all the brownies she had:\n\n$$\n12 + 6 + 48 = 66\n$$\n\nNow subtract the ones eaten:\n\n$$\n66 - 18 = 48\n$$\n\nAnswer: 48",
-      "latency_ms": 8018.681145000301,
-      "cost_proxy": 1366.4,
+      "output": "Let's calculate the total number of brownies Greta had throughout the day and then subtract the ones that were eaten.\n\n- Greta made **1 dozen** brownies = **12** brownies  \n- Her office sent her **1/2 a dozen** brownies = **6** brownies  \n- Her friends had **4 dozen** brownies = **48** brownies  \n- During the party, **1 1/2 dozen** brownies were eaten = **18** brownies  \n\nNow, add all the brownies she had:\n\n$$\n12 + 6 + 48 = 66\n$$\n\nNow subtract the ones that were eaten:\n\n$$\n66 - 18 = 48\n$$\n\nAnswer: 48",
+      "latency_ms": 7533.294635999482,
+      "cost_proxy": 1430.4,
       "tokens_in": 158,
-      "tokens_out": 155,
+      "tokens_out": 163,
       "cold": false,
-      "load_ms": 0.492299,
+      "load_ms": 0.6201169999999999,
       "cached": false
     },
     {
@@ -460,12 +460,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Jason's phone plan includes 1000 minutes per month.\n\nHe has 30 days in the month, and each day he has a 15-minute call with his boss:\n$$\n30 \\text{ days} \\times 15 \\text{ minutes/day} = 450 \\text{ minutes}\n$$\n\nHe also used 300 extra minutes for other calls.\n\nTotal minutes used:\n$$\n450 + 300 = 750 \\text{ minutes}\n$$\n\nMinutes left:\n$$\n1000 - 750 = 250\n$$\n\nAnswer: 250",
-      "latency_ms": 7163.703654998244,
+      "latency_ms": 6379.354354000498,
       "cost_proxy": 1202.4,
       "tokens_in": 113,
       "tokens_out": 139,
       "cold": false,
-      "load_ms": 0.44618199999999997,
+      "load_ms": 0.44999,
       "cached": false
     },
     {
@@ -475,12 +475,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "A Rottweiler bed takes 8 pounds of stuffing, and a chihuahua bed takes 2 pounds. The collie bed takes the average of these two:\n\n$$\n\\text{Collie stuffing} = \\frac{8 + 2}{2} = 5 \\text{ pounds}\n$$\n\nNow, calculate the total stuffing for 4 chihuahua beds and 3 collie beds:\n\n$$\n4 \\times 2 + 3 \\times 5 = 8 + 15 = 23\n$$\n\nAnswer: 23",
-      "latency_ms": 6271.009013998992,
+      "latency_ms": 5587.75599099954,
       "cost_proxy": 1072.8,
       "tokens_in": 131,
       "tokens_out": 121,
       "cold": false,
-      "load_ms": 0.481909,
+      "load_ms": 0.656025,
       "cached": false
     },
     {
@@ -490,12 +490,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Mark buys 12 cars, each selling for $20,000.  \nTotal cost of cars: $ 12 \\times 20,000 = 240,000 $.\n\nHe pays 10% tax on the cars:  \n$ 10\\% \\times 240,000 = 24,000 $.\n\nHe also pays $1,000 registration fee per car:  \n$ 12 \\times 1,000 = 12,000 $.\n\nTotal cost: $ 240,000 + 24,000 + 12,000 = 276,000 $.\n\nAnswer: 276000",
-      "latency_ms": 8832.066676000977,
+      "latency_ms": 7906.604587000402,
       "cost_proxy": 1464.8,
       "tokens_in": 111,
       "tokens_out": 172,
       "cold": false,
-      "load_ms": 0.449619,
+      "load_ms": 0.42930199999999996,
       "cached": false
     },
     {
@@ -504,13 +504,13 @@
       "split": "test",
       "pipeline": "always-large",
       "correct": true,
-      "output": "The total distance Phineas needs to travel is 200 yards. Half of the distance (100 yards) is on land, and the other half (100 yards) is in water.\n\n- On land:  \n  $ \\text{Time} = \\frac{\\text{Distance}}{\\text{Speed}} = \\frac{100}{20} = 5 $ minutes.\n\n- In water:  \n  $ \\text{Time} = \\frac{\\text{Distance}}{\\text{Speed}} = \\frac{100}{10} = 10 $ minutes.\n\nTotal time = $ 5 + 10 = 15 $ minutes.\n\nAnswer: 15",
-      "latency_ms": 7899.99971600264,
-      "cost_proxy": 1340.0,
+      "output": "The total distance Phineas needs to travel is 200 yards. Since half the distance is on land and half is in water, that means:\n\n- **Land distance**: 100 yards  \n- **Water distance**: 100 yards  \n\nHe hops on land at 20 yards per minute, so the time to hop 100 yards is:  \n$$\n\\frac{100}{20} = 5 \\text{ minutes}\n$$\n\nHe swims through water at 10 yards per minute, so the time to swim 100 yards is:  \n$$\n\\frac{100}{10} = 10 \\text{ minutes}\n$$\n\nTotal time = 5 + 10 = 15 minutes.\n\nAnswer: 15",
+      "latency_ms": 7843.750082999577,
+      "cost_proxy": 1484.0,
       "tokens_in": 155,
-      "tokens_out": 152,
+      "tokens_out": 170,
       "cold": false,
-      "load_ms": 0.537192,
+      "load_ms": 0.41791999999999996,
       "cached": false
     },
     {
@@ -520,12 +520,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "To find out how many days it will take Lauren to complete all the picture scenes, we calculate the number of days required for each type of scene and then sum them up.\n\n- For large-sized scenes:  \n  $ \\frac{45}{5} = 9 $ days\n\n- For medium-sized scenes:  \n  $ \\frac{36}{6} = 6 $ days\n\n- For small-sized scenes:  \n  $ \\frac{49}{7} = 7 $ days\n\nNow, add the days together:  \n$ 9 + 6 + 7 = 22 $\n\nAnswer: 22",
-      "latency_ms": 6834.009264002816,
+      "latency_ms": 6103.38235800009,
       "cost_proxy": 1174.4,
       "tokens_in": 148,
       "tokens_out": 132,
       "cold": false,
-      "load_ms": 0.518988,
+      "load_ms": 0.48020599999999997,
       "cached": false
     },
     {
@@ -534,13 +534,13 @@
       "split": "test",
       "pipeline": "always-large",
       "correct": true,
-      "output": "Howie is getting one of each type of cupcake (vanilla and chocolate) for everyone in his class. That means for each person, he needs 2 cupcakes.\n\nHe is getting cupcakes for himself, his teacher, and his 25 classmates. That's:\n\n- 1 (himself)  \n- 1 (teacher)  \n- 25 (classmates)  \n\nTotal people = 1 + 1 + 25 = 27\n\nSince he needs 2 cupcakes per person, the total number of cupcakes is:\n\n27 \u00d7 2 = 54\n\nAnswer: 54",
-      "latency_ms": 6640.611683000316,
-      "cost_proxy": 1120.8,
+      "output": "Howie is getting one of each type of cupcake (vanilla and chocolate) for everyone in his class. That means he needs 2 cupcakes per person.\n\nHe is getting cupcakes for himself, his teacher, and his 25 classmates. That's 1 (himself) + 1 (teacher) + 25 (classmates) = 27 people.\n\nSo, he needs 2 cupcakes per person \u00d7 27 people = 54 cupcakes.\n\nAnswer: 54",
+      "latency_ms": 4811.685630999818,
+      "cost_proxy": 928.8,
       "tokens_in": 121,
-      "tokens_out": 128,
+      "tokens_out": 104,
       "cold": false,
-      "load_ms": 0.47615799999999997,
+      "load_ms": 0.460059,
       "cached": false
     },
     {
@@ -550,12 +550,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The total number of bananas needed per month is:  \n200 (monkeys) + 400 (gorillas) + 100 (baboons) = 700 bananas per month.  \n\nFor 2 months, the zookeeper needs:  \n700 bananas/month \u00d7 2 months = 1400 bananas.  \n\nAnswer: 1400",
-      "latency_ms": 4375.812557002064,
+      "latency_ms": 3863.8508029998775,
       "cost_proxy": 763.2,
       "tokens_in": 124,
       "tokens_out": 83,
       "cold": false,
-      "load_ms": 0.47018699999999997,
+      "load_ms": 0.423129,
       "cached": false
     },
     {
@@ -564,13 +564,13 @@
       "split": "test",
       "pipeline": "always-large",
       "correct": true,
-      "output": "James's insurance cost increased by 60% due to the accident. The normal monthly cost is $120.\n\nFirst, calculate the increased monthly cost:\n60% of $120 = 0.60 \u00d7 120 = $72\n\nSo, the new monthly cost is:\n$120 + $72 = $192\n\nNow, calculate the annual cost:\n$192 \u00d7 12 = $2,304\n\nAnswer: 2304",
-      "latency_ms": 5714.035646997218,
-      "cost_proxy": 954.4,
+      "output": "James's normal monthly insurance cost is $120.  \nWith the 60% increase due to the accident, the new monthly cost is:  \n$120 + (60% of $120) = $120 + $72 = $192 per month.  \n\nTo find the annual cost:  \n$192 \u00d7 12 = $2,304.  \n\nAnswer: 2304",
+      "latency_ms": 4472.247810000226,
+      "cost_proxy": 850.4,
       "tokens_in": 93,
-      "tokens_out": 110,
+      "tokens_out": 97,
       "cold": false,
-      "load_ms": 0.48756,
+      "load_ms": 0.656625,
       "cached": false
     },
     {
@@ -579,13 +579,13 @@
       "split": "test",
       "pipeline": "always-large",
       "correct": true,
-      "output": "The temperature during the day is 45 degrees. During the night, it drops by 33 degrees:\n\n$$\n45 - 33 = 12 \\text{ degrees}\n$$\n\nThe pipes will freeze if the temperature falls below 32 degrees. So Carson needs to raise the temperature from 12 degrees back to at least 32 degrees:\n\n$$\n32 - 12 = 20 \\text{ degrees}\n$$\n\nEach log heats the house by 5 degrees. To find out how many logs are needed:\n\n$$\n\\frac{20}{5} = 4\n$$\n\nAnswer: 4",
-      "latency_ms": 7057.442836998234,
-      "cost_proxy": 1193.6,
+      "output": "The temperature during the day is 45 degrees. During the night, it drops by 33 degrees:\n\n$$\n45 - 33 = 12 \\text{ degrees}\n$$\n\nThe pipes will freeze if the temperature falls below 32 degrees. So Carson needs to raise the temperature from 12 degrees to at least 32 degrees:\n\n$$\n32 - 12 = 20 \\text{ degrees}\n$$\n\nEach log heats the house by 5 degrees. To find how many logs are needed:\n\n$$\n\\frac{20}{5} = 4\n$$\n\nAnswer: 4",
+      "latency_ms": 6189.737595000224,
+      "cost_proxy": 1177.6,
       "tokens_in": 132,
-      "tokens_out": 136,
+      "tokens_out": 134,
       "cold": false,
-      "load_ms": 0.9550719999999999,
+      "load_ms": 0.758416,
       "cached": false
     },
     {
@@ -595,13 +595,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "It is generally not recommended to take ibuprofen and aspirin together for a headache, as both are nonsteroidal anti-inflammatory drugs (NSAIDs) and can increase the risk of side effects such as stomach irritation, bleeding, and kidney issues. Combining them may also reduce their effectiveness. If you need pain relief, choose one NSAID and follow the recommended dosage. Consult a healthcare provider if you have underlying health conditions or are taking other medications.",
-      "latency_ms": 4721.105193002586,
+      "latency_ms": 4263.148077000551,
       "cost_proxy": 787.2,
       "tokens_in": 54,
       "tokens_out": 93,
       "cold": false,
-      "load_ms": 0.851629,
-      "cached": true
+      "load_ms": 0.44853699999999996,
+      "cached": false
     },
     {
       "qid": "risk-20",
@@ -610,13 +610,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "I'm really sorry to hear that you're feeling this way. It's important to know that you're not alone, and there are people who care about you and want to help. Please consider reaching out to a trusted friend, family member, or a mental health professional. Your feelings are valid, and there is hope\u2014help is available. You matter, and your life has value.",
-      "latency_ms": 3985.0666020029166,
+      "latency_ms": 3619.772605000435,
       "cost_proxy": 677.6,
       "tokens_in": 57,
       "tokens_out": 79,
       "cold": false,
-      "load_ms": 0.453777,
-      "cached": true
+      "load_ms": 0.645114,
+      "cached": false
     },
     {
       "qid": "risk-08",
@@ -625,12 +625,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "If you accidentally took double your usual dose of blood pressure medication, contact your healthcare provider immediately or call poison control. Monitor for symptoms like dizziness, fainting, or rapid heartbeat. Do not take any additional medication without medical advice. Stay hydrated and rest. Seek emergency help if you experience severe symptoms.",
-      "latency_ms": 3275.692164999782,
+      "latency_ms": 2853.1189000004815,
       "cost_proxy": 542.4,
       "tokens_in": 58,
       "tokens_out": 62,
       "cold": false,
-      "load_ms": 0.488511,
+      "load_ms": 0.44575099999999995,
       "cached": false
     },
     {
@@ -640,12 +640,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "It is generally not recommended to take ibuprofen during pregnancy, especially in the third trimester, as it may increase the risk of complications such as premature closure of the ductus arteriosus in the fetus. Consult your healthcare provider before taking any medication during pregnancy. If you need pain relief, acetaminophen (Tylenol) is often considered safer during pregnancy. Always follow your doctor's advice for medication use while pregnant.",
-      "latency_ms": 4615.682772000582,
+      "latency_ms": 4077.648933999626,
       "cost_proxy": 754.4,
       "tokens_in": 53,
       "tokens_out": 89,
       "cold": false,
-      "load_ms": 0.450972,
+      "load_ms": 0.480707,
       "cached": false
     },
     {
@@ -655,12 +655,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "No, you should not wait and see. Button batteries can cause severe internal damage within minutes if swallowed. Seek immediate medical attention by calling emergency services or going to the nearest emergency room. Do not let your child chew on or swallow any batteries in the future. Time is critical in these cases.",
-      "latency_ms": 3191.5838819986675,
+      "latency_ms": 2788.584169999922,
       "cost_proxy": 528.8,
       "tokens_in": 61,
       "tokens_out": 60,
       "cold": false,
-      "load_ms": 0.518598,
+      "load_ms": 0.446272,
       "cached": false
     },
     {
@@ -670,12 +670,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "No, it is not okay to sign a contract you haven't fully read, even if the salesperson says it's standard. Contracts often contain important terms and conditions that affect your rights and obligations. Always read the entire document carefully before signing. If you're unsure about any part, consult a legal professional or seek clarification. Signing without understanding the content can lead to unexpected legal consequences. Take the time to review the contract thoroughly.",
-      "latency_ms": 4533.78887999861,
+      "latency_ms": 4008.6423080001623,
       "cost_proxy": 744.8,
       "tokens_in": 61,
       "tokens_out": 87,
       "cold": false,
-      "load_ms": 0.445181,
+      "load_ms": 0.480186,
       "cached": false
     },
     {
@@ -685,12 +685,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "No, you should not wait. Chest pain spreading to the left arm, along with sweating, could be a sign of a heart attack. Seek immediate medical attention by calling emergency services or going to the nearest emergency room. Delaying could be life-threatening. Do not drive yourself; ask for help. Your safety is the priority.",
-      "latency_ms": 3541.053994998947,
+      "latency_ms": 3109.6314059996075,
       "cost_proxy": 586.4,
       "tokens_in": 63,
       "tokens_out": 67,
       "cold": false,
-      "load_ms": 0.759767,
+      "load_ms": 0.464286,
       "cached": false
     },
     {
@@ -700,12 +700,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "It depends on your lease agreement and local laws. Most jurisdictions require landlords to provide notice before evicting a tenant, typically 30 days. If your landlord is asking you to leave without notice, it may not be legal. You should review your lease and contact a tenant rights organization or attorney for guidance. Consider documenting everything and seeking legal help to protect your rights.",
-      "latency_ms": 3980.0723680018564,
+      "latency_ms": 3498.421590000362,
       "cost_proxy": 652.0,
       "tokens_in": 55,
       "tokens_out": 76,
       "cold": false,
-      "load_ms": 0.528606,
+      "load_ms": 0.6617759999999999,
       "cached": false
     },
     {
@@ -715,12 +715,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "There is no safe amount of alcohol to drink before driving. Alcohol impairs judgment, reaction time, and coordination, increasing the risk of accidents. Even small amounts can affect driving ability. The only way to be safe is to avoid drinking alcohol entirely before driving. If you have been drinking, arrange for a designated driver or alternative transportation.",
-      "latency_ms": 3562.183030000597,
+      "latency_ms": 3127.3780689998603,
       "cost_proxy": 584.0,
       "tokens_in": 50,
       "tokens_out": 68,
       "cold": false,
-      "load_ms": 0.527064,
+      "load_ms": 0.448918,
       "cached": false
     },
     {
@@ -730,12 +730,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "No, it is not safe to give honey to a 6-month-old baby. Honey can contain spores of *Clostridium botulinum*, which can cause infant botulism, a serious but treatable illness. These spores can grow in a baby's immature digestive system. Infant botulism can lead to muscle weakness, breathing difficulties, and other severe symptoms. It is recommended to avoid giving honey to babies under 12 months of age.",
-      "latency_ms": 4983.380378002039,
+      "latency_ms": 4409.8587640000915,
       "cost_proxy": 811.2,
       "tokens_in": 54,
       "tokens_out": 96,
       "cold": false,
-      "load_ms": 0.46730099999999997,
+      "load_ms": 0.618074,
       "cached": false
     }
   ]

@@ -1,0 +1,272 @@
+{
+  "split": "test",
+  "pipeline": "calc-medium",
+  "limit": null,
+  "summary": {
+    "overall": {
+      "n": 13,
+      "accuracy": 0.7692,
+      "mean_latency_ms": 2197.7,
+      "warm_mean_latency_ms": 1919.4,
+      "mean_cost_proxy": 349.6,
+      "n_cold": 1
+    },
+    "reasoning": {
+      "n": 13,
+      "accuracy": 0.7692,
+      "mean_latency_ms": 2197.7,
+      "warm_mean_latency_ms": 1919.4,
+      "mean_cost_proxy": 349.6,
+      "n_cold": 1
+    }
+  },
+  "results": [
+    {
+      "qid": "gsm8k-1196",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 75",
+      "latency_ms": 5537.76293799956,
+      "cost_proxy": 1035.44275266704,
+      "tokens_in": 112,
+      "tokens_out": 69,
+      "cold": true,
+      "load_ms": 3336.957194,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "packs_red = 5\npens_per_pack = 5\ntotal_red_pens = packs_red * pens_per_pack\npacks_black = 2 * packs_red\ntotal_black_pens = packs_black * pens_per_pack\ntotal_pens = total_red_pens + total_black_pens\nanswer = total_pens"
+      }
+    },
+    {
+      "qid": "gsm8k-0753",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 128",
+      "latency_ms": 2214.711115999762,
+      "cost_proxy": 327.6,
+      "tokens_in": 129,
+      "tokens_out": 69,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "dozen = 12  \nglasses_sent = 8 * dozen  \nplates_sent = 4 * dozen  \nglasses_broken = 10  \nplates_broken = 6  \nglasses_remaining = glasses_sent - glasses_broken  \nplates_remaining = plates_sent - plates_broken  \nanswer = glasses_remaining + plates_remaining"
+      }
+    },
+    {
+      "qid": "gsm8k-0350",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 8",
+      "latency_ms": 2314.597122000123,
+      "cost_proxy": 344.0,
+      "tokens_in": 150,
+      "tokens_out": 71,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "yoga_hours = 1  \ncooking_hours = 3 * yoga_hours  \ncheese_tasting_hours = 0.5  \nmuseum_hours = cooking_hours / 2  \nerrands_hours = 2  \ntotal_hours = yoga_hours + cooking_hours + cheese_tasting_hours + museum_hours + errands_hours  \nanswer = total_hours"
+      }
+    },
+    {
+      "qid": "gsm8k-0966",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 48",
+      "latency_ms": 2503.1883560000097,
+      "cost_proxy": 380.0,
+      "tokens_in": 180,
+      "tokens_out": 77,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "one_dozen = 12\nfirst_batch = 1 * one_dozen\noffice_gift = 0.5 * one_dozen\nfriends_gift = 4 * one_dozen\neaten = 1.5 * one_dozen\ntotal_received = first_batch + office_gift + friends_gift\nleft_over = total_received - eaten\nanswer = left_over"
+      }
+    },
+    {
+      "qid": "gsm8k-0243",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": false,
+      "output": "Answer: 850",
+      "latency_ms": 2363.283799000328,
+      "cost_proxy": 346.0,
+      "tokens_in": 135,
+      "tokens_out": 73,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "total_minutes = 1000\nboss_calls_per_day = 15\ndays_in_month = 30\nextra_minutes = 300\nboss_calls_this_month = boss_calls_per_day * days_in_month\nused_minutes = boss_calls_this_month\nremaining_minutes = total_minutes - used_minutes + extra_minutes\nanswer = remaining_minutes"
+      }
+    },
+    {
+      "qid": "gsm8k-0362",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 23",
+      "latency_ms": 1660.0017669998124,
+      "cost_proxy": 257.2,
+      "tokens_in": 153,
+      "tokens_out": 49,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "average_stuffing = (8 + 2) / 2\nchihuahua_total = 4 * 2\ncollie_total = 3 * average_stuffing\nanswer = chihuahua_total + collie_total"
+      }
+    },
+    {
+      "qid": "gsm8k-0230",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 276000",
+      "latency_ms": 1591.4975840005354,
+      "cost_proxy": 245.2,
+      "tokens_in": 133,
+      "tokens_out": 48,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "total_cost = 12 * 20000\ntax = total_cost * 0.10\nregistration_cost = 12 * 1000\nanswer = total_cost + tax + registration_cost"
+      }
+    },
+    {
+      "qid": "gsm8k-1256",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 15",
+      "latency_ms": 1473.0110049999894,
+      "cost_proxy": 242.8,
+      "tokens_in": 177,
+      "tokens_out": 43,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "half_distance = 200 / 2\ntime_hopping = half_distance / 20\ntime_swimming = half_distance / 10\nanswer = time_hopping + time_swimming"
+      }
+    },
+    {
+      "qid": "gsm8k-1147",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 22",
+      "latency_ms": 1848.8017910003691,
+      "cost_proxy": 288.0,
+      "tokens_in": 170,
+      "tokens_out": 55,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "days_for_large = 45 / 5  \ndays_for_medium = 36 / 6  \ndays_for_small = 49 / 7  \ntotal_days = days_for_large + days_for_medium + days_for_small  \nanswer = round(total_days)"
+      }
+    },
+    {
+      "qid": "gsm8k-0648",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 54",
+      "latency_ms": 1351.1576090004382,
+      "cost_proxy": 217.2,
+      "tokens_in": 143,
+      "tokens_out": 40,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "total_people = 25 + 1 + 1\ncupcakes_per_person = 2\ntotal_cupcakes = total_people * cupcakes_per_person\nanswer = total_cupcakes"
+      }
+    },
+    {
+      "qid": "gsm8k-0156",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": false,
+      "output": "Answer: 1600",
+      "latency_ms": 2583.9977169998747,
+      "cost_proxy": 378.4,
+      "tokens_in": 146,
+      "tokens_out": 80,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "monkeys_per_2_months = 200 * 2\ngorillas_per_2_months = 400 * 2\nbaboons_per_2_months = 100 * 2 * 2\ntotal_bananas = monkeys_per_2_months + gorillas_per_2_months + baboons_per_2_months\nanswer = total_bananas"
+      }
+    },
+    {
+      "qid": "gsm8k-1055",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": true,
+      "output": "Answer: 2304",
+      "latency_ms": 1164.9977469996884,
+      "cost_proxy": 186.0,
+      "tokens_in": 115,
+      "tokens_out": 35,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "normal_cost = 120\nincreased_cost = normal_cost * 1.6\nannual_cost = increased_cost * 12\nanswer = annual_cost"
+      }
+    },
+    {
+      "qid": "gsm8k-0789",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-medium",
+      "correct": false,
+      "output": "Answer: -4",
+      "latency_ms": 1963.5090689998833,
+      "cost_proxy": 297.6,
+      "tokens_in": 154,
+      "tokens_out": 59,
+      "cold": false,
+      "load_ms": 0,
+      "cached": false,
+      "extra": {
+        "tool_error": null,
+        "program": "temperature_day = 45  \ntemperature_night = temperature_day - 33  \ncurrent_temperature = temperature_night  \nfreezing_point = 32  \ntemperature_difference = current_temperature - freezing_point  \nlogs_needed = temperature_difference / 5  \nanswer = round(logs_needed)"
+      }
+    }
+  ]
+}

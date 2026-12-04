@@ -155,10 +155,12 @@ def test_tracker_totals_and_jsonl(cfg, tmp_path):
 
 # -- config + measurements ------------------------------------------------------------
 def test_measurements_merge_and_staleness(tmp_path):
+    base = load_config(REPO / "models.yaml", measurements_path=tmp_path / "none.json")
+    med, lar = base.slots["medium"].name, base.slots["large"].name   # whatever models.yaml currently names
     m = tmp_path / "m.json"
     m.write_text(json.dumps({
-        "models": {"qwen3:8b": {"tok_per_s": 33.3}},
-        "swap": {"pair": ["qwen3:4b", "qwen3:8b"], "mean_s": 1.5},
+        "models": {lar: {"tok_per_s": 33.3}},
+        "swap": {"pair": [med, lar], "mean_s": 1.5},
     }))
     cfg = load_config(REPO / "models.yaml", measurements_path=m)
     assert cfg.slots["large"].measured_tok_s == 33.3 and not cfg.slots["large"].measurement_stale

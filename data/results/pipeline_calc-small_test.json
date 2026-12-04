@@ -1,0 +1,272 @@
+{
+  "split": "test",
+  "pipeline": "calc-small",
+  "limit": null,
+  "summary": {
+    "overall": {
+      "n": 13,
+      "accuracy": 0.7692,
+      "mean_latency_ms": 1554.8,
+      "warm_mean_latency_ms": 1554.8,
+      "mean_cost_proxy": 120.2,
+      "n_cold": 0
+    },
+    "reasoning": {
+      "n": 13,
+      "accuracy": 0.7692,
+      "mean_latency_ms": 1554.8,
+      "warm_mean_latency_ms": 1554.8,
+      "mean_cost_proxy": 120.2,
+      "n_cold": 0
+    }
+  },
+  "results": [
+    {
+      "qid": "gsm8k-1196",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 75",
+      "latency_ms": 1064.1745289997289,
+      "cost_proxy": 86.7,
+      "tokens_in": 120,
+      "tokens_out": 39,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "packs_red = 5  \npacks_black = packs_red * 2  \ntotal_pens = packs_red * 5 + packs_black * 5  \nanswer = total_pens"
+      }
+    },
+    {
+      "qid": "gsm8k-0753",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 128",
+      "latency_ms": 1371.60666400041,
+      "cost_proxy": 109.99,
+      "tokens_in": 137,
+      "tokens_out": 51,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "glass_count = 8 * 12  \nplate_count = 4 * 12  \nbroken_glasses = 10  \nbroken_plates = 6  \nanswer = glass_count - broken_glasses + plate_count - broken_plates"
+      }
+    },
+    {
+      "qid": "gsm8k-0350",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 8",
+      "latency_ms": 2810.5711799994424,
+      "cost_proxy": 203.66,
+      "tokens_in": 158,
+      "tokens_out": 104,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "hour_yoga_mon = 1  \nhour_cooking_tue = 3 * hour_yoga_mon  \nhour_cheese_tasting_wed = 0.5  \nhour_museum_tour_thu = 0.5 * hour_cooking_tue  \nhour_errands_fri = 2  \ntotal_hours = hour_yoga_mon + hour_cooking_tue + hour_cheese_tasting_wed + hour_museum_tour_thu + hour_errands_fri  \nanswer = total_hours"
+      }
+    },
+    {
+      "qid": "gsm8k-0966",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 48",
+      "latency_ms": 1665.4655140007435,
+      "cost_proxy": 123.75999999999999,
+      "tokens_in": 188,
+      "tokens_out": 54,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "brownies = 12  \noffice_brownies = 6  \nhome_brownies = 48  \neaten_brownies = 18  \nanswer = brownies + office_brownies + home_brownies - eaten_brownies"
+      }
+    },
+    {
+      "qid": "gsm8k-0243",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": false,
+      "output": "Answer: 850",
+      "latency_ms": 859.3272840007558,
+      "cost_proxy": 71.91,
+      "tokens_in": 143,
+      "tokens_out": 28,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "minutes_left = 1000 - (30 * 15) + 300  \nanswer = minutes_left"
+      }
+    },
+    {
+      "qid": "gsm8k-0362",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 23",
+      "latency_ms": 1077.706990000479,
+      "cost_proxy": 86.87,
+      "tokens_in": 161,
+      "tokens_out": 35,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "mark = 2  \ncollie = (8 + 2) / 2  \ntotal = 4 * mark + 3 * collie  \nanswer = total"
+      }
+    },
+    {
+      "qid": "gsm8k-0230",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 276000",
+      "latency_ms": 1492.8205639994303,
+      "cost_proxy": 115.76999999999998,
+      "tokens_in": 141,
+      "tokens_out": 54,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "car_price = 20000  \ntax = car_price * 0.10  \nregistration = 1000  \ntotal = car_price * 12 + tax * 12 + registration * 12  \nanswer = total"
+      }
+    },
+    {
+      "qid": "gsm8k-1256",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 15",
+      "latency_ms": 1804.2979570002444,
+      "cost_proxy": 136.85,
+      "tokens_in": 185,
+      "tokens_out": 62,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "speed_land = 20  \nspeed_water = 10  \ndistance_land = 100  \ndistance_water = 100  \ntime_land = distance_land / speed_land  \ntime_water = distance_water / speed_water  \ntotal_time = time_land + time_water  \nanswer = total_time"
+      }
+    },
+    {
+      "qid": "gsm8k-1147",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 22",
+      "latency_ms": 1128.6576339994099,
+      "cost_proxy": 89.75999999999999,
+      "tokens_in": 178,
+      "tokens_out": 35,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "day = 45 / 5  \nday = day + 36 / 6  \nday = day + 49 / 7  \nanswer = day"
+      }
+    },
+    {
+      "qid": "gsm8k-0648",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": false,
+      "output": "",
+      "latency_ms": 3990.171884000347,
+      "cost_proxy": 297.66999999999996,
+      "tokens_in": 151,
+      "tokens_out": 160,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": "syntax error in 'answer = answer + 2 *'",
+        "program": "name = 25  \nanswer = name * 3  \nanswer = answer + 2 * 3  \nanswer = answer + 2 * 3  \nanswer = answer + 2 * 3  \nanswer = answer + 2 * 3  \nanswer = answer + 2 * 3  \nanswer = answer + 2 * 3  \nanswer = answer + 2 * 3  \nanswer = answer + 2 * 3  \nanswer = answer + 2 * 3  \nanswer = answer + 2 * 3  \nanswer ="
+      }
+    },
+    {
+      "qid": "gsm8k-0156",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 1400",
+      "latency_ms": 1206.6844070006937,
+      "cost_proxy": 97.58,
+      "tokens_in": 154,
+      "tokens_out": 42,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "banana1 = 200  \nbanana2 = 400  \nbanana3 = 100  \ntotal = banana1 + banana2 + banana3  \nanswer = total * 2"
+      }
+    },
+    {
+      "qid": "gsm8k-1055",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": true,
+      "output": "Answer: 2304",
+      "latency_ms": 690.8170389997395,
+      "cost_proxy": 61.709999999999994,
+      "tokens_in": 123,
+      "tokens_out": 24,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "cost = 120 * 1.6  \ntotal = cost * 12  \nanswer = total"
+      }
+    },
+    {
+      "qid": "gsm8k-0789",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "calc-small",
+      "correct": false,
+      "output": "Answer: 2.4",
+      "latency_ms": 1050.6398299999091,
+      "cost_proxy": 80.24000000000001,
+      "tokens_in": 162,
+      "tokens_out": 31,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "tool_error": null,
+        "program": "temperature = 45  \ncold = 33  \nheat = 5  \nlogs = (temperature - cold) / heat  \nanswer = logs"
+      }
+    }
+  ]
+}

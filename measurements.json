@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-02T19:00:00+00:00",
+  "measured_at": "2026-12-03T15:51:44+00:00",
   "ollama_version": "0.40.18",
   "prompt": "Explain in about 100 words how a hash table handles collisions.",
   "max_new_tokens": 128,
@@ -7,23 +7,23 @@
     "qwen3:1.7b": {
       "slot": "small",
       "device": "cpu",
-      "tok_per_s": 42.69,
-      "latency_ms": 2555.8,
+      "tok_per_s": 45.06,
+      "latency_ms": 2421.9,
       "tokens_out": 109,
-      "first_call_load_ms": 0.7,
+      "first_call_load_ms": 1028.3,
       "residency": {
         "size_bytes": 1668724816,
         "size_vram_bytes": 0,
         "gpu_fraction": 0.0
       }
     },
-    "qwen3:4b": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
       "slot": "medium",
       "device": "gpu",
-      "tok_per_s": 48.02,
-      "latency_ms": 2669.6,
-      "tokens_out": 128,
-      "first_call_load_ms": 3021.6,
+      "tok_per_s": 53.54,
+      "latency_ms": 2300.1,
+      "tokens_out": 123,
+      "first_call_load_ms": 2953.4,
       "residency": {
         "size_bytes": 2900078099,
         "size_vram_bytes": 2900078099,
@@ -33,10 +33,10 @@
     "qwen3:8b": {
       "slot": "large",
       "device": "gpu",
-      "tok_per_s": 20.08,
-      "latency_ms": 4483.5,
+      "tok_per_s": 22.16,
+      "latency_ms": 4064.8,
       "tokens_out": 90,
-      "first_call_load_ms": 4191.4,
+      "first_call_load_ms": 3889.2,
       "residency": {
         "size_bytes": 5549106132,
         "size_vram_bytes": 4396081478,
@@ -46,18 +46,18 @@
   },
   "swap": {
     "pair": [
-      "qwen3:4b",
+      "qwen3:4b-instruct-2507-q4_K_M",
       "qwen3:8b"
     ],
-    "cold_s": 2.598,
-    "mean_s": 2.947,
+    "cold_s": 2.498,
+    "mean_s": 2.764,
     "loads_ms": [
-      2598.1,
-      3282.3,
-      2601.9,
-      3298.0,
-      2592.6,
-      3293.8
+      2497.7,
+      3090.9,
+      2413.7,
+      3063.3,
+      2514.5,
+      3065.0
     ],
     "n": 6
   },

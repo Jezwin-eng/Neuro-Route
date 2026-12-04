@@ -85,9 +85,11 @@ def server():
     yield f"http://127.0.0.1:{srv.server_port}"
     srv.shutdown()
 
+MOCK_NAMES = {"small": "qwen3:1.7b", "medium": "qwen3:4b", "large": "qwen3:8b"}   # what the mock server knows
 
 def test_backend_roundtrip_parses_durations(server, tmp_path):
     cfg = load_config(REPO / "models.yaml", measurements_path=tmp_path / "none.json")
+    cfg.slots["large"].name = MOCK_NAMES["large"]        # independent of what models.yaml currently uses
     r = ModelClient(cfg, OllamaBackend(server)).generate("large", "hi")
     assert r.output == "mock answer"
     assert r.tokens_in == 15 and r.tokens_out == 100
@@ -108,6 +110,8 @@ def test_missing_model_gives_pull_hint(server):
 def test_measure_script_end_to_end(server, tmp_path):
     raw = yaml.safe_load((REPO / "models.yaml").read_text())
     raw["runtime"]["ollama_url"] = server
+    for slot, name in MOCK_NAMES.items():                 # independent of what models.yaml currently uses
+        raw["slots"][slot]["name"] = name
     cfg_path = tmp_path / "models.yaml"
     cfg_path.write_text(yaml.safe_dump(raw))
     out = tmp_path / "measurements.json"

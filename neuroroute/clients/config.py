@@ -65,6 +65,7 @@ class EmbedderConfig:
     name: str = "sentence-transformers/all-MiniLM-L6-v2"
     device: str = "cpu"
     size_gb: float = 0.1
+    size_weight: float = 0.022   # params in billions, for the cost proxy
 
 
 @dataclass

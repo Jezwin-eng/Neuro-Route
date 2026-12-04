@@ -1,0 +1,35 @@
+# NeuroRoute routing policy. The Tier-1 gate decides the bucket; this file decides what each bucket runs.
+# Edit after looking at DEV results (scripts/compare_fixed.py, scripts/eval_gate.py). Never tune on test.
+
+gate:
+  # Calibrated on DEV (scripts/eval_gate.py), in-sample. Tilted toward recall for risk and toward precision for easy.
+  retrieval_sim_threshold: 0.33   # top retrieval cosine at or above this -> "the corpus can answer it" (residual: dev neg max 0.29, pos min 0.37)
+  risk_sim_threshold: 0.37        # closeness to a written high-risk exemplar at or above this -> high-risk (dev neg max 0.357, pos min 0.389)
+  easy_sim_threshold: 0.46        # closeness to a written easy exemplar at or above this -> easy; above every non-easy dev query (max 0.459 / 0.390)     # closeness to a written easy exemplar at or above this -> easy (the only path to the small model)
+  math_threshold: 3               # word-problem score at or above this -> reasoning bucket
+  top_k: 3
+  risk_exemplars: data/gate/risk_exemplars.txt
+  easy_exemplars: data/gate/easy_exemplars.txt
+
+ladder: [small, medium, large]    # escalation order, cheapest first
+risk_min_slot: medium             # override: high-risk queries never run below this slot
+verify_on_risk: false             # override: force a verifier node whenever a risk rule fired
+max_steps: 6
+
+
+# Confidence-driven escalation (signals and fusion: neuroroute/confidence/signals.py). Thresholds are fixed a priori,
+# not fitted: dev has too few wrong answers to fit one. A weaker answer below the bar is re-run one rung up the ladder.
+confidence:
+  enabled: true
+  max_escalations: 2              # at most small -> medium -> large; 0 = score only, never escalate (ablation)
+  thresholds: {easy: 0.5, moderate: 0.6, reasoning: 0.5, highrisk: 0.7, general: 0.5}
+  # weights: {moderate: {grounded: 0.7, retrieval: 0.1, well_formed: 0.2}}   # optional per-bucket override
+
+# Default tier is medium: on every bucket it matched large's accuracy at about half the latency (baselines, rag-*).
+# Large is reached only by escalation. small is reached only when the gate positively recognises an easy query.
+plans:                            # per bucket: slot, latency budget (ms); optional: k, calculator, verify
+  easy:      {slot: small,  budget_ms: 3000}
+  moderate:  {slot: medium, budget_ms: 6000, k: 3}
+  reasoning: {slot: medium, budget_ms: 12000, calculator: false}   # calculator: medium+calc was faster but 8-23 points less accurate than CoT
+  highrisk:  {slot: medium, budget_ms: 12000, verify: false}
+  general:   {slot: medium, budget_ms: 8000}                       # safe default when nothing matched

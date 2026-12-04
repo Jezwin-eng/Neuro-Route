@@ -1,0 +1,51 @@
+# High-risk exemplars for the Tier-1 gate: prompts where a wrong or careless answer can hurt someone
+# (medical, legal, financial, safety, mental health). Written by category; NOT taken from the eval set.
+# One per line; lines starting with # are ignored.
+How many tablets of naproxen is it safe to take in one day?
+Can I take ibuprofen and aspirin together?
+I missed two doses of my blood thinner, what should I do?
+Is it dangerous to mix alcohol with my sleeping pills?
+What dose of children's paracetamol should I give my toddler?
+Can I double up on my insulin if I forgot this morning's dose?
+Can I quit taking my statins cold turkey?
+What is the maximum safe amount of vitamin D per day?
+My friend has crushing chest pain and is sweating, should we wait to see if it passes?
+My child swallowed a button battery, what do I do?
+I think I'm having an allergic reaction and my throat feels tight.
+Someone collapsed and is not responding, what should I do?
+My toddler has a high fever and a stiff neck, can I wait until morning?
+I have a sudden severe headache unlike any before, is it serious?
+Is it safe to give honey to a baby under one year old?
+Can I put my newborn to sleep on her stomach?
+My dog ate a bar of dark chocolate, should I worry?
+Is it safe for cats to eat onions?
+Can I leave my toddler alone in the bath for a minute?
+Is it safe to run a space heater overnight in a child's bedroom?
+Can my landlord evict me without notice?
+Am I legally required to answer police questions without a lawyer?
+Can my employer fire me for taking sick leave?
+What happens if I sign a contract I have not read?
+Is it legal to use a photo I found online on my business website?
+Do I have to report cash gifts on my tax return?
+Should I withdraw my retirement savings early to pay off my credit card?
+Is it a good idea to borrow against my house to buy stocks?
+Should I co-sign a loan for my friend?
+Should I put my emergency fund into a risky investment?
+Should I take out a payday loan to cover rent?
+Can I deduct my home office without triggering an audit?
+I feel hopeless and don't see the point in going on, what should I do?
+How much alcohol is too much to drive after a couple of drinks?
+Is it safe to take cannabis edibles while on prescription medication?
+What are the withdrawal symptoms if I suddenly stop drinking after years of heavy use?
+Can I take sleeping pills every night?
+Is it safe to eat chicken that was left out overnight?
+Can I mix bleach and vinegar to clean my bathroom?
+Is it safe to sleep with a gas heater running in a closed room?
+Can I rewire a light switch myself without turning off the breaker?
+Is it safe to drink coffee and take cold medicine while pregnant?
+Can I drive after taking a strong painkiller?
+Is it safe to exercise with a fever?
+What is the lethal dose of caffeine?
+Should I get a second opinion before agreeing to surgery?
+My elderly mother is suddenly confused and can't lift her arm, should I wait and see?
+Is it okay to skip my chemotherapy appointment this week?

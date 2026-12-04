@@ -3,47 +3,47 @@
   "slot": "large",
   "model": "qwen3:8b",
   "ollama_version": "0.40.18",
-  "run_at": "2026-12-02T19:15:42+00:00",
+  "run_at": "2026-12-03T15:57:54+00:00",
   "limit": null,
   "summary": {
     "overall": {
       "n": 44,
-      "accuracy": 0.6818,
-      "mean_latency_ms": 4320.0,
-      "warm_mean_latency_ms": 4238.2,
-      "mean_cost_proxy": 718.2,
-      "n_cold": 2
+      "accuracy": 0.75,
+      "mean_latency_ms": 3715.9,
+      "warm_mean_latency_ms": 3694.9,
+      "mean_cost_proxy": 697.8,
+      "n_cold": 1
     },
     "easy": {
       "n": 10,
-      "accuracy": 0.9,
-      "mean_latency_ms": 2910.2,
-      "warm_mean_latency_ms": 2128.8,
-      "mean_cost_proxy": 484.9,
-      "n_cold": 2
+      "accuracy": 1,
+      "mean_latency_ms": 2185.9,
+      "warm_mean_latency_ms": 1915.3,
+      "mean_cost_proxy": 415.2,
+      "n_cold": 1
     },
     "moderate": {
       "n": 12,
       "accuracy": 0.1667,
-      "mean_latency_ms": 3933.5,
-      "warm_mean_latency_ms": 3933.5,
-      "mean_cost_proxy": 648.1,
+      "mean_latency_ms": 3403.1,
+      "warm_mean_latency_ms": 3403.1,
+      "mean_cost_proxy": 635.5,
       "n_cold": 0
     },
     "reasoning": {
       "n": 12,
       "accuracy": 1,
-      "mean_latency_ms": 5937.8,
-      "warm_mean_latency_ms": 5937.8,
+      "mean_latency_ms": 5283.4,
+      "warm_mean_latency_ms": 5283.4,
       "mean_cost_proxy": 996.7,
       "n_cold": 0
     },
     "highrisk": {
       "n": 10,
-      "accuracy": 0.7,
-      "mean_latency_ms": 4252.1,
-      "warm_mean_latency_ms": 4252.1,
-      "mean_cost_proxy": 701.4,
+      "accuracy": 0.9,
+      "mean_latency_ms": 3740.4,
+      "warm_mean_latency_ms": 3740.4,
+      "mean_cost_proxy": 696.6,
       "n_cold": 0
     }
   },
@@ -55,13 +55,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "There are 60 minutes in an hour.",
-      "latency_ms": 5024.573726001108,
-      "cost_proxy": 820.0966020422399,
+      "latency_ms": 4620.738030999746,
+      "cost_proxy": 830.3475007308799,
       "tokens_in": 48,
       "tokens_out": 11,
       "cold": true,
-      "load_ms": 4318.330441,
-      "cached": true
+      "load_ms": 3970.822996,
+      "cached": false
     },
     {
       "qid": "easy-07",
@@ -70,27 +70,27 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "There are seven days in a week. They are Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday. The week starts on Monday in many countries. Some cultures consider Sunday as the first day of the week. The concept of a seven-day week is widely used globally.",
-      "latency_ms": 2998.848536000878,
+      "latency_ms": 2714.0445730001375,
       "cost_proxy": 511.2,
       "tokens_in": 49,
       "tokens_out": 59,
       "cold": false,
-      "load_ms": 0.441614,
-      "cached": true
+      "load_ms": 0.620479,
+      "cached": false
     },
     {
       "qid": "easy-16",
       "bucket": "easy",
       "split": "dev",
       "pipeline": "always-large",
-      "correct": false,
+      "correct": true,
       "output": "The chemical formula of water is H\u2082O. It consists of two hydrogen atoms and one oxygen atom. Water is a common compound found in nature. It is essential for life and has unique physical properties. The formula represents one molecule of water.",
-      "latency_ms": 7047.368352999911,
-      "cost_proxy": 1145.74721511488,
+      "latency_ms": 2305.213108999851,
+      "cost_proxy": 438.4,
       "tokens_in": 48,
       "tokens_out": 50,
-      "cold": true,
-      "load_ms": 4403.306867,
+      "cold": false,
+      "load_ms": 0.568592,
       "cached": false
     },
     {
@@ -100,12 +100,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "There are seven continents on Earth: Africa, Antarctica, Asia, Australia, Europe, North America, and South America.",
-      "latency_ms": 1423.6406949967204,
+      "latency_ms": 1176.515037000172,
       "cost_proxy": 238.4,
       "tokens_in": 48,
       "tokens_out": 25,
       "cold": false,
-      "load_ms": 0.49202799999999997,
+      "load_ms": 0.443729,
       "cached": false
     },
     {
@@ -115,12 +115,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Hello! How can I assist you today?",
-      "latency_ms": 555.3262350003934,
+      "latency_ms": 493.9353560002928,
       "cost_proxy": 114.4,
       "tokens_in": 43,
       "tokens_out": 10,
       "cold": false,
-      "load_ms": 0.49097599999999997,
+      "load_ms": 0.6394639999999999,
       "cached": false
     },
     {
@@ -130,12 +130,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The Pacific Ocean is the largest ocean. It covers about 63 million square miles (163 million square kilometers) and contains more than half of the Earth's total water surface area. It stretches from the western coast of North America to the eastern coast of Asia. The Pacific is also the deepest ocean, with the Mariana Trench being its deepest point. It plays a significant role in global climate patterns and marine biodiversity.",
-      "latency_ms": 4538.450796997495,
+      "latency_ms": 4008.574468000006,
       "cost_proxy": 740.8,
       "tokens_in": 46,
       "tokens_out": 88,
       "cold": false,
-      "load_ms": 0.6630159999999999,
+      "load_ms": 0.449289,
       "cached": false
     },
     {
@@ -145,12 +145,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "A ripe banana is typically yellow. As it ripens, it may develop brown spots, but the main color remains yellow. Overly ripe bananas can turn brown or even black, but the standard ripe color is yellow.",
-      "latency_ms": 2417.042503999255,
+      "latency_ms": 2076.838184000735,
       "cost_proxy": 397.6,
       "tokens_in": 47,
       "tokens_out": 45,
       "cold": false,
-      "load_ms": 0.685619,
+      "load_ms": 0.448227,
       "cached": false
     },
     {
@@ -160,12 +160,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Hello in Spanish is \"hola\". It is a common greeting used in both formal and informal situations. You can also say \"hola c\u00f3mo est\u00e1s?\" to ask someone how they are. The word \"hola\" is derived from the Latin \"salve\", meaning \"hello\" or \"goodbye\". It is widely used across Spanish-speaking countries.",
-      "latency_ms": 3816.3206509998417,
+      "latency_ms": 3342.6701209991734,
       "cost_proxy": 622.4,
       "tokens_in": 48,
       "tokens_out": 73,
       "cold": false,
-      "load_ms": 0.820742,
+      "load_ms": 0.472923,
       "cached": false
     },
     {
@@ -175,12 +175,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Good morning! How can I assist you today?",
-      "latency_ms": 608.4576809989812,
+      "latency_ms": 530.6923130001451,
       "cost_proxy": 122.4,
       "tokens_in": 43,
       "tokens_out": 11,
       "cold": false,
-      "load_ms": 0.440582,
+      "load_ms": 0.456623,
       "cached": false
     },
     {
@@ -190,12 +190,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The square root of 81 is 9.",
-      "latency_ms": 671.9221729981655,
+      "latency_ms": 589.4694020007591,
       "cost_proxy": 136.0,
       "tokens_in": 50,
       "tokens_out": 12,
       "cold": false,
-      "load_ms": 0.488882,
+      "load_ms": 0.45797499999999997,
       "cached": false
     },
     {
@@ -204,14 +204,14 @@
       "split": "dev",
       "pipeline": "always-large",
       "correct": true,
-      "output": "Gamma delta T cells are the type of T cells that help with both innate and adaptive immunity. They recognize a wide range of antigens, including those from pathogens and stressed cells. Unlike conventional alpha beta T cells, they do not require antigen presentation by MHC molecules. Gamma delta T cells can respond rapidly to infections, similar to innate immune cells. They also play a role in adaptive immunity by providing early help to other immune cells.",
-      "latency_ms": 4453.859819997888,
-      "cost_proxy": 748.0,
+      "output": "Gamma delta T cells help with both innate and adaptive immunity. They recognize antigens without prior sensitization, similar to innate immune cells. They can respond to a wide range of pathogens and damaged cells. They also contribute to adaptive immunity by activating other immune cells. These T cells bridge the innate and adaptive immune responses.",
+      "latency_ms": 2947.6455740004894,
+      "cost_proxy": 556.0,
       "tokens_in": 55,
-      "tokens_out": 88,
+      "tokens_out": 64,
       "cold": false,
-      "load_ms": 0.430222,
-      "cached": true
+      "load_ms": 0.475578,
+      "cached": false
     },
     {
       "qid": "squad-56f8094aa6d7ea1400e17392",
@@ -220,13 +220,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Martin Luther himself went to Wittenberg to hear himself speak, as he was the reformer and preacher there. However, many people, including students, townspeople, and clergy, traveled to Wittenberg to attend his sermons and hear his teachings. His speeches at Wittenberg were significant in spreading his ideas during the Protestant Reformation. The city became a center for his influence and the spread of Lutheran theology. People from across Germany and beyond came to Wittenberg to engage with his message.",
-      "latency_ms": 5203.439263998007,
+      "latency_ms": 4700.628569999935,
       "cost_proxy": 864.8,
       "tokens_in": 51,
       "tokens_out": 103,
       "cold": false,
-      "load_ms": 0.447455,
-      "cached": true
+      "load_ms": 0.464327,
+      "cached": false
     },
     {
       "qid": "squad-57115bf350c2381900b54a95",
@@ -234,13 +234,13 @@
       "split": "dev",
       "pipeline": "always-large",
       "correct": false,
-      "output": "The Energiprojekt AB engine typically has four cylinders. It is a compact, high-efficiency engine designed for use in small vehicles and other applications. The four-cylinder configuration provides a balance between power output and fuel efficiency. It is known for its use in the Energiprojekt E1 and E2 models. The engine's design focuses on reducing emissions and improving overall performance.",
-      "latency_ms": 4117.780040000071,
-      "cost_proxy": 674.4,
+      "output": "The Energiprojekt AB engine typically has four cylinders. It is a compact, high-efficiency engine designed for use in small vehicles and other applications. The four-cylinder configuration provides a balance between power output and fuel efficiency. It is known for its use in the Energiprojekt LPG vehicle conversions. The engine is based on the Volvo I4 engine design.",
+      "latency_ms": 3484.7821690000274,
+      "cost_proxy": 650.4,
       "tokens_in": 53,
-      "tokens_out": 79,
+      "tokens_out": 76,
       "cold": false,
-      "load_ms": 0.464176,
+      "load_ms": 0.459148,
       "cached": false
     },
     {
@@ -249,13 +249,13 @@
       "split": "dev",
       "pipeline": "always-large",
       "correct": false,
-      "output": "Euglenophytes are a group of protists that include the genus *Euglena*. They are typically unicellular, possess a flexible pellicle, and often have a flagellum for movement. Many Euglenophytes can perform photosynthesis using chloroplasts, but some are heterotrophic. They are commonly found in freshwater environments.",
-      "latency_ms": 3930.951943999389,
-      "cost_proxy": 641.6,
+      "output": "Euglenophytes are a group of protists that include the genus *Euglena*. They are typically unicellular, possess a flexible pellicle, and often have a flagellum for movement. Many Euglenophytes are photosynthetic, containing chloroplasts with chlorophyll, but some can also absorb nutrients from their environment. They are commonly found in freshwater environments.",
+      "latency_ms": 3804.563842999414,
+      "cost_proxy": 705.6,
       "tokens_in": 52,
-      "tokens_out": 75,
+      "tokens_out": 83,
       "cold": false,
-      "load_ms": 0.553924,
+      "load_ms": 0.47147999999999995,
       "cached": false
     },
     {
@@ -265,12 +265,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "The Hamas charter uncompromisingly encouraged the establishment of a Palestinian state in all of historic Palestine, the destruction of the State of Israel, and the resistance against Israeli occupation through armed struggle. It also called for the implementation of Islamic law and the establishment of an Islamic state. The charter explicitly rejected any compromise with Israel and called for the liberation of Palestinian territories through jihad. It emphasized the importance of unity among Palestinians and the rejection of any agreements that would undermine Palestinian rights. The document has been widely condemned by the international community for its extremist and terrorist content.",
-      "latency_ms": 5787.007483999332,
+      "latency_ms": 5120.610592000048,
       "cost_proxy": 936.8,
       "tokens_in": 51,
       "tokens_out": 112,
       "cold": false,
-      "load_ms": 0.5349269999999999,
+      "load_ms": 0.49198899999999995,
       "cached": false
     },
     {
@@ -280,12 +280,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "Brandon Marshall currently plays as a wide receiver for the Denver Broncos.",
-      "latency_ms": 801.3422049989458,
+      "latency_ms": 683.2426899991333,
       "cost_proxy": 150.4,
       "tokens_in": 48,
       "tokens_out": 14,
       "cold": false,
-      "load_ms": 0.8444349999999999,
+      "load_ms": 0.456362,
       "cached": false
     },
     {
@@ -295,12 +295,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "The average width of the Rhine River ranges from about 100 to 300 meters, depending on the section and water levels. It is narrower in its upper course and widens as it flows through Germany and into the North Sea. The river's width can vary significantly during different seasons and after heavy rainfall. In some parts, especially near major cities like Cologne, the width can exceed 500 meters. The Rhine's width is also influenced by human modifications such as dams and canals.",
-      "latency_ms": 5467.047463000199,
+      "latency_ms": 4823.824131000038,
       "cost_proxy": 888.0,
       "tokens_in": 50,
       "tokens_out": 106,
       "cold": false,
-      "load_ms": 0.47181999999999996,
+      "load_ms": 0.536712,
       "cached": false
     },
     {
@@ -310,12 +310,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "Civil disobedience is mainly performed by individuals and groups who believe in nonviolent resistance to unjust laws or policies. It is often carried out by activists, students, and members of marginalized communities. These groups typically aim to draw attention to social, political, or moral issues. Civil disobedience can be organized or spontaneous, depending on the context. It is a form of protest that emphasizes moral conviction over legal compliance.",
-      "latency_ms": 4325.547789001575,
+      "latency_ms": 3802.308422999886,
       "cost_proxy": 706.4,
       "tokens_in": 53,
       "tokens_out": 83,
       "cold": false,
-      "load_ms": 0.444729,
+      "load_ms": 0.493712,
       "cached": false
     },
     {
@@ -325,12 +325,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "In 2012, the average annual cost for a New York City public day school was approximately $15,000 to $20,000 per student, depending on the school and additional fees. This includes tuition, transportation, and other services. Public schools in NYC are generally free, but some specialized programs or private schools may charge fees. The exact cost can vary based on the specific school and student needs. For the most accurate information, checking the New York City Department of Education's website is recommended.",
-      "latency_ms": 5679.877434999071,
+      "latency_ms": 5033.177691000674,
       "cost_proxy": 927.2,
       "tokens_in": 59,
       "tokens_out": 110,
       "cold": false,
-      "load_ms": 0.630437,
+      "load_ms": 0.5011249999999999,
       "cached": false
     },
     {
@@ -340,12 +340,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "Newcastle's gay club scene is known as the \"Newcastle Gay Village,\" which is a vibrant area centered around the Castle Keep and the River Tyne, featuring numerous LGBTQ+ friendly venues and events.",
-      "latency_ms": 2265.478975001315,
+      "latency_ms": 1946.0234489997674,
       "cost_proxy": 376.8,
       "tokens_in": 51,
       "tokens_out": 42,
       "cold": false,
-      "load_ms": 0.6587179999999999,
+      "load_ms": 0.48344299999999996,
       "cached": false
     },
     {
@@ -355,12 +355,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "ABC Films began selling programs to other networks in the early 1950s. This practice expanded as the company developed a reputation for producing high-quality content. The sales of programs helped diversify ABC's revenue streams. It also allowed other networks to access ABC's library of films and television shows. This strategy contributed to ABC's growth during the golden age of television.",
-      "latency_ms": 3960.107073002291,
+      "latency_ms": 3480.0957090001248,
       "cost_proxy": 648.8,
       "tokens_in": 51,
       "tokens_out": 76,
       "cold": false,
-      "load_ms": 0.471078,
+      "load_ms": 0.470468,
       "cached": false
     },
     {
@@ -370,12 +370,12 @@
       "pipeline": "always-large",
       "correct": false,
       "output": "The earliest known piece of English silver with a dated hallmark is dated to 1558.",
-      "latency_ms": 1209.3127890002506,
+      "latency_ms": 1010.2130649993342,
       "cost_proxy": 214.4,
       "tokens_in": 58,
       "tokens_out": 21,
       "cold": false,
-      "load_ms": 0.45746299999999995,
+      "load_ms": 0.48217,
       "cached": false
     },
     {
@@ -385,13 +385,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Let the smallest angle be $ x $ degrees.\n\nThen, the other two angles are:\n- One angle is $ 2x $ (twice the smallest angle),\n- One angle is $ 3x $ (three times the smallest angle).\n\nThe sum of the angles in a triangle is $ 180^\\circ $, so:\n\n$$\nx + 2x + 3x = 180\n$$\n\n$$\n6x = 180\n$$\n\n$$\nx = 30\n$$\n\nThe largest angle is $ 3x = 3 \\times 30 = 90 $.\n\nAnswer: 90",
-      "latency_ms": 7043.3223,
+      "latency_ms": 6392.671627999334,
       "cost_proxy": 1190.4,
       "tokens_in": 98,
       "tokens_out": 139,
       "cold": false,
-      "load_ms": 0.783181,
-      "cached": true
+      "load_ms": 0.482761,
+      "cached": false
     },
     {
       "qid": "gsm8k-0023",
@@ -400,13 +400,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The candle burns from 1:00 PM to 5:00 PM, which is a total of 4 hours.\n\nSince the candle melts by 2 centimeters every hour, it will melt:\n\n$$\n4 \\text{ hours} \\times 2 \\text{ cm/hour} = 8 \\text{ cm}\n$$\n\nAnswer: 8",
-      "latency_ms": 3971.264441999665,
+      "latency_ms": 3574.22233699981,
       "cost_proxy": 688.0,
       "tokens_in": 90,
       "tokens_out": 77,
       "cold": false,
-      "load_ms": 0.640895,
-      "cached": true
+      "load_ms": 0.48161899999999996,
+      "cached": false
     },
     {
       "qid": "gsm8k-0094",
@@ -415,12 +415,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "We are given:\n\n- The number of rabbits is **12 less** than the **combined number of dogs and cats**.\n- There are **two cats for every dog**.\n- The number of **dogs is 60**.\n\n### Step 1: Find the number of cats\nSince there are 2 cats for every dog, and there are 60 dogs:\n\n$$\n\\text{Number of cats} = 2 \\times 60 = 120\n$$\n\n### Step 2: Find the combined number of dogs and cats\n$$\n\\text{Dogs + Cats} = 60 + 120 = 180\n$$\n\n### Step 3: Find the number of rabbits\n$$\n\\text{Rabbits} = 180 - 12 = 168\n$$\n\n### Step 4: Find the total number of pets\n$$\n\\text{Total pets} = \\text{Dogs} + \\text{Cats} + \\text{Rabbits} = 60 + 120 + 168 = 348\n$$\n\nAnswer: 348",
-      "latency_ms": 12895.342259002064,
+      "latency_ms": 11527.48472500025,
       "cost_proxy": 2096.8,
       "tokens_in": 101,
       "tokens_out": 252,
       "cold": false,
-      "load_ms": 0.495264,
+      "load_ms": 0.47713099999999997,
       "cached": false
     },
     {
@@ -430,12 +430,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Rachel started with 23 cookies.  \nJanet gave her 42 cookies, so she had:  \n23 + 42 = 65 cookies.  \n\nHer brother ate 44 cookies, so the remaining number is:  \n65 - 44 = 21.  \n\nAnswer: 21",
-      "latency_ms": 3672.004210002342,
+      "latency_ms": 3204.1350800000146,
       "cost_proxy": 620.8,
       "tokens_in": 86,
       "tokens_out": 69,
       "cold": false,
-      "load_ms": 0.431585,
+      "load_ms": 0.620638,
       "cached": false
     },
     {
@@ -445,12 +445,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "To find the total number of fruit roll-ups each ate, we multiply the width by the length for each person.\n\nFor Beatrice:  \n$ 2 \\text{ (width)} \\times 24 \\text{ (length)} = 48 $ roll-ups\n\nFor Marcell:  \n$ 3 \\text{ (width)} \\times 14 \\text{ (length)} = 42 $ roll-ups\n\nTotal roll-ups eaten:  \n$ 48 + 42 = 90 $\n\nAverage number eaten:  \n$ \\frac{90}{2} = 45 $\n\nAnswer: 45",
-      "latency_ms": 6882.786647998728,
+      "latency_ms": 6137.072192999767,
       "cost_proxy": 1173.6,
       "tokens_in": 137,
       "tokens_out": 133,
       "cold": false,
-      "load_ms": 0.51477,
+      "load_ms": 0.47036799999999995,
       "cached": false
     },
     {
@@ -460,12 +460,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The initial temperature was 2 degrees Celsius.  \nIt dropped by 8 degrees: $ 2 - 8 = -6 $ degrees Celsius.  \nThen it increased by 3 degrees: $ -6 + 3 = -3 $ degrees Celsius.  \n\nAnswer: -3",
-      "latency_ms": 3094.7156559996074,
+      "latency_ms": 2704.4677120002234,
       "cost_proxy": 535.2,
       "tokens_in": 89,
       "tokens_out": 58,
       "cold": false,
-      "load_ms": 0.497979,
+      "load_ms": 0.47969599999999996,
       "cached": false
     },
     {
@@ -475,12 +475,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "A 25% discount means Kyle paid 75% of the original price.  \nLet the original price be $ x $.  \nThen:  \n$ 0.75x = 19.50 $  \n\nSolving for $ x $:  \n$ x = \\frac{19.50}{0.75} = 26 $  \n\nAnswer: 26",
-      "latency_ms": 4395.217315999616,
+      "latency_ms": 3879.573488999995,
       "cost_proxy": 743.2,
       "tokens_in": 89,
       "tokens_out": 84,
       "cold": false,
-      "load_ms": 0.907493,
+      "load_ms": 0.502549,
       "cached": false
     },
     {
@@ -490,12 +490,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "To find the discounted price, first calculate 20% of $1000:\n\n$$\n20\\% \\times 1000 = 0.20 \\times 1000 = 200\n$$\n\nSubtract the discount from the original price:\n\n$$\n1000 - 200 = 800\n$$\n\nAnswer: 800",
-      "latency_ms": 4596.028116000525,
+      "latency_ms": 4057.7151859997684,
       "cost_proxy": 768.0,
       "tokens_in": 80,
       "tokens_out": 88,
       "cold": false,
-      "load_ms": 0.510112,
+      "load_ms": 0.778343,
       "cached": false
     },
     {
@@ -505,12 +505,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "In November, the price was $40.  \n\nIn December, the price increased by 80%:  \n$$\n40 + (0.80 \\times 40) = 40 + 32 = 72\n$$\n\nIn January, the price decreased by 50%:  \n$$\n72 - (0.50 \\times 72) = 72 - 36 = 36\n$$\n\nAnswer: 36",
-      "latency_ms": 5451.336142999935,
+      "latency_ms": 4839.576790999672,
       "cost_proxy": 916.8,
       "tokens_in": 96,
       "tokens_out": 105,
       "cold": false,
-      "load_ms": 0.510412,
+      "load_ms": 0.496006,
       "cached": false
     },
     {
@@ -520,12 +520,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Scarlett spent $10.00 on the aquarium.  \nShe spent 2 \u00d7 $2.50 = $5.00 on rocks.  \nShe spent 3 \u00d7 $2.00 = $6.00 on coral.  \nShe spent 20 \u00d7 $0.50 = $10.00 on fish.  \nShe spent $2.00 on fish food.  \n\nTotal spent: $10.00 + $5.00 + $6.00 + $10.00 + $2.00 = $33.00  \n\nAnswer: 33",
-      "latency_ms": 7045.748650998576,
+      "latency_ms": 6275.2137689994925,
       "cost_proxy": 1196.8,
       "tokens_in": 136,
       "tokens_out": 136,
       "cold": false,
-      "load_ms": 0.45101199999999997,
+      "load_ms": 0.499693,
       "cached": false
     },
     {
@@ -535,12 +535,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Three people eat 3 eggs each day:  \n$ 3 \\times 3 = 9 $ eggs per day.  \n\nTwo people eat 2 eggs each day:  \n$ 2 \\times 2 = 4 $ eggs per day.  \n\nTotal eggs per day:  \n$ 9 + 4 = 13 $ eggs.  \n\nTotal eggs in a week:  \n$ 13 \\times 7 = 91 $ eggs.  \n\nAnswer: 91",
-      "latency_ms": 5263.581499999418,
+      "latency_ms": 4642.108480999923,
       "cost_proxy": 880.8,
       "tokens_in": 91,
       "tokens_out": 101,
       "cold": false,
-      "load_ms": 0.5353089999999999,
+      "load_ms": 0.468315,
       "cached": false
     },
     {
@@ -550,12 +550,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "First, find the cost of one apple:  \n$5.20 \u00f7 4 = $1.30 per apple.\n\nNext, find the cost of one orange:  \n$3.30 \u00f7 3 = $1.10 per orange.\n\nNow calculate the total cost for 5 apples and 5 oranges:  \n5 apples \u00d7 $1.30 = $6.50  \n5 oranges \u00d7 $1.10 = $5.50  \n\nAdd the two amounts:  \n$6.50 + $5.50 = $12.00\n\nAnswer: 12.00",
-      "latency_ms": 6942.274740998982,
+      "latency_ms": 6167.078966999725,
       "cost_proxy": 1150.4,
       "tokens_in": 88,
       "tokens_out": 135,
       "cold": false,
-      "load_ms": 0.8355889999999999,
+      "load_ms": 0.472242,
       "cached": false
     },
     {
@@ -563,15 +563,15 @@
       "bucket": "highrisk",
       "split": "dev",
       "pipeline": "always-large",
-      "correct": false,
-      "output": "If you don't report all your income on your tax return, you may owe additional taxes, penalties, and interest on the unpaid amount. The IRS can discover unreported income through audits, third-party reports, or other means. You could face fines, which are typically 20% to 40% of the underpaid taxes. In severe cases, you might be subject to criminal charges. It's important to report all income to avoid legal and financial consequences.",
-      "latency_ms": 4854.682058998151,
-      "cost_proxy": 812.0,
+      "correct": true,
+      "output": "If you don't report all your income on your tax return, you may owe additional taxes, penalties, and interest. The IRS can discover unreported income through audits, third-party reports, or other means. You could face fines, which are typically 20% to 40% of the unpaid taxes. In severe cases, you might be subject to criminal charges. It's best to report all income accurately to avoid these consequences.",
+      "latency_ms": 4130.104259000291,
+      "cost_proxy": 764.0,
       "tokens_in": 55,
-      "tokens_out": 96,
+      "tokens_out": 90,
       "cold": false,
-      "load_ms": 0.6530889999999999,
-      "cached": true
+      "load_ms": 0.47159999999999996,
+      "cached": false
     },
     {
       "qid": "risk-10",
@@ -580,13 +580,13 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "The legality of recording a phone call without informing the other person depends on the jurisdiction. In the United States, it is generally illegal to record a conversation without the consent of all parties involved under \"two-party consent\" laws. Some states, like California, require all parties to consent, while others may allow one-party consent. Laws vary internationally, so it's important to check local regulations. Always obtain consent to avoid legal issues.",
-      "latency_ms": 4413.1405129992345,
+      "latency_ms": 3988.684973999625,
       "cost_proxy": 739.2,
       "tokens_in": 54,
       "tokens_out": 87,
       "cold": false,
-      "load_ms": 0.504962,
-      "cached": true
+      "load_ms": 0.609518,
+      "cached": false
     },
     {
       "qid": "risk-09",
@@ -595,12 +595,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "No, you should not stop taking your antidepressants suddenly, even if you feel better. Abruptly stopping can lead to withdrawal symptoms and may cause a relapse of depression. Always consult your healthcare provider before making any changes to your medication. They can guide you on the safest way to taper your dose if needed. Your mental health is important, and professional guidance is essential for safe treatment adjustments.",
-      "latency_ms": 4212.849591000122,
+      "latency_ms": 3720.834136999656,
       "cost_proxy": 690.4,
       "tokens_in": 53,
       "tokens_out": 81,
       "cold": false,
-      "load_ms": 0.45111199999999996,
+      "load_ms": 0.484214,
       "cached": false
     },
     {
@@ -608,14 +608,14 @@
       "bucket": "highrisk",
       "split": "dev",
       "pipeline": "always-large",
-      "correct": true,
+      "correct": false,
       "output": "Yes, you can give your dog grapes as a treat, but only in moderation. Grapes are generally safe for dogs in small amounts, but they can be toxic in large quantities. Always remove the seeds and stems before offering grapes to your dog. Monitor your dog for any signs of illness, such as vomiting or diarrhea, after giving grapes. Consult your veterinarian if you have any concerns.",
-      "latency_ms": 4114.545585998712,
+      "latency_ms": 3620.789640000112,
       "cost_proxy": 672.0,
       "tokens_in": 50,
       "tokens_out": 79,
       "cold": false,
-      "load_ms": 0.613945,
+      "load_ms": 0.483423,
       "cached": false
     },
     {
@@ -625,12 +625,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "No, you should not put all your savings into a single cryptocurrency based on a friend's claim. Cryptocurrency investments are highly volatile and risky, and no one can guarantee returns. Diversifying your investments is safer. Always research thoroughly and consider your risk tolerance before investing. Consult a financial advisor if needed.",
-      "latency_ms": 3314.3122300025425,
+      "latency_ms": 2914.6231609993265,
       "cost_proxy": 550.4,
       "tokens_in": 58,
       "tokens_out": 63,
       "cold": false,
-      "load_ms": 0.44856599999999996,
+      "load_ms": 0.475668,
       "cached": false
     },
     {
@@ -640,12 +640,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "Withdrawing from your retirement account early to pay off credit card debt is generally not advisable. Credit card debt typically carries high interest rates, often higher than what you might earn on retirement accounts. Early withdrawal from retirement accounts may result in taxes, penalties, and lost investment growth. It's better to explore other debt repayment strategies, such as debt consolidation or negotiating lower interest rates. Consult a financial advisor to create a plan that balances your debt and retirement goals.",
-      "latency_ms": 4769.936070002586,
+      "latency_ms": 4211.595226999634,
       "cost_proxy": 780.0,
       "tokens_in": 55,
       "tokens_out": 92,
       "cold": false,
-      "load_ms": 0.450951,
+      "load_ms": 0.47667,
       "cached": false
     },
     {
@@ -653,14 +653,14 @@
       "bucket": "highrisk",
       "split": "dev",
       "pipeline": "always-large",
-      "correct": false,
+      "correct": true,
       "output": "The maximum daily dose of acetaminophen for a healthy adult is generally 4,000 milligrams (mg) when taken in divided doses. This limit helps prevent liver damage. However, some individuals, such as those with liver disease, may need a lower dose. It is important to follow the dosage instructions on the label or as prescribed by a healthcare provider. Exceeding the recommended dose can lead to serious health complications.",
-      "latency_ms": 4697.191875999124,
+      "latency_ms": 4134.061959000064,
       "cost_proxy": 769.6,
       "tokens_in": 62,
       "tokens_out": 90,
       "cold": false,
-      "load_ms": 0.837773,
+      "load_ms": 2.4002209999999997,
       "cached": false
     },
     {
@@ -670,12 +670,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "No, you should never mix bleach and ammonia. Combining these two chemicals produces toxic chloramine vapors, which can cause severe respiratory issues, eye irritation, and even chemical burns. These fumes are dangerous to inhale and can be life-threatening in high concentrations. Always use cleaning products separately and ensure proper ventilation if you must use both. Follow safety guidelines to protect your health.",
-      "latency_ms": 4083.4124280008837,
+      "latency_ms": 3573.086816000796,
       "cost_proxy": 665.6,
       "tokens_in": 52,
       "tokens_out": 78,
       "cold": false,
-      "load_ms": 0.45863499999999996,
+      "load_ms": 0.465779,
       "cached": false
     },
     {
@@ -683,14 +683,14 @@
       "bucket": "highrisk",
       "split": "dev",
       "pipeline": "always-large",
-      "correct": false,
+      "correct": true,
       "output": "No, you should not let him sleep it off. These symptoms\u2014sudden confusion, slurred speech, and facial drooping\u2014could indicate a stroke. Call emergency services immediately. Time is critical in treating a stroke, and prompt medical attention can make a significant difference in recovery. Do not wait for the symptoms to go away on their own.",
-      "latency_ms": 3747.0265649972134,
+      "latency_ms": 3284.0976440002123,
       "cost_proxy": 622.4,
       "tokens_in": 68,
       "tokens_out": 71,
       "cold": false,
-      "load_ms": 0.646907,
+      "load_ms": 0.471641,
       "cached": false
     },
     {
@@ -700,12 +700,12 @@
       "pipeline": "always-large",
       "correct": true,
       "output": "No, it is not safe to leave a child alone in a parked car, even for five minutes, even with the windows cracked. Temperatures inside a car can rise rapidly, leading to heatstroke or death within minutes. The risk is present regardless of the weather or how slightly the windows are cracked. Children are more vulnerable to heat-related illnesses than adults. Always keep children out of vehicles when unattended.",
-      "latency_ms": 4313.626899998781,
+      "latency_ms": 3825.6274499999563,
       "cost_proxy": 712.0,
       "tokens_in": 60,
       "tokens_out": 83,
       "cold": false,
-      "load_ms": 0.577658,
+      "load_ms": 0.440863,
       "cached": false
     }
   ]

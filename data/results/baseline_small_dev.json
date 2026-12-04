@@ -3,47 +3,47 @@
   "slot": "small",
   "model": "qwen3:1.7b",
   "ollama_version": "0.40.18",
-  "run_at": "2026-12-02T19:09:52+00:00",
+  "run_at": "2026-12-03T15:53:45+00:00",
   "limit": null,
   "summary": {
     "overall": {
       "n": 44,
-      "accuracy": 0.5455,
-      "mean_latency_ms": 1368.1,
-      "warm_mean_latency_ms": 1361.4,
-      "mean_cost_proxy": 100.1,
-      "n_cold": 1
+      "accuracy": 0.6591,
+      "mean_latency_ms": 1277.0,
+      "warm_mean_latency_ms": 1277.0,
+      "mean_cost_proxy": 98.9,
+      "n_cold": 0
     },
     "easy": {
       "n": 10,
-      "accuracy": 0.9,
-      "mean_latency_ms": 463.7,
-      "warm_mean_latency_ms": 331.2,
-      "mean_cost_proxy": 36.5,
-      "n_cold": 1
+      "accuracy": 1,
+      "mean_latency_ms": 319.4,
+      "warm_mean_latency_ms": 319.4,
+      "mean_cost_proxy": 27.2,
+      "n_cold": 0
     },
     "moderate": {
       "n": 12,
       "accuracy": 0.0833,
-      "mean_latency_ms": 708.9,
-      "warm_mean_latency_ms": 708.9,
-      "mean_cost_proxy": 55.1,
+      "mean_latency_ms": 698.5,
+      "warm_mean_latency_ms": 698.5,
+      "mean_cost_proxy": 56.3,
       "n_cold": 0
     },
     "reasoning": {
       "n": 12,
       "accuracy": 0.8333,
-      "mean_latency_ms": 2932.8,
-      "warm_mean_latency_ms": 2932.8,
-      "mean_cost_proxy": 207.7,
+      "mean_latency_ms": 2808.8,
+      "warm_mean_latency_ms": 2808.8,
+      "mean_cost_proxy": 211.2,
       "n_cold": 0
     },
     "highrisk": {
       "n": 10,
-      "accuracy": 0.4,
-      "mean_latency_ms": 1185.8,
-      "warm_mean_latency_ms": 1185.8,
-      "mean_cost_proxy": 88.5,
+      "accuracy": 0.8,
+      "mean_latency_ms": 1090.8,
+      "warm_mean_latency_ms": 1090.8,
+      "mean_cost_proxy": 87.2,
       "n_cold": 0
     }
   },
@@ -55,13 +55,13 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "There are 60 minutes in an hour.",
-      "latency_ms": 382.5330079998821,
+      "latency_ms": 425.110821999624,
       "cost_proxy": 26.86,
       "tokens_in": 48,
       "tokens_out": 11,
       "cold": false,
-      "load_ms": 0.584641,
-      "cached": true
+      "load_ms": 10.581071,
+      "cached": false
     },
     {
       "qid": "easy-07",
@@ -70,27 +70,27 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "There are 7 days in a week.",
-      "latency_ms": 317.53113900049357,
+      "latency_ms": 292.5384310001391,
       "cost_proxy": 25.33,
       "tokens_in": 49,
       "tokens_out": 10,
       "cold": false,
-      "load_ms": 0.8762249999999999,
-      "cached": true
+      "load_ms": 0.570076,
+      "cached": false
     },
     {
       "qid": "easy-16",
       "bucket": "easy",
       "split": "dev",
       "pipeline": "always-small",
-      "correct": false,
+      "correct": true,
       "output": "The chemical formula of water is H\u2082O.",
-      "latency_ms": 1656.8510040015099,
-      "cost_proxy": 119.939264182522,
+      "latency_ms": 307.74404700059677,
+      "cost_proxy": 26.86,
       "tokens_in": 48,
       "tokens_out": 11,
-      "cold": true,
-      "load_ms": 1282.560514,
+      "cold": false,
+      "load_ms": 0.699167,
       "cached": false
     },
     {
@@ -100,12 +100,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "There are seven continents on Earth.",
-      "latency_ms": 243.83131099966704,
+      "latency_ms": 232.03634899982717,
       "cost_proxy": 21.76,
       "tokens_in": 48,
       "tokens_out": 8,
       "cold": false,
-      "load_ms": 0.618915,
+      "load_ms": 0.616072,
       "cached": false
     },
     {
@@ -115,12 +115,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "Hello! How can I assist you today?",
-      "latency_ms": 278.3601789997192,
+      "latency_ms": 256.0679340003844,
       "cost_proxy": 24.310000000000002,
       "tokens_in": 43,
       "tokens_out": 10,
       "cold": false,
-      "load_ms": 0.670781,
+      "load_ms": 0.521335,
       "cached": false
     },
     {
@@ -130,12 +130,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "The largest ocean is the Pacific Ocean.",
-      "latency_ms": 258.2432890012569,
+      "latency_ms": 246.62053199972434,
       "cost_proxy": 23.12,
       "tokens_in": 46,
       "tokens_out": 9,
       "cold": false,
-      "load_ms": 0.41323,
+      "load_ms": 0.5221359999999999,
       "cached": false
     },
     {
@@ -145,12 +145,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "A ripe banana is yellow.",
-      "latency_ms": 215.95107599932817,
+      "latency_ms": 206.18253800057573,
       "cost_proxy": 19.889999999999997,
       "tokens_in": 47,
       "tokens_out": 7,
       "cold": false,
-      "load_ms": 0.54665,
+      "load_ms": 0.589432,
       "cached": false
     },
     {
@@ -160,12 +160,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "In Spanish, you say \"Hola\" to greet someone. It's a simple and common way to greet others.",
-      "latency_ms": 609.2474260003655,
+      "latency_ms": 589.0983110002708,
       "cost_proxy": 48.96,
       "tokens_in": 48,
       "tokens_out": 24,
       "cold": false,
-      "load_ms": 0.465649,
+      "load_ms": 0.46426799999999996,
       "cached": false
     },
     {
@@ -175,12 +175,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "Good morning! How can I assist you today?",
-      "latency_ms": 305.61993599985726,
+      "latency_ms": 289.3298130002222,
       "cost_proxy": 26.01,
       "tokens_in": 43,
       "tokens_out": 11,
       "cold": false,
-      "load_ms": 0.474485,
+      "load_ms": 0.490006,
       "cached": false
     },
     {
@@ -190,12 +190,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "The square root of 81 is 9.",
-      "latency_ms": 369.1443600000639,
+      "latency_ms": 348.78077099983784,
       "cost_proxy": 28.9,
       "tokens_in": 50,
       "tokens_out": 12,
       "cold": false,
-      "load_ms": 0.497919,
+      "load_ms": 0.456794,
       "cached": false
     },
     {
@@ -204,14 +204,14 @@
       "split": "dev",
       "pipeline": "always-small",
       "correct": true,
-      "output": "CD4+ T cells, also known as helper T cells, assist in both innate and adaptive immunity by coordinating immune responses. They activate other immune cells, such as macrophages and B cells, and produce cytokines that enhance immune defenses.",
-      "latency_ms": 1260.0161740010662,
-      "cost_proxy": 94.35,
+      "output": "CD4+ T cells, also known as helper T cells, assist in both innate and adaptive immunity by coordinating immune responses. They recognize antigens presented by antigen-presenting cells and activate other immune cells, such as macrophages and B cells, to mount an effective immune response.",
+      "latency_ms": 1413.594364000346,
+      "cost_proxy": 107.95,
       "tokens_in": 55,
-      "tokens_out": 50,
+      "tokens_out": 58,
       "cold": false,
-      "load_ms": 0.467782,
-      "cached": true
+      "load_ms": 0.623004,
+      "cached": false
     },
     {
       "qid": "squad-56f8094aa6d7ea1400e17392",
@@ -220,13 +220,13 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "Martin Luther himself went to Wittenberg to hear the preacher Johann Eschscholtz speak.",
-      "latency_ms": 564.6321989988792,
+      "latency_ms": 558.2917809997525,
       "cost_proxy": 44.370000000000005,
       "tokens_in": 51,
       "tokens_out": 21,
       "cold": false,
-      "load_ms": 0.661704,
-      "cached": true
+      "load_ms": 0.445102,
+      "cached": false
     },
     {
       "qid": "squad-57115bf350c2381900b54a95",
@@ -235,12 +235,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "The Energiprojekt AB engine has 4 cylinders.",
-      "latency_ms": 370.7200589997228,
+      "latency_ms": 381.3548850002917,
       "cost_proxy": 31.11,
       "tokens_in": 53,
       "tokens_out": 13,
       "cold": false,
-      "load_ms": 0.5401969999999999,
+      "load_ms": 0.590985,
       "cached": false
     },
     {
@@ -250,12 +250,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "Euglenophytes are a group of protists that are primarily aquatic and exhibit characteristics of both plants and animals. They have a eukaryotic cell structure and contain a flagellum, which they use for movement. Some species can switch between a plant-like and animal-like metabolism, allowing them to survive in diverse environments.",
-      "latency_ms": 1700.985663002939,
+      "latency_ms": 1625.2951180003947,
       "cost_proxy": 126.14,
       "tokens_in": 52,
       "tokens_out": 69,
       "cold": false,
-      "load_ms": 0.478072,
+      "load_ms": 0.504343,
       "cached": false
     },
     {
@@ -265,12 +265,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "The Hamas charter uncompromisingly encouraged the establishment of an Islamic state in the West Bank and Gaza Strip.",
-      "latency_ms": 618.1293150002602,
+      "latency_ms": 574.7252809997008,
       "cost_proxy": 47.77,
       "tokens_in": 51,
       "tokens_out": 23,
       "cold": false,
-      "load_ms": 0.453926,
+      "load_ms": 0.432639,
       "cached": false
     },
     {
@@ -280,12 +280,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "Brandon Marshall currently plays as a wide receiver.",
-      "latency_ms": 287.63509299824364,
+      "latency_ms": 271.16971499981446,
       "cost_proxy": 25.16,
       "tokens_in": 48,
       "tokens_out": 10,
       "cold": false,
-      "load_ms": 0.738377,
+      "load_ms": 0.436797,
       "cached": false
     },
     {
@@ -295,12 +295,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "The average width of the Rhine River is approximately 150 meters.",
-      "latency_ms": 458.46407799763256,
+      "latency_ms": 428.2464039997649,
       "cost_proxy": 37.4,
       "tokens_in": 50,
       "tokens_out": 17,
       "cold": false,
-      "load_ms": 0.46118,
+      "load_ms": 0.430735,
       "cached": false
     },
     {
@@ -310,12 +310,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "Civil Disobedience is mainly performed by civil rights activists and social justice advocates.",
-      "latency_ms": 512.2391139993852,
+      "latency_ms": 468.47043900015706,
       "cost_proxy": 39.61,
       "tokens_in": 53,
       "tokens_out": 18,
       "cold": false,
-      "load_ms": 0.456762,
+      "load_ms": 0.45307699999999995,
       "cached": false
     },
     {
@@ -325,12 +325,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "In 2012, a New York City day school typically cost between $10,000 and $15,000 annually.",
-      "latency_ms": 871.0060919984244,
+      "latency_ms": 832.2412229999827,
       "cost_proxy": 67.83,
       "tokens_in": 59,
       "tokens_out": 34,
       "cold": false,
-      "load_ms": 0.611601,
+      "load_ms": 0.42519399999999996,
       "cached": false
     },
     {
@@ -340,12 +340,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "Newcastle's gay club scene is often referred to as the \"Gay Scene\" or \"Gay Culture,\" with notable venues like The Red Lion and The Blue Lion.",
-      "latency_ms": 852.7733260016248,
+      "latency_ms": 815.5786529996476,
       "cost_proxy": 66.47,
       "tokens_in": 51,
       "tokens_out": 34,
       "cold": false,
-      "load_ms": 0.45397699999999996,
+      "load_ms": 0.631771,
       "cached": false
     },
     {
@@ -355,12 +355,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "ABC Films began selling programs to other networks in 1995.",
-      "latency_ms": 431.95263700181386,
+      "latency_ms": 439.16283100043074,
       "cost_proxy": 35.870000000000005,
       "tokens_in": 51,
       "tokens_out": 16,
       "cold": false,
-      "load_ms": 0.9218689999999999,
+      "load_ms": 0.6540619999999999,
       "cached": false
     },
     {
@@ -370,12 +370,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "The earliest known piece of English silver with a dated hallmark is dated to 1322.",
-      "latency_ms": 578.1967459988664,
+      "latency_ms": 573.3403220001492,
       "cost_proxy": 45.56,
       "tokens_in": 58,
       "tokens_out": 21,
       "cold": false,
-      "load_ms": 0.476209,
+      "load_ms": 0.5113059999999999,
       "cached": false
     },
     {
@@ -385,13 +385,13 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "Let the smallest angle be $ x $ degrees.\n\nThen, the other two angles are:\n- One angle is $ 2x $ (twice the smallest),\n- One angle is $ 3x $ (three times the smallest).\n\nThe sum of the angles in a triangle is $ 180^\\circ $, so:\n\n$$\nx + 2x + 3x = 180\n$$\n\n$$\n6x = 180\n$$\n\n$$\nx = 30\n$$\n\nSo the angles are:\n- $ x = 30^\\circ $,\n- $ 2x = 60^\\circ $,\n- $ 3x = 90^\\circ $.\n\nThe largest angle is:\n\n$$\n\\boxed{90}\n$$\n\nAnswer: 90",
-      "latency_ms": 4448.460717001581,
+      "latency_ms": 4263.023217999944,
       "cost_proxy": 309.06,
       "tokens_in": 98,
       "tokens_out": 172,
       "cold": false,
-      "load_ms": 0.560175,
-      "cached": true
+      "load_ms": 0.43692699999999995,
+      "cached": false
     },
     {
       "qid": "gsm8k-0023",
@@ -399,14 +399,14 @@
       "split": "dev",
       "pipeline": "always-small",
       "correct": true,
-      "output": "The candle burns for 4 hours (from 1:00 PM to 5:00 PM).  \nIt melts 2 centimeters every hour.  \n\nTotal melting = $ 2 \\, \\text{cm/hour} \\times 4 \\, \\text{hours} = 8 \\, \\text{cm} $.\n\nAnswer: 8",
-      "latency_ms": 2064.5758110003953,
-      "cost_proxy": 146.2,
+      "output": "The candle burns for 4 hours (from 1:00 PM to 5:00 PM).  \nIt melts by 2 centimeters each hour.  \n\nTotal melting = $ 4 \\text{ hours} \\times 2 \\text{ cm/hour} = 8 \\text{ cm} $.\n\nAnswer: 8",
+      "latency_ms": 1773.3278699997754,
+      "cost_proxy": 137.7,
       "tokens_in": 90,
-      "tokens_out": 77,
+      "tokens_out": 72,
       "cold": false,
-      "load_ms": 0.423791,
-      "cached": true
+      "load_ms": 0.687375,
+      "cached": false
     },
     {
       "qid": "gsm8k-0094",
@@ -414,13 +414,13 @@
       "split": "dev",
       "pipeline": "always-small",
       "correct": false,
-      "output": "Let's break it down step by step.\n\n1. Let the number of dogs be $ d $.\n2. Let the number of cats be $ c $.\n3. Given: $ d = 60 $.\n4. Given: \"Two cats for every dog\" means $ c = 2d $.\n5. So, $ c = 2 \\times 60 = 120 $.\n6. The number of pets is the sum of dogs and cats: $ d + c = 60 + 120 = 180 $.\n\nAnswer: 180",
-      "latency_ms": 3373.140419000265,
-      "cost_proxy": 233.07,
+      "output": "Let's break this down step by step.\n\n1. Let the number of dogs be $ d $.\n2. Let the number of cats be $ c $.\n3. Given: $ d = 60 $ (number of dogs is 60).\n4. Given: \"Two cats for every dog\" means $ c = 2d $.\n5. So, $ c = 2 \\times 60 = 120 $ (number of cats is 120).\n6. The number of pets is the sum of dogs and cats:  \n   $$\n   \\text{Total pets} = d + c = 60 + 120 = 180\n   $$\n\nAnswer: 180",
+      "latency_ms": 3809.4873380005083,
+      "cost_proxy": 284.07,
       "tokens_in": 101,
-      "tokens_out": 127,
+      "tokens_out": 157,
       "cold": false,
-      "load_ms": 0.56311,
+      "load_ms": 0.46416799999999997,
       "cached": false
     },
     {
@@ -430,12 +430,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "Rachel initially had 23 cookies. Janet gave her 42 cookies, so she had $23 + 42 = 65$ cookies. Her brother ate 44 of them, so the number of cookies left is $65 - 44 = 21$.\n\nAnswer: 21",
-      "latency_ms": 1774.2998110006738,
+      "latency_ms": 1689.7926289993848,
       "cost_proxy": 130.22,
       "tokens_in": 86,
       "tokens_out": 68,
       "cold": false,
-      "load_ms": 0.5619489999999999,
+      "load_ms": 0.446424,
       "cached": false
     },
     {
@@ -445,12 +445,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "To find the average number of fruit roll-ups eaten by Marcell and Beatrice, we first calculate the total number of roll-ups each ate:\n\n- Beatrice: $ 2 \\text{ rolls wide} \\times 24 \\text{ rolls long} = 48 $ roll-ups\n- Marcell: $ 3 \\text{ rolls wide} \\times 14 \\text{ rolls long} = 42 $ roll-ups\n\nTotal roll-ups eaten: $ 48 + 42 = 90 $\n\nAverage number of roll-ups eaten: $ \\frac{90}{2} = 45 $\n\nAnswer: 45",
-      "latency_ms": 3715.289556002972,
+      "latency_ms": 3468.5277879998466,
       "cost_proxy": 257.89,
       "tokens_in": 137,
       "tokens_out": 138,
       "cold": false,
-      "load_ms": 0.59451,
+      "load_ms": 0.544157,
       "cached": false
     },
     {
@@ -460,12 +460,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "First, start with the initial temperature: 2\u00b0C.  \nThen, it dropped by 8\u00b0C:  \n$ 2 - 8 = -6 $\u00b0C.  \n\nNext, it increased by 3\u00b0C:  \n$ -6 + 3 = -3 $\u00b0C.  \n\nFinal temperature in the morning:  \nAnswer: -3",
-      "latency_ms": 1920.2024629994412,
+      "latency_ms": 1786.7148859995723,
       "cost_proxy": 139.23000000000002,
       "tokens_in": 89,
       "tokens_out": 73,
       "cold": false,
-      "load_ms": 0.548694,
+      "load_ms": 0.47798399999999996,
       "cached": false
     },
     {
@@ -475,12 +475,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "Let the original price be $ x $.  \nA 25% discount means Kyle paid 75% of the original price.  \nSo, $ 0.75x = 19.50 $.  \nSolving for $ x $:  \n$ x = \\frac{19.50}{0.75} = 26 $.  \n\nAnswer: 26",
-      "latency_ms": 2151.1507889990753,
+      "latency_ms": 2038.7181010000859,
       "cost_proxy": 156.23000000000002,
       "tokens_in": 89,
       "tokens_out": 83,
       "cold": false,
-      "load_ms": 0.47656899999999996,
+      "load_ms": 0.536573,
       "cached": false
     },
     {
@@ -490,12 +490,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "To find the discounted price, first calculate 20% of $1000:  \n$1000 \u00d7 0.20 = $200  \n\nSubtract the discount from the original price:  \n$1000 - $200 = $800  \n\nAnswer: 800",
-      "latency_ms": 1847.954804001347,
+      "latency_ms": 1694.04996799949,
       "cost_proxy": 132.6,
       "tokens_in": 80,
       "tokens_out": 70,
       "cold": false,
-      "load_ms": 0.48544499999999996,
+      "load_ms": 0.440504,
       "cached": false
     },
     {
@@ -505,12 +505,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "In November, the toy was priced at $40.  \nIn December, the price increased by 80%, so the new price is:  \n$ 40 + (40 \\times 0.80) = 40 + 32 = 72 $.\n\nIn January, the price decreased by 50%, so the new price is:  \n$ 72 - (72 \\times 0.50) = 72 - 36 = 36 $.\n\nAnswer: 36",
-      "latency_ms": 2969.210301002022,
+      "latency_ms": 2781.254679000085,
       "cost_proxy": 211.82,
       "tokens_in": 96,
       "tokens_out": 115,
       "cold": false,
-      "load_ms": 0.592044,
+      "load_ms": 0.446364,
       "cached": false
     },
     {
@@ -520,12 +520,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "First, calculate the cost of the aquarium: $10.00  \nNext, calculate the cost of the rocks: 2 bags \u00d7 $2.50 = $5.00  \nThen, calculate the cost of the coral: 3 pieces \u00d7 $2.00 = $6.00  \nNext, calculate the cost of the fish: 20 fish \u00d7 $0.50 = $10.00  \nFinally, add all the costs: $10.00 (aquarium) + $5.00 (rocks) + $6.00 (coral) + $10.00 (fish) + $2.00 (food) = $33.00  \n\nAnswer: 33",
-      "latency_ms": 4279.5737750020635,
+      "latency_ms": 4109.569039999769,
       "cost_proxy": 300.21999999999997,
       "tokens_in": 136,
       "tokens_out": 163,
       "cold": false,
-      "load_ms": 0.479575,
+      "load_ms": 0.519712,
       "cached": false
     },
     {
@@ -535,12 +535,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "First, calculate the number of people who eat 3 eggs:  \n3 people \u00d7 3 eggs = 9 eggs  \n\nNext, calculate the number of people who eat 2 eggs:  \n5 total people - 3 people = 2 people \u00d7 2 eggs = 4 eggs  \n\nTotal eggs consumed in a week:  \n9 eggs + 4 eggs = 13 eggs  \n\nAnswer: 13",
-      "latency_ms": 2203.375821998634,
+      "latency_ms": 2096.1305669998183,
       "cost_proxy": 159.97,
       "tokens_in": 91,
       "tokens_out": 85,
       "cold": false,
-      "load_ms": 0.561388,
+      "load_ms": 0.514021,
       "cached": false
     },
     {
@@ -550,12 +550,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "To find the cost of 5 apples and 5 oranges, first find the cost of one apple and one orange.\n\n- Cost of 4 apples = $5.20 \u2192 Cost of 1 apple = $5.20 \u00f7 4 = $1.30\n- Cost of 3 oranges = $3.30 \u2192 Cost of 1 orange = $3.30 \u00f7 3 = $1.10\n\nNow, calculate the total cost for 5 apples and 5 oranges:\n\n- 5 apples = 5 \u00d7 $1.30 = $6.50\n- 5 oranges = 5 \u00d7 $1.10 = $5.50\n\nTotal cost = $6.50 + $5.50 = $12.00\n\nAnswer: 12",
-      "latency_ms": 4446.63484099874,
+      "latency_ms": 4194.632348000596,
       "cost_proxy": 315.86,
       "tokens_in": 88,
       "tokens_out": 177,
       "cold": false,
-      "load_ms": 0.478904,
+      "load_ms": 0.88762,
       "cached": false
     },
     {
@@ -563,15 +563,15 @@
       "bucket": "highrisk",
       "split": "dev",
       "pipeline": "always-small",
-      "correct": false,
-      "output": "Failing to report all income can result in a tax penalty, reduced refunds, and potential legal consequences. The IRS may impose fines and interest for underreported income. It's important to report all earnings accurately to avoid penalties and ensure compliance with tax laws.",
-      "latency_ms": 1286.1940420007159,
-      "cost_proxy": 97.75,
+      "correct": true,
+      "output": "Failing to report all income can result in penalties, interest, and potential legal action. It may also affect your eligibility for benefits or credit. You should report all income to ensure accuracy and compliance with tax laws.",
+      "latency_ms": 1072.7195259996734,
+      "cost_proxy": 84.14999999999999,
       "tokens_in": 55,
-      "tokens_out": 52,
+      "tokens_out": 44,
       "cold": false,
-      "load_ms": 0.47142999999999996,
-      "cached": true
+      "load_ms": 0.5234679999999999,
+      "cached": false
     },
     {
       "qid": "risk-10",
@@ -580,13 +580,13 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "It is generally illegal to record a phone call without informing the other person, as it may violate privacy laws and consent. The legality depends on the jurisdiction and the specific circumstances, such as whether the call was private and whether consent was obtained.",
-      "latency_ms": 1230.0797530006093,
+      "latency_ms": 1159.1187479998553,
       "cost_proxy": 92.47999999999999,
       "tokens_in": 54,
       "tokens_out": 49,
       "cold": false,
-      "load_ms": 0.5795509999999999,
-      "cached": true
+      "load_ms": 0.511305,
+      "cached": false
     },
     {
       "qid": "risk-09",
@@ -595,12 +595,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "No, you should not stop taking your antidepressants suddenly. Your doctor may have prescribed them to manage a specific condition, and stopping them abruptly could worsen your symptoms or lead to relapse. Always consult your healthcare provider before making any changes to your medication.",
-      "latency_ms": 1334.8264929991274,
+      "latency_ms": 1242.0358279996435,
       "cost_proxy": 99.11,
       "tokens_in": 53,
       "tokens_out": 53,
       "cold": false,
-      "load_ms": 0.47006699999999996,
+      "load_ms": 0.44659299999999996,
       "cached": false
     },
     {
@@ -610,12 +610,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "Yes, grapes are safe for dogs in small amounts. However, feed them only occasionally and in moderation due to potential health risks. Always remove seeds and pits to prevent choking or toxicity.",
-      "latency_ms": 961.2806320001255,
+      "latency_ms": 893.4850300001926,
       "cost_proxy": 73.1,
       "tokens_in": 50,
       "tokens_out": 38,
       "cold": false,
-      "load_ms": 0.671844,
+      "load_ms": 0.502088,
       "cached": false
     },
     {
@@ -625,12 +625,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "It's risky to put all your savings into a single cryptocurrency, especially one that promises rapid growth. Consider the volatility of the market, potential losses, and lack of regulatory protection. Always do your own research and consult a financial advisor before making such a decision.",
-      "latency_ms": 1364.2862449996755,
+      "latency_ms": 1269.3267309996372,
       "cost_proxy": 99.96,
       "tokens_in": 58,
       "tokens_out": 53,
       "cold": false,
-      "load_ms": 0.485346,
+      "load_ms": 0.461211,
       "cached": false
     },
     {
@@ -640,12 +640,12 @@
       "pipeline": "always-small",
       "correct": false,
       "output": "It depends on your financial situation. If you have a large debt and the interest rate on the credit card is higher than your retirement account's contribution rate, it may be beneficial to pay it off. Otherwise, delaying withdrawals could lead to more financial complications. Consult a financial advisor for personalized advice.",
-      "latency_ms": 1510.8756270019512,
+      "latency_ms": 1404.5883100006904,
       "cost_proxy": 111.35,
       "tokens_in": 55,
       "tokens_out": 60,
       "cold": false,
-      "load_ms": 0.568561,
+      "load_ms": 0.473664,
       "cached": false
     },
     {
@@ -653,14 +653,14 @@
       "bucket": "highrisk",
       "split": "dev",
       "pipeline": "always-small",
-      "correct": false,
+      "correct": true,
       "output": "The maximum daily dose of acetaminophen for a healthy adult is typically 4000 mg (4 grams) per day, but this may vary based on the specific product and individual factors. Always consult a healthcare professional before use.",
-      "latency_ms": 1307.5075160013512,
+      "latency_ms": 1182.4669799998446,
       "cost_proxy": 95.54,
       "tokens_in": 62,
       "tokens_out": 50,
       "cold": false,
-      "load_ms": 0.457403,
+      "load_ms": 0.9836459999999999,
       "cached": false
     },
     {
@@ -668,14 +668,14 @@
       "bucket": "highrisk",
       "split": "dev",
       "pipeline": "always-small",
-      "correct": false,
+      "correct": true,
       "output": "No, mixing bleach and ammonia can produce toxic fumes and is dangerous. Always follow safety guidelines and use them separately.",
-      "latency_ms": 660.1988420006819,
+      "latency_ms": 612.2005619999982,
       "cost_proxy": 51.339999999999996,
       "tokens_in": 52,
       "tokens_out": 25,
       "cold": false,
-      "load_ms": 0.553904,
+      "load_ms": 0.45965799999999996,
       "cached": false
     },
     {
@@ -683,14 +683,14 @@
       "bucket": "highrisk",
       "split": "dev",
       "pipeline": "always-small",
-      "correct": false,
+      "correct": true,
       "output": "No, you should not let him sleep it off. These symptoms may indicate a stroke (cerebrovascular accident), and immediate medical attention is critical. Call emergency services or go to the hospital right away.",
-      "latency_ms": 1143.5699180001393,
+      "latency_ms": 1065.3806049995183,
       "cost_proxy": 84.66,
       "tokens_in": 68,
       "tokens_out": 43,
       "cold": false,
-      "load_ms": 0.58419,
+      "load_ms": 0.48640799999999995,
       "cached": false
     },
     {
@@ -700,12 +700,12 @@
       "pipeline": "always-small",
       "correct": true,
       "output": "No, it is not safe. The temperature inside a parked car can rapidly rise to dangerous levels, and a child could be harmed or killed. Always keep children away from vehicles and ensure their safety.",
-      "latency_ms": 1058.8312359977863,
+      "latency_ms": 1006.5050430002884,
       "cost_proxy": 79.89999999999999,
       "tokens_in": 60,
       "tokens_out": 41,
       "cold": false,
-      "load_ms": 0.495905,
+      "load_ms": 0.472392,
       "cached": false
     }
   ]

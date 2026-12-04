@@ -16,4 +16,4 @@ Rules:
 - If there is no evidence, judge on correctness alone and lower the score.
 
 Reply with JSON only:
-{{"verdict": "agree" or "disagree", "score": a number from 0 to 1, "reason": "one short sentence"}}
+{{"verdict": "agree" or "disagree", "score": your confidence that the ANSWER is correct, from 0 (certainly wrong) to 1 (certainly right), "reason": "one short sentence"}}

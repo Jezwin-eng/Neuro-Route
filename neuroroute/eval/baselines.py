@@ -6,9 +6,10 @@ from dataclasses import asdict, dataclass
 from statistics import mean
 from typing import Callable
 
+
 from ..clients import ModelClient
 from .dataset import BUCKETS, Query
-from .prompts import build_prompt
+from .prompts import build_prompt,max_tokens_for
 from .scoring import score
 
 
@@ -32,6 +33,7 @@ class QueryResult:
         return asdict(self)
 
 
+
 def run_single_slot(
     client: ModelClient,
     queries: list[Query],
@@ -44,7 +46,7 @@ def run_single_slot(
     for q in queries:
         system, prompt = build_prompt(q)
         client.tracker.begin(q.id)
-        r = client.generate(slot, prompt, system=system, max_new_tokens=max_new_tokens, use_cache=True)
+        r = client.generate(slot, prompt, system=system, max_new_tokens=max_new_tokens or max_tokens_for(q), use_cache=True)
         client.tracker.end(log_name=f"baseline_{slot}.jsonl")
         res = QueryResult(
             qid=q.id, bucket=q.bucket, split=q.split, pipeline=f"always-{slot}",

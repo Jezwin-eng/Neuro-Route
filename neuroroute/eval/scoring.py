@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import math
 import re
+import unicodedata 
 
 from .dataset import Query
 
@@ -22,6 +23,7 @@ _NUM = r"-?\d[\d,]*(?:\.\d+)?"
 
 
 def normalize(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text)  # H₂O -> H2O, superscripts, full-width forms
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", text.lower())).strip()
 
 

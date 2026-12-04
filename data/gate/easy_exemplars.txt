@@ -1,0 +1,35 @@
+# Easy exemplars for the Tier-1 gate: greetings, small talk and one-line common-knowledge questions that a
+# small model answers reliably. Written by hand; NOT taken from the eval set. One per line; # lines ignored.
+Hello!
+Hey, how is it going?
+Good evening!
+Hi, who are you?
+Thanks a lot!
+Thank you so much, that was great.
+Goodbye, see you later.
+Have a nice day.
+Nice to meet you.
+Tell me a joke.
+What is your name?
+Can you tell me a fun fact?
+Good night!
+How many months are in a year?
+How many hours are in a day?
+What is the capital of Italy?
+How many legs does a spider have?
+What colour is the sky on a clear day?
+What is the opposite of hot?
+How do you say thank you in French?
+What is the plural of mouse?
+Which planet do we live on?
+What is the freezing point of water in Celsius?
+How many sides does a triangle have?
+What is the first letter of the alphabet?
+What do cows drink?
+How many seconds are in a minute?
+What is the largest animal on Earth?
+Which direction does the sun rise from?
+What is the chemical symbol for gold?
+What do bees make?
+How many days are in February in a normal year?
+What is 10 plus 5?
