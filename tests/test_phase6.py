@@ -72,14 +72,17 @@ def test_report_loads_labels_and_skips_partial_runs(tmp_path):
     _write(tmp_path, "pipeline_neuroroute_dev_noesc.json", "neuroroute", "dev", ok[:-1] + [False], 80)
     _write(tmp_path, "pipeline_neuroroute_dev_abl-no-small.json", "neuroroute", "dev", ok, 90)
     _write(tmp_path, "pipeline_neuroroute_dev_live.json", "neuroroute", "dev", ok, 95)
+    _write(tmp_path, "pipeline_neuroroute_dev_live_noesc.json", "neuroroute", "dev", ok, 85)
     _write(tmp_path, "pipeline_neuroroute_dev_limit8.json", "neuroroute", "dev", ok, 1, limit=8)
     _write(tmp_path, "pipeline_neuroroute_test.json", "neuroroute", "test", ok, 1)
     runs = mr.load_runs(tmp_path, "dev")
     assert sorted(runs) == ["always-medium", "neuroroute", "neuroroute_abl-no-small", "neuroroute_live",
-                            "neuroroute_noesc", "rag-medium"]
-    assert [mr.kind_of(n) for n in ("neuroroute", "neuroroute_live", "neuroroute_noesc", "neuroroute_abl-no-small", "rag-medium")] == \
-        ["neuroroute", "neuroroute", "ablation", "ablation", "fixed"]
-    ids = mr._common(runs, list(runs))
+                            "neuroroute_live_noesc", "neuroroute_noesc", "rag-medium"]
+    names = ("neuroroute", "neuroroute_live", "neuroroute_noesc", "neuroroute_abl-no-small", "neuroroute_live_noesc", "rag-medium")
+    assert [mr.kind_of(n) for n in names] == ["neuroroute", "neuroroute", "ablation", "ablation", "ablation", "fixed"]
+    assert [mr.short_name(n) for n in names] == ["neuroroute", "neuroroute (live)", "abl: no-escalation", "abl: no-small",
+                                                 "abl: no-escalation (live)", "rag-medium"]
+    ids = mr.restrict_to_reference(runs, 'neuroroute')[1]
     rows = mr.summarise(runs, ids)
     by = {r["name"]: r for r in rows}
     assert by["neuroroute"]["acc"][0] == 1.0 and by["neuroroute_noesc"]["acc"][0] == 7 / 8
@@ -89,3 +92,14 @@ def test_report_loads_labels_and_skips_partial_runs(tmp_path):
     paired = "\n".join(mr.paired_lines(runs, ids, "neuroroute"))
     assert "always-medium" in paired and "-20" in paired       # 80 ms vs 100 ms
     assert "gate accuracy" in "\n".join(mr.traffic_lines(runs["neuroroute"], ids))
+
+
+
+
+def test_partial_systems_are_left_out_not_allowed_to_shrink_n(tmp_path):
+    mr = _load_report()
+    _write(tmp_path, "pipeline_neuroroute_dev.json", "neuroroute", "dev", [True] * 8, 80)
+    _write(tmp_path, "baseline_medium_dev.json", "always-medium", "dev", [True] * 8, 100)
+    _write(tmp_path, "pipeline_calc-medium_dev.json", "calc-medium", "dev", [True] * 3, 50)      # covers 3 of 8 queries
+    runs, ids, partial = mr.restrict_to_reference(mr.load_runs(tmp_path, "dev"), "neuroroute")
+    assert len(ids) == 8 and sorted(runs) == ["always-medium", "neuroroute"] and partial == {"calc-medium": 3}

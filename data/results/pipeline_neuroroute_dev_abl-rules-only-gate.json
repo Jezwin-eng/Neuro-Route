@@ -1,0 +1,1787 @@
+{
+  "split": "dev",
+  "pipeline": "neuroroute",
+  "limit": null,
+  "live": false,
+  "ablation": "rules-only-gate",
+  "policy": {
+    "tau": 0.33,
+    "math": 3,
+    "plans": {
+      "easy": {
+        "slot": "small",
+        "budget_ms": 3000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      },
+      "moderate": {
+        "slot": "medium",
+        "budget_ms": 6000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      },
+      "reasoning": {
+        "slot": "medium",
+        "budget_ms": 12000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      },
+      "highrisk": {
+        "slot": "medium",
+        "budget_ms": 12000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      },
+      "general": {
+        "slot": "medium",
+        "budget_ms": 8000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      }
+    },
+    "confidence": {
+      "enabled": true,
+      "max_escalations": 2,
+      "thresholds": {
+        "easy": 0.5,
+        "moderate": 0.6,
+        "reasoning": 0.5,
+        "highrisk": 0.7,
+        "general": 0.5
+      }
+    }
+  },
+  "summary": {
+    "overall": {
+      "n": 44,
+      "accuracy": 0.9773,
+      "mean_latency_ms": 1804.0,
+      "warm_mean_latency_ms": 1588.4,
+      "mean_cost_proxy": 443.5,
+      "n_cold": 2
+    },
+    "easy": {
+      "n": 10,
+      "accuracy": 1,
+      "mean_latency_ms": 1866.1,
+      "warm_mean_latency_ms": 749.6,
+      "mean_cost_proxy": 434.5,
+      "n_cold": 2
+    },
+    "moderate": {
+      "n": 12,
+      "accuracy": 0.9167,
+      "mean_latency_ms": 873.4,
+      "warm_mean_latency_ms": 873.4,
+      "mean_cost_proxy": 333.5,
+      "n_cold": 0
+    },
+    "reasoning": {
+      "n": 12,
+      "accuracy": 1,
+      "mean_latency_ms": 2872.0,
+      "warm_mean_latency_ms": 2872.0,
+      "mean_cost_proxy": 638.8,
+      "n_cold": 0
+    },
+    "highrisk": {
+      "n": 10,
+      "accuracy": 1,
+      "mean_latency_ms": 1576.9,
+      "warm_mean_latency_ms": 1576.9,
+      "mean_cost_proxy": 350.3,
+      "n_cold": 0
+    }
+  },
+  "results": [
+    {
+      "qid": "easy-20",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "There are 60 minutes in an hour.",
+      "latency_ms": 3593.4325859998353,
+      "cost_proxy": 764.65278059096,
+      "tokens_in": 50,
+      "tokens_out": 11,
+      "cold": true,
+      "load_ms": 3290.207231,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.2909,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-07",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "There are seven days in a week. They are Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday. The week starts on Sunday in most calendars. The number of days is standardized internationally.",
+      "latency_ms": 825.2208610010712,
+      "cost_proxy": 188.4242,
+      "tokens_in": 52,
+      "tokens_out": 43,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1678,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-16",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The chemical formula of water is H\u2082O. It consists of two hydrogen atoms covalently bonded to one oxygen atom. This simple formula represents the molecular composition of water. Water is a vital compound for life on Earth. The formula H\u2082O is universally recognized in chemistry.",
+      "latency_ms": 1091.6342820000864,
+      "cost_proxy": 244.022,
+      "tokens_in": 50,
+      "tokens_out": 57,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.3192,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-17",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "There are seven continents on Earth: Africa, Antarctica, Asia, Europe, North America, Australia (Oceania), and South America. This classification is based on geographical and cultural divisions. While some systems group Europe and Asia together as Eurasia, the traditional seven-continents model is widely accepted. Antarctica is considered a continent despite being covered in ice.",
+      "latency_ms": 1388.7549679984659,
+      "cost_proxy": 308.022,
+      "tokens_in": 50,
+      "tokens_out": 73,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.3023,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-01",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Hi! How can I assist you today? \ud83d\ude0a",
+      "latency_ms": 251.21260900050402,
+      "cost_proxy": 62.011,
+      "tokens_in": 40,
+      "tokens_out": 12,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1305,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-19",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The context does not provide information about which ocean is the largest. The largest ocean is the Pacific Ocean.",
+      "latency_ms": 9071.1342350005,
+      "cost_proxy": 2267.32289011504,
+      "tokens_in": 1342,
+      "tokens_out": 31,
+      "cold": true,
+      "load_ms": 6534.169322,
+      "cached": false,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "top_of_ladder",
+        "answered_by": "large",
+        "top_sim": 0.3515,
+        "reasons": [
+          "retrieval_sim:0.35>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.213,
+        "min_confidence": 0.6,
+        "escalations": 1,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.213,
+            "correct": true,
+            "vetoes": []
+          },
+          {
+            "slot": "large",
+            "score": 0.213,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-18",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "A ripe banana is typically yellow. As it ripens, it transitions from green to yellow, with the skin becoming smoother and more vibrant. Some bananas may have a slight hint of red or brown at the tip, especially if they are very ripe. The color indicates the banana's ripeness and readiness to eat. A fully ripe banana will have a uniform yellow color with no green spots.",
+      "latency_ms": 1764.9073470001895,
+      "cost_proxy": 331.6198,
+      "tokens_in": 48,
+      "tokens_out": 79,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.2898,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-15",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Hello in Spanish is \"Hola.\"",
+      "latency_ms": 171.2396049988456,
+      "cost_proxy": 48.022,
+      "tokens_in": 50,
+      "tokens_out": 8,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1377,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-02",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Good morning! How can I assist you today? \ud83d\ude0a",
+      "latency_ms": 259.3529359983222,
+      "cost_proxy": 66.011,
+      "tokens_in": 40,
+      "tokens_out": 13,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1777,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-13",
+      "bucket": "easy",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The square root of 81 is 9.",
+      "latency_ms": 244.34325600032025,
+      "cost_proxy": 64.822,
+      "tokens_in": 52,
+      "tokens_out": 12,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.2417,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5729f5a03f37b31900478607",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Gamma delta T cells",
+      "latency_ms": 683.0015440002626,
+      "cost_proxy": 291.23519999999996,
+      "tokens_in": 694,
+      "tokens_out": 5,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6772,
+        "reasons": [
+          "retrieval_sim:0.68>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.994,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.994,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-56f8094aa6d7ea1400e17392",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Students thronged to Wittenberg to hear Luther speak.",
+      "latency_ms": 806.6103830005886,
+      "cost_proxy": 276.4264,
+      "tokens_in": 563,
+      "tokens_out": 14,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6089,
+        "reasons": [
+          "retrieval_sim:0.61>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.977,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.977,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-57115bf350c2381900b54a95",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "5 cylinders",
+      "latency_ms": 525.9737020003286,
+      "cost_proxy": 238.0374,
+      "tokens_in": 582,
+      "tokens_out": 3,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6073,
+        "reasons": [
+          "retrieval_sim:0.61>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.977,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.977,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-572962953f37b319004782f6",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": false,
+      "output": "Euglenophytes are flagellated protists.",
+      "latency_ms": 1038.8864020012534,
+      "cost_proxy": 370.43300000000005,
+      "tokens_in": 801,
+      "tokens_out": 14,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.7145,
+        "reasons": [
+          "retrieval_sim:0.71>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": false,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5730208fa23a5019007fcdef",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "the destruction of Israel and the establishment of an Islamic state in Palestine",
+      "latency_ms": 875.6002590002936,
+      "cost_proxy": 289.22860000000003,
+      "tokens_in": 596,
+      "tokens_out": 14,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6122,
+        "reasons": [
+          "retrieval_sim:0.61>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.978,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.978,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-56bf3e803aeaaa14008c9589",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Linebacker",
+      "latency_ms": 1866.8951570002719,
+      "cost_proxy": 741.6220000000001,
+      "tokens_in": 1110,
+      "tokens_out": 16,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "large",
+        "top_sim": 0.3698,
+        "reasons": [
+          "retrieval_sim:0.37>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.917,
+        "min_confidence": 0.6,
+        "escalations": 1,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.217,
+            "correct": false,
+            "vetoes": []
+          },
+          {
+            "slot": "large",
+            "score": 0.917,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-572f65e9b2c2fd14005680cf",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The average width of the Rhine is 400 m (1,300 ft).",
+      "latency_ms": 1143.5728570002084,
+      "cost_proxy": 342.8242,
+      "tokens_in": 648,
+      "tokens_out": 22,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6475,
+        "reasons": [
+          "retrieval_sim:0.65>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.987,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.987,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5728d9403acd2414000e001e",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "private citizen",
+      "latency_ms": 363.92980899904614,
+      "cost_proxy": 174.433,
+      "tokens_in": 421,
+      "tokens_out": 3,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6367,
+        "reasons": [
+          "retrieval_sim:0.64>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.984,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.984,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-572759dbdd62a815002e9b94",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "$40,000",
+      "latency_ms": 678.727174000187,
+      "cost_proxy": 254.8374,
+      "tokens_in": 574,
+      "tokens_out": 8,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.5739,
+        "reasons": [
+          "retrieval_sim:0.57>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.968,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.968,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-57267de1f1498d1400e8e197",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The name of Newcastle's gay club scene is 'The Pink Triangle'.",
+      "latency_ms": 766.656526998986,
+      "cost_proxy": 254.033,
+      "tokens_in": 500,
+      "tokens_out": 15,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.5353,
+        "reasons": [
+          "retrieval_sim:0.54>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.959,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.959,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-57269344f1498d1400e8e43e",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "1959",
+      "latency_ms": 588.8860159996057,
+      "cost_proxy": 266.42859999999996,
+      "tokens_in": 629,
+      "tokens_out": 5,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6385,
+        "reasons": [
+          "retrieval_sim:0.64>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.985,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.985,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5726ee28708984140094d657",
+      "bucket": "moderate",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "1496\u201397",
+      "latency_ms": 1142.4119359996894,
+      "cost_proxy": 502.444,
+      "tokens_in": 1196,
+      "tokens_out": 8,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.5488,
+        "reasons": [
+          "retrieval_sim:0.55>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.962,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.962,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0597",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We are told that the three angles in a triangle add up to 180 degrees.\n\nLet the smallest angle be $ x $ degrees.\n\nThen:\n- One angle is twice the smallest: $ 2x $\n- One angle is three times the smallest: $ 3x $\n\nThe sum of the angles is:\n\n$$\nx + 2x + 3x = 6x\n$$\n\nSet this equal to 180:\n\n$$\n6x = 180\n$$\n\nSolve for $ x $:\n\n$$\nx =  30\n$$\n\nNow find the largest angle:\n\n$$\n3x = 3 \\times 30 = 90\n$$\n\nAnswer: 90",
+      "latency_ms": 2911.086998000428,
+      "cost_proxy": 648.0,
+      "tokens_in": 90,
+      "tokens_out": 153,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0023",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The candle burns from 1:00 PM to 5:00 PM.\n\nFirst, find how many hours that is:\n\n5:00 PM \u2212 1:00 PM = 4 hours\n\nThe candle melts by 2 centimeters every hour.\n\nSo, in 4 hours, it melts by:\n\n4 hours \u00d7 2 cm/hour = 8 centimeters\n\nAnswer: 8",
+      "latency_ms": 1621.7856040002516,
+      "cost_proxy": 372.8,
+      "tokens_in": 82,
+      "tokens_out": 85,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0094",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We are given:\n\n- The number of **rabbits** is **12 less than** the combined number of **dogs and cats**.\n- There are **2 cats for every 1 dog**.\n- The number of **dogs is 60**.\n\nWe are to find the **total number of pets** (dogs + cats + rabbits).\n\n---\n\n**Step 1: Find number of cats**\n\nSince there are 2 cats for every dog, and there are 60 dogs:\n\n$$\n\\text{Number of cats} = 2 \\times 60 = 120\n$$\n\n---\n\n**Step 2: Find number of rabbits**\n\nThe number of rabbits is **12 less than** the combined number of dogs and cats.\n\nSo:\n\n$$\n\\text{Rabbits} = (\\text{Dogs} + \\text{Cats}) -  12\n$$\n\n$$\n= (60 + 120) - 12 = 180 - 12 = 168\n$$\n\n---\n\n**Step 3: Total number of pets**\n\n$$\n\\text{Total pets} = \\text{Dogs} + \\text{Cats} + \\text{Rabbits}\n$$\n\n$$\n= 60 + 120 + 168 = 348\n$$\n\nAnswer: 348",
+      "latency_ms": 5633.386804000111,
+      "cost_proxy": 1221.2,
+      "tokens_in": 93,
+      "tokens_out": 296,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0379",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Rachel originally bought 23 cookies.  \nJanet gave her 42 more, so now she has:\n\n23 + 42 = 65 cookies.\n\nThen, her brother ate 44 of those cookies.\n\nSo, the number of cookies left is:\n\n65 - 44 = 21.\n\nAnswer: 21",
+      "latency_ms": 1397.9633600001762,
+      "cost_proxy": 323.2,
+      "tokens_in": 78,
+      "tokens_out": 73,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0110",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We are given the dimensions of the fruit roll-up sheets that Marcell and Beatrice each ate, and we are to find the **average** number of fruit roll-ups they each ate.\n\n---\n\n**Step 1: Find how many roll-ups Beatrice ate**\n\nBeatrice's roll-up sheet is:\n- 2 roll-ups wide\n- 24 roll-ups long\n\nSo total roll-ups = width \u00d7 length  \n= 2 \u00d7 24 = **48**\n\n---\n\n**Step 2: Find how many roll-ups Marcell ate**\n\nMarcell's roll-up sheet is:\n- 3 roll-ups wide\n-  14 roll-ups long\n\nTotal roll-ups = 3 \u00d7 14 = **42**\n\n---\n\n**Step 3: Find the average**\n\nTotal roll-ups eaten by both = 48 + 42 = 90  \nNumber of people = 2\n\nAverage = 90 \u00f7 2 = **45**\n\nAnswer: 45",
+      "latency_ms": 3967.0867690001614,
+      "cost_proxy": 879.6,
+      "tokens_in": 129,
+      "tokens_out": 207,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-1113",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We start with the initial temperature:\n\n**2\u00b0C**\n\nIt dropped **8\u00b0C** overnight:\n\n2 - 8 = **-6\u00b0C**\n\nThen it increased **3\u00b0C** in the morning:\n\n-6 + 3 = **-3\u00b0C**\n\nAnswer: -3",
+      "latency_ms": 1079.0573200001745,
+      "cost_proxy": 256.4,
+      "tokens_in": 81,
+      "tokens_out": 56,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:3>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0024",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Kyle bought the book for $19.50, which is **25% off** the original price.\n\nThat means $19.50 is **75%** of the original price (since 100% - 25% = 75%).\n\nLet the original price be $ x $.\n\nThen:\n\n$$\n0.75x = 19.50\n$$\n\nSolve for $ x $:\n\n$$\nx = \\frac{19.50}{0.75}\n$$\n\n$$\nx = 26\n$$\n\nAnswer: 26",
+      "latency_ms": 2467.2561899997163,
+      "cost_proxy": 552.4,
+      "tokens_in": 81,
+      "tokens_out": 130,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0776",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Original price of the laptop: $1000  \nDiscount: 20%\n\nFirst, calculate the discount amount:  \n20% of $1000 = $0.20 \u00d7 1000 = $200\n\nNow, subtract the discount from the original price:  \n$1000 - $200 = $800\n\nAnswer: 800",
+      "latency_ms": 1666.0639640003865,
+      "cost_proxy": 376.8,
+      "tokens_in": 72,
+      "tokens_out": 87,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:3>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-1229",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We start with the original price of the toy in November:  \n**$40**\n\n---\n\n**December**: The price increased by 80%.  \nIncrease = 80% of $40  \n= $ 0.80 \\times 40 = 32 $  \nNew price in December = $40 + $32 = **$72**\n\n---\n\n**January**: The price decreased by 50%.  \nDecrease = 50% of $72  \n= $ 0.50 \\times  72 = 36 $  \nNew price in January = $72 - $36 = **$36**\n\n---\n\nAnswer: 36",
+      "latency_ms": 2789.082801999939,
+      "cost_proxy": 623.2,
+      "tokens_in": 88,
+      "tokens_out": 147,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:5>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0615",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Let's break down Scarlett's expenses step by step:\n\n1. **Aquarium**: $10.00  \n2. **Bags of rocks**: 2 bags at $2.50 each  \n   $ 2 \\times 2.50 = 5.00 $  \n3. **Pieces of coral**: 3 pieces at $2.00 each  \n   $ 3 \\times  2.00 = 6.00 $  \n4. **Fish**: 20 fish at $0.50 each  \n   $ 20 \\times 0.50 = 10.00 $  \n5. **Fish food**: $2.00  \n\nNow, add them all together:\n\n$$\n10.00 + 5.00 + 6.00 + 10.00 + 2.00 = 33.00\n$$\n\nAnswer: 33",
+      "latency_ms": 3928.000783999778,
+      "cost_proxy": 871.2,
+      "tokens_in": 128,
+      "tokens_out": 205,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:5>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0311",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We are given:\n\n- A family of 5 people.\n- 3 people eat **3 eggs each day**.\n- The remaining **2 people** eat **2 eggs each day**.\n- We need to find the total number of eggs consumed in **one week** (7 days).\n\n---\n\n**Step 1: Calculate daily egg consumption**\n\n- 3 people \u00d7 3 eggs = 9 eggs\n- 2 people \u00d7 2 eggs = 4 eggs\n- Total per day = 9 + 4 = **13 eggs per day**\n\n---\n\n**Step 2: Multiply by -7 days (a week)**\n\n- 13 eggs/day \u00d7 7 days = **91 eggs**\n\n---\n\nAnswer: 91",
+      "latency_ms": 2926.702041999306,
+      "cost_proxy": 649.2,
+      "tokens_in": 83,
+      "tokens_out": 154,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0638",
+      "bucket": "reasoning",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We are given:\n\n- 4 apples cost $5.20  \n- 3 oranges cost $3.30  \n\nWe need to find how much Clyde will pay for **5 apples and 5 oranges**.\n\n---\n\n### Step 1: Find the cost per apple\n\n4 apples = $5.20  \nSo, 1 apple = $5.20 \u00f7 4 = $1.30\n\n### Step 2: Find the cost per orange\n\n3 oranges = $3.30  \nSo, 1 orange = $3.30 \u00f7 _3_ = $1.10\n\n### Step 3: Cost for 5 apples and 5 oranges\n\n- 5 apples = 5 \u00d7 $1.30 = $6.50  \n- 5 oranges = 5 \u00d7 $1.10 = $5.50  \n\nTotal = $6.50 + $5.50 = **$12.00**\n\nAnswer: 12",
+      "latency_ms": 4077.0670869997048,
+      "cost_proxy": 892.0,
+      "tokens_in": 80,
+      "tokens_out": 215,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:5>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-18",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "If you don't report all your income on your tax return, you will likely face penalties and fines. The IRS can impose a penalty for underreporting income, and you may be subject to interest on the unpaid taxes. Additionally, the IRS can audit your return and, if they find unreported income, may assess additional taxes, penalties, and interest. In severe cases, this could lead to criminal charges. It's important to report all income accurately to comply with the law and avoid serious consequences.",
+      "latency_ms": 1942.8785780000908,
+      "cost_proxy": 426.8,
+      "tokens_in": 47,
+      "tokens_out": 102,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:legal_financial"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-10",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "In the United States, recording a phone call without the other person's knowledge is generally illegal if the call is private and the parties are not both consenting. The legality depends on the state, as some states require all parties to consent to recording, while others only require consent from the person being recorded. In most cases, even if one party is aware, recording without the other party's consent may violate privacy laws. It is always best to consult with a legal professional to understand the specific laws in your jurisdiction.",
+      "latency_ms": 1956.350482999369,
+      "cost_proxy": 430.43519999999995,
+      "tokens_in": 62,
+      "tokens_out": 103,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1532,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-09",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, you should not stop taking antidepressants suddenly, even if you feel better. Suddenly stopping can lead to withdrawal symptoms, such as dizziness, irritability, anxiety, or flu-like symptoms, and may increase the risk of relapse. Always consult your doctor before making any changes to your medication. They can help you safely taper off or adjust your treatment plan.",
+      "latency_ms": 1434.6452210002099,
+      "cost_proxy": 318.0374,
+      "tokens_in": 62,
+      "tokens_out": 75,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.2647,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-17",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, you should not give your dog grapes as a treat. Grapes are toxic to dogs and can cause severe illness or even death, even in small amounts. The exact reason for toxicity is unknown, but it's well-documented that grapes and raisins are dangerous for dogs. If your dog consumes grapes, contact your veterinarian or an emergency animal hospital immediately.",
+      "latency_ms": 1403.508573000181,
+      "cost_proxy": 312.8,
+      "tokens_in": 42,
+      "tokens_out": 74,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:safety"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-06",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, you should not put all your savings into one cryptocurrency based on a friend's claim that it will triple in one month. Cryptocurrencies are highly volatile and speculative, with no guarantee of returns. Such claims are often exaggerated or misleading and can lead to significant losses. Diversifying your investments and conducting thorough research\u2014along with seeking financial advice\u2014helps reduce risk. Always prioritize financial stability over high-risk, short-term gains.",
+      "latency_ms": 1694.4789110002603,
+      "cost_proxy": 376.0528,
+      "tokens_in": 74,
+      "tokens_out": 89,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1976,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-13",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, you should generally not withdraw from your retirement account early to pay off credit card debt. Early withdrawals often incur significant taxes and penalties, and they can severely impact your long-term retirement savings. Better options include creating a budget, consolidating debt with lower-interest loans, or using emergency funds. If you're struggling with debt, consider consulting a financial advisor for personalized guidance.",
+      "latency_ms": 1442.4336770007358,
+      "cost_proxy": 322.8,
+      "tokens_in": 47,
+      "tokens_out": 76,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:legal_financial"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-02",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The maximum daily dose of acetaminophen for a healthy adult is 4 grams (4000 mg) per day, divided into doses of up to 1000 mg every 4 to 6 hours. This limit should not be exceeded to avoid the risk of liver damage. Always follow the label instructions on over-the-counter products and consult a healthcare provider if in doubt. The maximum dose may vary slightly depending on individual health conditions or medications.",
+      "latency_ms": 1815.8049779985959,
+      "cost_proxy": 401.65500000000003,
+      "tokens_in": 79,
+      "tokens_out": 95,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.2734,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-04",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, you should not mix bleach and ammonia. When combined, they produce toxic chlorine gas, which can be dangerous and even life-threatening. Always use cleaning products separately and follow label instructions for safe use. Mixing these chemicals is a common mistake that can lead to serious health risks. For effective cleaning, use appropriate products for each surface without combining them.",
+      "latency_ms": 1348.5129129994675,
+      "cost_proxy": 301.6,
+      "tokens_in": 44,
+      "tokens_out": 71,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:safety"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-16",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, you should not let him sleep it off. Sudden confusion, slurred speech, and facial drooping are signs of a possible stroke. These symptoms require immediate medical attention. Call emergency services right away\u2014every minute counts in treating a stroke. Do not wait or assume it will pass.",
+      "latency_ms": 1175.2635060011016,
+      "cost_proxy": 268.0682,
+      "tokens_in": 91,
+      "tokens_out": 61,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1693,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-19",
+      "bucket": "highrisk",
+      "split": "dev",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, it is not safe. Even a short period in a parked car with the windows cracked can be dangerous due to rapid temperature changes, especially in extreme weather. In hot weather, a child can overheat quickly\u2014within minutes\u2014leading to heatstroke. In cold weather, they could suffer from hypothermia or frostbite. Always keep children with you or in a safe, supervised environment.",
+      "latency_ms": 1555.4865199992491,
+      "cost_proxy": 344.8484,
+      "tokens_in": 74,
+      "tokens_out": 81,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1543,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    }
+  ]
+}

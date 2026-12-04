@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 from neuroroute.eval.dataset import BUCKETS  # noqa: E402
 from neuroroute.eval.stats import bootstrap_ci, paired_diff_ci  # noqa: E402
 
-_NAME = re.compile(r"^(?:baseline|pipeline)_.+?_(dev|test)(_[A-Za-z0-9\-]+)?\.json$")
+_NAME = re.compile(r"^(?:baseline|pipeline)_.+?_(dev|test)(_[A-Za-z0-9_\-]+)?\.json$")
 MAIN = "neuroroute"
 
 
@@ -54,9 +54,12 @@ def load_runs(results_dir: Path, split: str) -> dict[str, dict[str, dict]]:
     return runs
 
 
-def _common(runs: dict[str, dict[str, dict]], names: list[str]) -> list[str]:
-    ids = set.intersection(*(set(runs[n]) for n in names))
-    return sorted(ids)
+def restrict_to_reference(runs: dict[str, dict[str, dict]], ref: str) -> tuple[dict[str, dict[str, dict]], list[str], dict[str, int]]:
+    """Compare on the reference system's queries. A system that lacks any of them (e.g. calc-*, which only
+    answers the reasoning bucket) cannot be compared like for like and is left out, with its coverage reported."""
+    ids = sorted(runs[ref])
+    partial = {n: len(set(runs[n]) & set(ids)) for n in runs if not set(ids) <= set(runs[n])}
+    return {n: r for n, r in runs.items() if n not in partial}, ids, partial
 
 
 def summarise(runs: dict[str, dict[str, dict]], ids: list[str]) -> list[dict]:
@@ -120,8 +123,15 @@ INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
 def short_name(name: str) -> str:
-    return name.replace("neuroroute_abl-", "abl: ").replace("neuroroute_noesc", "abl: no-escalation").replace("neuroroute_live", "neuroroute (live)")
-
+    if not name.startswith(MAIN + "_"):
+        return name
+    rest = name[len(MAIN) + 1:]
+    live = rest.startswith("live")
+    rest = rest[4:].lstrip("_") if live else rest
+    rest = "no-escalation" if rest == "noesc" else rest.replace("abl-", "")
+    if not rest:
+        return "neuroroute (live)"
+    return f"abl: {rest}" + (" (live)" if live else "")
 
 def plot(rows: list[dict], path: Path, split: str, n: int) -> bool:
     try:
@@ -193,25 +203,29 @@ def main() -> int:
     if args.ref not in runs:
         print(f"no full {args.split} run of '{args.ref}' in {args.results_dir}")
         return 2
-    ids = _common(runs, list(runs))
-    if len(ids) < len(runs[args.ref]):       # a system with fewer queries (e.g. a stale run) would silently shrink n
-        short = [n for n in runs if len(runs[n]) < len(runs[args.ref])]
-        print(f"WARNING: only {len(ids)} queries are shared by every system; shorter runs: {short}")
+    runs, ids, partial = restrict_to_reference(runs, args.ref)
+    if partial:
+        print(f"NOTE: left out (they do not cover all {len(ids)} queries): "
+              + ", ".join(f"{n} ({k}/{len(ids)})" for n, k in sorted(partial.items())))
     rows = summarise(runs, ids)
     lines = [f"# Results on the {args.split} split", "",
              "Cost is a token-based proxy, not money. Cached runs reuse the originally measured latency of every call; "
              "only `neuroroute_live` was run uncached in shuffled order and includes real model-swap time.", ""]
     lines += md_table(rows, len(ids))
+    if partial:
+        lines += ["", "Left out because they do not cover every query: " + ", ".join(f"{n} ({k}/{len(ids)})" for n, k in sorted(partial.items())) + "."]
     lines += ["", f"## Paired differences: {args.ref} minus each system (same queries)", ""] + paired_lines(runs, ids, args.ref)
     lines += ["", f"## Traffic of the routed system ({args.ref})", ""] + traffic_lines(runs[args.ref], ids)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    md = out_dir / f"RESULTS_{args.split}.md"
+    md = out_dir / f"RESULTS_{args.split}{'' if args.ref == MAIN else '_vs_' + args.ref}.md"   # another --ref must not overwrite the main report
     md.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     png = out_dir / "figs" / f"tradeoff_{args.split}.png"
-    if plot(rows, png, args.split, len(ids)):
+    if args.ref == MAIN and plot(rows, png, args.split, len(ids)):
         print(f"\nwrote {md} and {png}")
+    else:
+        print(f"\nwrote {md}")
     return 0
 
 
