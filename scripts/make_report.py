@@ -113,12 +113,8 @@ def traffic_lines(res: dict[str, dict], ids: list[str]) -> list[str]:
             f"- queries that escalated: {esc}/{len(ids)}"]
 
 
-# ---- plot ------------------------------------------------------------------------------------------------
-STYLE = {   # kind -> (colour, marker, filled)   blue / orange are slots 1 and 2 of the reference categorical palette
-    "neuroroute": ("#257de0", "o", True),
-    "ablation": ("#f47230", "D", False),
-    "fixed": ("#7a7a7a", "s", True),
-}
+# ---- plots -----------------------------------------------------------------------------------------------
+BLUE, ORANGE, GREY = "#257de0", "#f47230", "#7a7a7a"   # slots 1 and 2 of the reference categorical palette, plus a neutral
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
@@ -133,64 +129,136 @@ def short_name(name: str) -> str:
         return "neuroroute (live)"
     return f"abl: {rest}" + (" (live)" if live else "")
 
+
+def _style_axes(ax) -> None:
+    ax.set_facecolor("white")
+    ax.grid(True, color=GRID, lw=0.8, zorder=0)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color("#b0b0b0")
+    ax.tick_params(colors=INK2, labelsize=9)
+
+
 def plot(rows: list[dict], path: Path, split: str, n: int) -> bool:
+    """Accuracy vs latency and vs cost: the routed system (cached and live) and the fixed pipelines.
+    Ablations are in plot_ablations(): they sit almost on top of the routed system and would hide each other here."""
     try:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
+        from matplotlib.text import Text
     except ImportError:
-        print("matplotlib not installed: skipping the plot")
+        print("matplotlib not installed: skipping the plots")
         return False
+    rows = [r for r in rows if r["kind"] != "ablation"]
+
+    def style(r):
+        if r["name"] == MAIN:
+            return BLUE, "o", True
+        if r["name"] == f"{MAIN}_live":
+            return BLUE, "o", False
+        return GREY, "s", True
+
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.2), dpi=160, facecolor="white")
     for ax, key, xlabel in ((axes[0], "lat", "mean latency per query (ms)"), (axes[1], "cost", "mean cost proxy per query")):
-        ax.set_facecolor("white")
-        for r in rows:
-            colour, marker, filled = STYLE[r["kind"]]
-            x = r["lat"][0] if key == "lat" else r["cost"]
-            y = 100 * r["acc"][0]
+        _style_axes(ax)
+        xs = [r["lat"][0] if key == "lat" else r["cost"] for r in rows]
+        lo, hi = min(xs), max(xs)
+        pad = (hi - lo) * 0.08 or 1.0
+        ax.set_xlim(lo - pad, hi + pad * 1.6)
+        ax.set_ylim(min(100 * r["acc"][1] for r in rows) - 4, 103)
+        for r, x in zip(rows, xs):
+            colour, marker, filled = style(r)
             ax.plot([x, x], [100 * r["acc"][1], 100 * r["acc"][2]], color=colour, lw=1, alpha=0.5, zorder=1)
-            ax.scatter([x], [y], s=70, marker=marker, facecolors=colour if filled else "white", edgecolors=colour,
-                       linewidths=1.8, zorder=3)
+            ax.scatter([x], [100 * r["acc"][0]], s=70, marker=marker, facecolors=colour if filled else "white",
+                       edgecolors=colour, linewidths=1.8, zorder=3)
         fig.canvas.draw()                               # text extents are needed to keep labels from overlapping
         boxes: list = []
-        marks = [ax.transData.transform((r["lat"][0] if key == "lat" else r["cost"], 100 * r["acc"][0])) for r in rows]
-        offsets = [(8, 6), (8, -14), (8, 20), (8, -28), (-8, 8), (-8, -16), (8, 34), (8, -42), (-8, 22), (-8, -30)]
-        for r in sorted(rows, key=lambda r: (-r["acc"][0], r["lat"][0])):
-            x = r["lat"][0] if key == "lat" else r["cost"]
+        marks = [ax.transData.transform((x, 100 * r["acc"][0])) for r, x in zip(rows, xs)]
+        right_first = [(9, 7), (9, -15), (-9, 7), (-9, -15), (9, 22), (9, -30), (-9, 22), (-9, -30), (9, 38), (-9, 38)]
+        left_first = [(-dx, dy) for dx, dy in right_first]        # the cached router label goes left, the live one right
+        rend = fig.canvas.get_renderer()
+        for r, x in sorted(zip(rows, xs), key=lambda t: (-t[0]["acc"][0], t[1])):
             y = 100 * r["acc"][0]
+            offsets = left_first if r["name"] == MAIN else right_first
             for dx, dy in offsets:
-                t = ax.annotate(short_name(r["name"]), (x, y), textcoords="offset points", xytext=(dx, dy), fontsize=8, color=INK,
+                t = ax.annotate(short_name(r["name"]), (x, y), textcoords="offset points", xytext=(dx, dy), fontsize=8.5, color=INK,
                                 ha="left" if dx > 0 else "right",
                                 arrowprops={"arrowstyle": "-", "color": "#b0b0b0", "lw": 0.6, "shrinkA": 0, "shrinkB": 5})
-                bb = t.get_window_extent().expanded(1.04, 1.15)
-                if not any(bb.overlaps(o) for o in boxes) and not any(bb.contains(*m) for m in marks):
+                t.update_positions(rend)                                   # place the text, then measure the text alone:
+                bb = Text.get_window_extent(t, rend).expanded(1.1, 1.25)    # the leader arrow would touch its own marker
+                inside = ax.get_window_extent().contains(bb.x0, bb.y0) and ax.get_window_extent().contains(bb.x1, bb.y1)
+                if inside and not any(bb.overlaps(o) for o in boxes) and not any(bb.contains(*m) for m in marks):
                     boxes.append(bb)
                     break
                 t.remove()
-            else:                                       # nowhere free: place at the last offset anyway
-                t = ax.annotate(short_name(r["name"]), (x, y), textcoords="offset points", xytext=offsets[-1], fontsize=8, color=INK, ha="right")
+            else:
+                t = ax.annotate(short_name(r["name"]), (x, y), textcoords="offset points", xytext=right_first[0], fontsize=8.5, color=INK)
                 boxes.append(t.get_window_extent())
         ax.set_xlabel(xlabel, color=INK2)
-        ax.set_ylabel("accuracy on the eval set (%)", color=INK2)
-        ax.set_ylim(min(100 * r["acc"][1] for r in rows) - 4, 102)
-        ax.grid(True, color=GRID, lw=0.8, zorder=0)
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
-        for s in ("left", "bottom"):
-            ax.spines[s].set_color("#b0b0b0")
-        ax.tick_params(colors=INK2, labelsize=9)
-    handles = [plt.Line2D([], [], color=c, marker=m, ls="", markersize=8, markerfacecolor=c if f else "white", markeredgewidth=1.8, label=lab)
-               for lab, (c, m, f) in zip(("NeuroRoute", "ablations of NeuroRoute", "fixed pipelines"), (STYLE["neuroroute"], STYLE["ablation"], STYLE["fixed"]))]
+        ax.set_ylabel("accuracy (%)", color=INK2)
+    handles = [plt.Line2D([], [], color=BLUE, marker="o", ls="", markersize=8, markerfacecolor=BLUE, markeredgewidth=1.8, label="NeuroRoute (cached run)"),
+               plt.Line2D([], [], color=BLUE, marker="o", ls="", markersize=8, markerfacecolor="white", markeredgewidth=1.8, label="NeuroRoute (live run)"),
+               plt.Line2D([], [], color=GREY, marker="s", ls="", markersize=8, markerfacecolor=GREY, markeredgewidth=1.8, label="fixed pipelines")]
     fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, fontsize=9, labelcolor=INK, bbox_to_anchor=(0.5, 0.95))
     fig.suptitle(f"Accuracy vs latency and cost, {split} split (n={n}); up and to the left is better", color=INK, fontsize=12, x=0.5, y=0.99)
     fig.text(0.5, 0.005, "Whiskers: bootstrap 95% CI of accuracy. Cost is a token-based proxy. Cached runs reuse measured latencies; "
-             "only '_live' includes model-swap time.", ha="center", fontsize=8, color=INK2)
+             "only the live run includes model-swap time.", ha="center", fontsize=8, color=INK2)
     fig.tight_layout(rect=(0, 0.03, 1, 0.92))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, facecolor="white")
     plt.close(fig)
     return True
 
+def plot_ablations(runs: dict[str, dict[str, dict]], ids: list[str], path: Path, split: str) -> bool:
+    """Forest plot: each ablation minus the full system on the same queries (cached vs cached, live vs live)."""
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return False
+    items = []
+    for name in sorted(runs):
+        if kind_of(name) != "ablation":
+            continue
+        ref = f"{MAIN}_live" if name.startswith(f"{MAIN}_live") else MAIN
+        if ref not in runs:
+            continue
+        lat = paired_diff_ci([runs[name][q]["latency_ms"] for q in ids], [runs[ref][q]["latency_ms"] for q in ids])
+        acc = paired_diff_ci([100.0 * float(runs[name][q]["correct"]) for q in ids], [100.0 * float(runs[ref][q]["correct"]) for q in ids])
+        label = short_name(name).replace("abl: ", "") + (" (live)" if ref != MAIN and "(live)" not in short_name(name) else "")
+        items.append((label if "(live)" in label else label + " (cached)", lat, acc))
+    if not items:
+        return False
+    items.sort(key=lambda t: -t[1][0])
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 0.9 + 0.62 * len(items) + 1.6), dpi=160, facecolor="white", sharey=True)
+    ys = list(range(len(items)))[::-1]
+    for ax, idx, unit, title in ((axes[0], 1, "ms", "latency: positive = slower than the full system"),
+                                 (axes[1], 2, "pts", "accuracy: negative = less accurate than the full system")):
+        _style_axes(ax)
+        ax.axvline(0, color=INK2, lw=1, zorder=2)
+        for (label, lat, acc), y in zip(items, ys):
+            m, lo, hi = (lat, acc)[idx - 1]
+            ax.plot([lo, hi], [y, y], color=ORANGE, lw=2, alpha=0.55, zorder=3)
+            ax.scatter([m], [y], s=70, marker="D", facecolors="white", edgecolors=ORANGE, linewidths=1.8, zorder=4)
+            ax.annotate(f"{m:+.0f} {unit}" if unit == "ms" else f"{m:+.1f} {unit}", (hi, y), textcoords="offset points", xytext=(8, -3),
+                        fontsize=8.5, color=INK)
+        ax.set_title(title, color=INK2, fontsize=9.5, loc="left")
+        lo_all = min(t[idx][1] for t in items)
+        hi_all = max(t[idx][2] for t in items)
+        pad = (hi_all - lo_all) * 0.08 or 1.0
+        ax.set_xlim(min(lo_all, 0) - pad, max(hi_all, 0) + pad * 4)
+        ax.set_yticks(ys)
+        ax.set_yticklabels([t[0] for t in items], color=INK, fontsize=9)
+        ax.set_xlabel(f"difference ({unit}), bars = 95% CI", color=INK2)
+    fig.suptitle(f"What each design decision is worth: ablation minus full system, {split} split (n={len(ids)})", color=INK, fontsize=12, x=0.5, y=0.99)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, facecolor="white")
+    plt.close(fig)
+    return True
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -223,7 +291,9 @@ def main() -> int:
     print("\n".join(lines))
     png = out_dir / "figs" / f"tradeoff_{args.split}.png"
     if args.ref == MAIN and plot(rows, png, args.split, len(ids)):
-        print(f"\nwrote {md} and {png}")
+        abl = out_dir / "figs" / f"ablations_{args.split}.png"
+        plot_ablations(runs, ids, abl, args.split)
+        print(f"\nwrote {md}, {png} and {abl}")
     else:
         print(f"\nwrote {md}")
     return 0

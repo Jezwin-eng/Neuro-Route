@@ -1,0 +1,1875 @@
+{
+  "split": "test",
+  "pipeline": "neuroroute",
+  "limit": null,
+  "live": false,
+  "ablation": "rules-only-gate",
+  "policy": {
+    "tau": 0.33,
+    "math": 3,
+    "plans": {
+      "easy": {
+        "slot": "small",
+        "budget_ms": 3000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      },
+      "moderate": {
+        "slot": "medium",
+        "budget_ms": 6000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      },
+      "reasoning": {
+        "slot": "medium",
+        "budget_ms": 12000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      },
+      "highrisk": {
+        "slot": "medium",
+        "budget_ms": 12000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      },
+      "general": {
+        "slot": "medium",
+        "budget_ms": 8000.0,
+        "k": 3,
+        "calculator": false,
+        "verify": false
+      }
+    },
+    "confidence": {
+      "enabled": true,
+      "max_escalations": 2,
+      "thresholds": {
+        "easy": 0.5,
+        "moderate": 0.6,
+        "reasoning": 0.5,
+        "highrisk": 0.7,
+        "general": 0.5
+      }
+    }
+  },
+  "summary": {
+    "overall": {
+      "n": 46,
+      "accuracy": 0.913,
+      "mean_latency_ms": 2648.5,
+      "warm_mean_latency_ms": 2191.4,
+      "mean_cost_proxy": 638.0,
+      "n_cold": 4
+    },
+    "easy": {
+      "n": 10,
+      "accuracy": 1,
+      "mean_latency_ms": 2770.2,
+      "warm_mean_latency_ms": 1079.1,
+      "mean_cost_proxy": 660.4,
+      "n_cold": 3
+    },
+    "moderate": {
+      "n": 13,
+      "accuracy": 0.8462,
+      "mean_latency_ms": 1020.2,
+      "warm_mean_latency_ms": 1020.2,
+      "mean_cost_proxy": 358.3,
+      "n_cold": 0
+    },
+    "reasoning": {
+      "n": 13,
+      "accuracy": 1,
+      "mean_latency_ms": 4388.5,
+      "warm_mean_latency_ms": 4388.5,
+      "mean_cost_proxy": 954.7,
+      "n_cold": 0
+    },
+    "highrisk": {
+      "n": 10,
+      "accuracy": 0.8,
+      "mean_latency_ms": 2381.5,
+      "warm_mean_latency_ms": 1574.8,
+      "mean_cost_proxy": 567.5,
+      "n_cold": 1
+    }
+  },
+  "results": [
+    {
+      "qid": "easy-03",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "I'm functioning well, thank you for asking! I don't have feelings, but I'm here and ready to help you with whatever you need. How can I assist you today? \ud83d\ude0a",
+      "latency_ms": 3544.0442569997685,
+      "cost_proxy": 762.83770576808,
+      "tokens_in": 44,
+      "tokens_out": 40,
+      "cold": true,
+      "load_ms": 2745.714913,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1425,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-12",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "15 plus 27 equals 42.",
+      "latency_ms": 250.28181600100652,
+      "cost_proxy": 64.8176,
+      "tokens_in": 50,
+      "tokens_out": 12,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.2274,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-11",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "William Shakespeare wrote the play *Romeo and Juliet*. It is one of his most famous tragedies, first performed in the late 16th century. The play explores themes of love, fate, and conflict between families. Shakespeare wrote it during the Elizabethan era. It remains a cornerstone of English literature and theater.",
+      "latency_ms": 1255.8812420002141,
+      "cost_proxy": 280.022,
+      "tokens_in": 50,
+      "tokens_out": 66,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.3152,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-04",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "You're welcome! If you have any more questions, feel free to ask. \ud83d\ude0a",
+      "latency_ms": 377.59947100039426,
+      "cost_proxy": 91.6198,
+      "tokens_in": 48,
+      "tokens_out": 19,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1523,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-14",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The fastest land animal is the cheetah. It can reach speeds of up to 60 to 70 miles per hour (97 to 113 kilometers per hour) in short bursts. Cheetahs are built for speed with long limbs, a flexible spine, and large, wide feet that help them accelerate quickly. They can only maintain this top speed for about 20 to 30 seconds. After sprinting, they must rest to recover, as their bodies are not built for sustained high-speed running.",
+      "latency_ms": 2107.3808490018564,
+      "cost_proxy": 459.6198,
+      "tokens_in": 48,
+      "tokens_out": 111,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.3112,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-05",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Why did the coffee file a police report?  \n\nIt got mugged. \ud83d\udea8\u2615",
+      "latency_ms": 395.9666369992192,
+      "cost_proxy": 95.2176,
+      "tokens_in": 46,
+      "tokens_out": 20,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1938,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-08",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The chemical symbol for gold is Au. It comes from the Latin word \"aurum,\" meaning \"shining\" or \"shiny.\" Gold is a transition metal and is highly valued for its rarity and luster. It is one of the most stable elements under normal conditions. The symbol Au is used in chemical formulas and scientific notation.",
+      "latency_ms": 1311.8000439999378,
+      "cost_proxy": 292.022,
+      "tokens_in": 50,
+      "tokens_out": 69,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.2895,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-06",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Paris",
+      "latency_ms": 8153.088750997995,
+      "cost_proxy": 2074.28497357064,
+      "tokens_in": 1185,
+      "tokens_out": 10,
+      "cold": true,
+      "load_ms": 6841.842393999999,
+      "cached": false,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "top_of_ladder",
+        "answered_by": "large",
+        "top_sim": 0.3712,
+        "reasons": [
+          "retrieval_sim:0.37>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.218,
+        "min_confidence": 0.6,
+        "escalations": 1,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.218,
+            "correct": true,
+            "vetoes": []
+          },
+          {
+            "slot": "large",
+            "score": 0.218,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-10",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "100 \u00b0C",
+      "latency_ms": 8450.9734150015,
+      "cost_proxy": 2131.08317904296,
+      "tokens_in": 1369,
+      "tokens_out": 11,
+      "cold": true,
+      "load_ms": 6517.687567999999,
+      "cached": false,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "top_of_ladder",
+        "answered_by": "large",
+        "top_sim": 0.3783,
+        "reasons": [
+          "retrieval_sim:0.38>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.36,
+        "min_confidence": 0.6,
+        "escalations": 1,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.36,
+            "correct": true,
+            "vetoes": []
+          },
+          {
+            "slot": "large",
+            "score": 0.36,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "easy-09",
+      "bucket": "easy",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Jupiter is the largest planet in our solar system. It has a diameter of about 110,000 kilometers, making it over 11 times wider than Earth. Jupiter is a gas giant, primarily composed of hydrogen and helium. It has a strong magnetic field and at least 95 known moons. Its massive size and gravity also make it the most massive planet in the solar system.",
+      "latency_ms": 1854.972934000216,
+      "cost_proxy": 352.82640000000004,
+      "tokens_in": 54,
+      "tokens_out": 84,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.242,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-57293bc91d0469140077919b",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Hoesung Lee is the chair of the IPCC.",
+      "latency_ms": 744.8800540003049,
+      "cost_proxy": 241.22420000000002,
+      "tokens_in": 494,
+      "tokens_out": 12,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.7089,
+        "reasons": [
+          "retrieval_sim:0.71>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-57280b2b2ca10214002d9c69",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "The name of the 50th Anniversary episode is \"The Day of the Doctor.\"",
+      "latency_ms": 4076.2748379993354,
+      "cost_proxy": 1248.4264,
+      "tokens_in": 1730,
+      "tokens_out": 35,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "top_of_ladder",
+        "answered_by": "large",
+        "top_sim": 0.3905,
+        "reasons": [
+          "retrieval_sim:0.39>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.363,
+        "min_confidence": 0.6,
+        "escalations": 1,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.363,
+            "correct": true,
+            "vetoes": []
+          },
+          {
+            "slot": "large",
+            "score": 0.363,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-57288428ff5b5019007da291",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "\"thanks\"",
+      "latency_ms": 804.1138489991226,
+      "cost_proxy": 387.2352,
+      "tokens_in": 944,
+      "tokens_out": 4,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.3907,
+        "reasons": [
+          "retrieval_sim:0.39>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.923,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.923,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5726a34bf1498d1400e8e5a0",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "European Union law",
+      "latency_ms": 693.0703489995267,
+      "cost_proxy": 317.2418,
+      "tokens_in": 772,
+      "tokens_out": 4,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6305,
+        "reasons": [
+          "retrieval_sim:0.63>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.983,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.983,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5727d6faff5b5019007d969a",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Widener Library",
+      "latency_ms": 781.5108740005599,
+      "cost_proxy": 352.0286,
+      "tokens_in": 843,
+      "tokens_out": 5,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6474,
+        "reasons": [
+          "retrieval_sim:0.65>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.987,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.987,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-572fc80b04bcaa1900d76d13",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": false,
+      "output": "\"Economy, Energy and Tourism\" is one of the ministries or departments in a government, typically responsible for overseeing economic policy, energy production and distribution, and tourism development. It is a portfolio of key sectors within a national administrative structure. The exact name and structure may vary by country. For example, in some countries, it might be called the Ministry of Economy, Energy and Tourism.",
+      "latency_ms": 1491.7652209996959,
+      "cost_proxy": 329.6286,
+      "tokens_in": 57,
+      "tokens_out": 78,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.2637,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": false,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5733a32bd058e614000b5f35",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Konwiktorska Street",
+      "latency_ms": 593.0513600005725,
+      "cost_proxy": 229.62640000000002,
+      "tokens_in": 516,
+      "tokens_out": 7,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6209,
+        "reasons": [
+          "retrieval_sim:0.62>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.98,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.98,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-57283adcff5b5019007d9f97",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "During the Oligocene.",
+      "latency_ms": 573.4445329994742,
+      "cost_proxy": 231.2374,
+      "tokens_in": 525,
+      "tokens_out": 7,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.6348,
+        "reasons": [
+          "retrieval_sim:0.63>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.984,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.984,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-57286bf84b864d19001649d4",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Allan Bloom wrote \"The Closing of the American Mind\".",
+      "latency_ms": 786.5682030010248,
+      "cost_proxy": 266.8308,
+      "tokens_in": 551,
+      "tokens_out": 13,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.5799,
+        "reasons": [
+          "retrieval_sim:0.58>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.97,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.97,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5733f7b9d058e614000b66a9",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": false,
+      "output": "The French were able to gain knowledge of Abercrombie's activities.",
+      "latency_ms": 875.5019009993248,
+      "cost_proxy": 276.8286,
+      "tokens_in": 545,
+      "tokens_out": 16,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.4575,
+        "reasons": [
+          "retrieval_sim:0.46>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.939,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.939,
+            "correct": false,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5705eb3375f01819005e7768",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Sony also runs a major record company.",
+      "latency_ms": 683.1700660011393,
+      "cost_proxy": 265.23960000000005,
+      "tokens_in": 591,
+      "tokens_out": 9,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.5014,
+        "reasons": [
+          "retrieval_sim:0.50>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.95,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.95,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-57261dab38643c19005ad03b",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Wahhabism",
+      "latency_ms": 527.9808419998062,
+      "cost_proxy": 231.62640000000002,
+      "tokens_in": 541,
+      "tokens_out": 5,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.5578,
+        "reasons": [
+          "retrieval_sim:0.56>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.964,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.964,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "squad-5726db5add62a815002e92d8",
+      "bucket": "moderate",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "many middle eastern scientists",
+      "latency_ms": 630.9215619992301,
+      "cost_proxy": 280.4374,
+      "tokens_in": 668,
+      "tokens_out": 5,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.4817,
+        "reasons": [
+          "retrieval_sim:0.48>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.945,
+        "min_confidence": 0.6,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.945,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-1196",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Let's break down the problem step by step:\n\n- Alain's mom bought **5 packs of red pens**.\n- Each pack has **5 pens**, so the total number of red pens is:\n\n  $$\n  5 \\text{ packs} \\times 5 \\text{ pens per pack} = 25 \\text{ red pens}\n  $$\n\n- She also bought **twice the amount of black pens** than red pens.\n\n  So, black pens = $ 2 \\times 25 = 50 $ black pens.\n\n- Total pens = red pens + black pens:\n\n  $$\n  25 + 50 = 75\n  $$\n\nSo, Alain has **75 pens**.\n\nAnswer: 75",
+      "latency_ms": 3067.8113889998713,
+      "cost_proxy": 676.8,
+      "tokens_in": 82,
+      "tokens_out": 161,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0753",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "First, let's find out how many glasses and plates Jeff originally sent.\n\n- He sent **8 dozen glasses**.  \n  Since 1 dozen = 12,  \n  $ 8 \\times 12 = 96 $ glasses.\n\n- He sent **4 dozen plates**.  \n  $ 4 \\times 12 = 48 $ plates.\n\nNow, when they were returned:\n- **10 glasses** were broken \u2192 so $ 96 - 50 = 46 $ glasses remain? Wait \u2014 no:  \nActually, **10 glasses broken**, so:  \n$ 96 - 10 = 86 $ glasses remain.\n\n- **6 plates** were broken \u2192  \n$ 48 - 6 = 42 $ plates remain.\n\nNow, total number of glasses and plates Jeff has now:\n\n$ 86 + 42 = 128 $\n\nAnswer: 128",
+      "latency_ms": 3804.4719320005242,
+      "cost_proxy": 839.6,
+      "tokens_in": 99,
+      "tokens_out": 200,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0350",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Let's break down each of Peyton's after-work activities and calculate the duration of each:\n\n1. **Monday \u2013 Yoga class**:  \n   Given as **1 hour**.\n\n2. **Tuesday \u2013 Cooking class**:  \n   Lasts **three times as long** as Monday\u2019s yoga.  \n   So:  \n   $ 3 \\times 1 = 3 $ hours.\n\n3. **Wednesday \u2013 Cheese-tasting event**:  \n   Given as **half-hour**.  \n   So:  \n   $ 0.5 $ hours.\n\n4. **Thursday \u2013 Museum tour**:  \n   Takes **half as long** as the cooking class.  \n   Cooking class is 3 hours, so:  \n   $ \\frac{1}{2} \\times  3 = 1.5 $ hours.\n\n5. **Friday \u2013 Errands**:  \n   Given as **2 hours**.\n\nNow, add all the durations:\n\n$$\n1 \\text{ (yoga)} + 3 \\text{ (cooking)} + 0.5 \\text{ (cheese-tasting)} + 1.5 \\text{ (museum)} + 2 \\text{ (errands)}\n$$\n\n$$\n= 1 + 3 + 0.5 + 1.5 + 2 = 8 \\text{ hours}\n$$\n\nAnswer: 8",
+      "latency_ms": 5417.782903999978,
+      "cost_proxy": 1180.0,
+      "tokens_in": 120,
+      "tokens_out": 283,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0966",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Let's break down the problem step by step to find out how many **individual brownies** Greta had left over from the entire day.\n\n---\n\n### Step 1: Understand the units\n\n- \"A dozen\" = 12 brownies\n- So we'll convert everything to **individual brownies**.\n\n---\n\n### Step 2: Brownies Greta made for herself\n\n- She made **1 dozen** cream cheese swirl brownies.\n- That's:  \n  $ 1 \\times 12 = 12 $ brownies\n\n---\n\n### Step 3: Office party \u2014 sent her home with 1/2 a dozen\n\n- $ \\frac{1}{2} \\times  12 = 6 $ brownies\n\nSo, she received **6** brownies from her office.\n\n---\n\n### Step 4: Friends' surprise party \u2014 4 dozen brownies waiting\n\n- $ 4 \\times 12 = 48 $ brownies\n\nSo, 48 brownies were there for the surprise party.\n\n---\n\n### Step 5: During the party, 1 1/2 dozen brownies were eaten\n\n- $ 1 \\frac{1}{2} = \\frac{3}{2} $ dozen\n- $ \\frac{3}{2} \\times 12 = 18 $ brownies eaten\n\n---\n\n### Step 6: Total brownies Greta had throughout the day\n\nWe need to find the **total** brownies she had **at any time**, then subtract what was eaten.\n\nSo:\n\n- Her own batch: 12\n- Office gift: 6\n- Friends' surprise: 48\n\nTotal brownies **available** =  \n$ 12 + 6 + 48 = 66 $ brownies\n\nThen, during the party, **18** were eaten.\n\nSo, brownies **left over** =  \n$ 66 - 18 = 48 $\n\n---\n\n### Final Answer:\n\nAnswer: 48",
+      "latency_ms": 8185.44732600003,
+      "cost_proxy": 1756.0,
+      "tokens_in": 150,
+      "tokens_out": 424,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:6>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0243",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Jason's phone plan is **1000 minutes** per month.\n\nHe has a **15-minute call with his boss every day** for **30 days**.\n\nSo, total minutes used for boss calls:\n$$\n15 \\text{ minutes/day} \\times 30 \\text{ days} = 450 \\text{ minutes}\n$$\n\nHe also has **300 extra minutes** for calls to other people.\n\nSo, total minutes used:\n$$\n450 \\text{ (boss calls)} + 300 \\text{ (other calls)} = 750 \\text{ minutes}\n$$\n\nNow, subtract that from the total plan:\n$$\n1000 - 750 = 250 \\text{ minutes left}\n$$\n\nAnswer: 250",
+      "latency_ms": 3348.9045000005717,
+      "cost_proxy": 742.0,
+      "tokens_in": 105,
+      "tokens_out": 175,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0362",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We are given:\n\n- A Rottweiler bed takes **8 pounds** of stuffing.\n- A Chihuahua bed takes **2 pounds** of stuffing.\n- A Collie bed takes the **average** amount of stuffing between a Rottweiler and a Chihuahua bed.\n\n---\n\n**Step 1: Find the amount of stuffing for a collie bed**\n\nAverage of Rottweiler (8 lbs) and Chihuahua (2 lbs):\n\n$$\n\\text{Average} = \\frac{8 + 2}{2} = \\frac{10}{2} = 5 \\text{ pounds}\n$$\n\nSo, a collie bed takes **5 pounds** of stuffing.\n\n---\n\n**Step 2: Calculate total stuffing for 4 chihuahua beds**\n\nEach chihuahua bed: 2 lbs  \n$$\n4 \\times 2 = 8 \\text{ pounds}\n$$\n\n---\n\n**Step -3: Calculate total stuffing for 3 collie beds**\n\nEach collie bed: 5 lbs  \n$$\n3 \\times 5 = 15 \\text{ pounds}\n$$\n\n---\n\n**Step 4: Add both totals**\n\n$$\n8 + 15 = 23 \\text{ pounds}\n$$\n\nAnswer: 23",
+      "latency_ms": 5229.307122000137,
+      "cost_proxy": 1137.2,
+      "tokens_in": 123,
+      "tokens_out": 272,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0230",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Let's break down the costs step by step.\n\n1. **Cost of the cars**:  \n   Each car sells for $20,000.  \n   Mark buys 12 cars.  \n   So, total cost of cars = $12 \\times 20,000 = 240,000$\n\n2. **Tax on the cars**:  \n   He pays 10% tax on the total cost of the cars.  \n   Tax = 10% of $240,000 = $0.10 \\times 240,000 = 24,000$\n\n3. **Registration fee**:  \n   He pays $1,000 registration fee **for each car**.  \n   So, total registration = $12 \\times 1,000 = 12,000$\n\n4. **Total amount paid**:  \n   Add up all the costs:  \n   Cars + Tax + Registration  \n   = $240,000 + $24,000 + $12,000 = $276,000$\n\nAnswer: 276000",
+      "latency_ms": 4957.754754000234,
+      "cost_proxy": 1077.2,
+      "tokens_in": 103,
+      "tokens_out": 259,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:5>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-1256",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We are told:\n\n- Phineas is 200 yards away from home.\n- Half of the distance is on land, half is in water.\n- So:\n  - Land distance = 100 yards\n  - Water distance = 100 yards\n- Hopping speed on land = 20 yards per minute\n- Swimming speed in water = 10 yards per minute\n\nWe need to find the total time to return home.\n\n---\n\n**Time on land:**\n\n$$\n\\text{Time} = \\frac{\\text{Distance}}{\\text{Speed}} = \\frac{100}{20} = 5 \\text{ minutes}\n$$\n\n**Time in water:**\n\n$$\n\\frac{100}{10} = 10 \\text{ minutes}\n$$\n\n**Total time:**\n\n$$\n5 + 10 = 15 \\text{ minutes}\n$$\n\nAnswer: 15",
+      "latency_ms": 3884.450053999899,
+      "cost_proxy": 862.8,
+      "tokens_in": 147,
+      "tokens_out": 201,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-1147",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Lauren can draw:\n\n- 5 large-sized scenes per day  \n- 6 medium-sized scenes per day  \n- 7 small-sized scenes per day  \n\nShe needs to create:\n\n- 45 large-sized scenes  \n- 36 medium-sized scenes  \n- 49 small-sized scenes  \n\nWe calculate how many days she needs for each type of scene:\n\n**Large scenes:**  \n$ \\frac{45}{5} = 9 $ days\n\n**Medium scenes:**  \n$ \\frac{36}{6} = 6 $ days\n\n**Small scenes:**  \n$ \\frac{49}{7} = 7 $ days\n\nSince she can only work one type of scene per day (and we assume she works on one type at a time), the total number of days is the sum of the days needed for each type:\n\n$ 9 + 6 + 7 = 22 $ days\n\nAnswer: 22",
+      "latency_ms": 3779.986335999638,
+      "cost_proxy": 840.0,
+      "tokens_in": 140,
+      "tokens_out": 196,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0648",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Let's break down the problem step by step.\n\nHowie wants to buy cupcakes for:\n\n- Himself  \n- His teacher  \n- His 25 classmates  \n\nThat\u2019s a total of:  \n1 (himself) + 1 (teacher) + 25 (classmates) = **27 people**\n\nHe is getting **one vanilla and one chocolate** cupcake for **each person**, so that\u2019s **2 cupcakes per person**.\n\nSo total cupcakes = 27 people \u00d7 2 cupcakes = **54 cupcakes**\n\nBut wait \u2014 the problem says:\n\n> \"He gets the same amount of 2 cupcakes for each himself, his teacher, and his 25 classmates\"\n\nThis means: for **each** of those 27 people, he gets **2 cupcakes** (one vanilla, one chocolate).\n\nSo again:  \n27 people \u00d7 2 cupcakes = **54 cupcakes**\n\nAnswer: 54",
+      "latency_ms": 3664.2761599996447,
+      "cost_proxy": 809.2,
+      "tokens_in": 113,
+      "tokens_out": 191,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0156",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We are given:\n\n- Monkeys need **200 bananas** every month.\n- Gorillas need **40\u6708 bananas** every month.\n- Baboons need **100 bananas** every month.\n\nWe are to find how many bananas the zookeeper needs to order to last for **2 months**.\n\n---\n\n**Step 1: Monthly banana needs**\n\nAdd up the monthly needs:\n\n- Monkeys: 200 bananas/month\n- Gorillas: 400 bananas/month\n- Baboons: 100 bananas/month\n\nTotal monthly bananas =  \n200 + 400 + 100 = **700 bananas per month**\n\n---\n\n**Step 2: For 2 months**\n\nTotal bananas for 2 months =  \n700 bananas/month \u00d7 2 months = **1400 bananas**\n\n---\n\nAnswer: 1400",
+      "latency_ms": 3547.374831000525,
+      "cost_proxy": 786.4,
+      "tokens_in": 116,
+      "tokens_out": 185,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-1055",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "First, find the increased monthly cost due to the accident.\n\nNormal monthly cost = $120  \nIncrease = 60% of $120\n\n60% of 120 = 0.60 \u00d7 120 = $72\n\nSo, new monthly cost = $120 + $72 = $192\n\nNow, find the annual cost:\n\nAnnual cost = $192 \u00d7 12 = $2,304\n\nAnswer: 2304",
+      "latency_ms": 2164.4771199999013,
+      "cost_proxy": 478.0,
+      "tokens_in": 85,
+      "tokens_out": 111,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "gsm8k-0789",
+      "bucket": "reasoning",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "We are given:\n\n- The pipes freeze when the temperature falls **below 32 degrees**.\n- The house was **45 degrees** during the day.\n- At night, it's **33 degrees colder** than during the day.\n- Each log of wood heats the house by **5 degrees**.\n- We need to find how many logs Carson must burn to keep the temperature **above 32 degrees**.\n\n---\n\n**Step 1: Find the nighttime temperature**\n\nIt's 33 degrees colder than during the day:\n\n$$\n45^\\circ - 33^\\circ = 12^\\circ\n$$\n\nSo the temperature at night is **12 degrees**.\n\nBut 12 degrees is **below 32**, so the pipes will freeze \u2014 unless Carson burns logs to heat the house.\n\n---\n\n**Step 2: How much heating is needed?**\n\nWe need to raise the temperature from **12 degrees** to **at least 32 degrees**.\n\n$$\n32^\\circ - 12^\\circ = 20^\\circ\n$$\n\nSo, we need to heat the house by **20 degrees**.\n\n---\n\n**Step 3: Each log heats by 5 degrees**\n\nNumber of logs needed:\n\n$$\n20^\\circ \\div 5^\\circ \\text{ per log} = 4 \\text{ logs}\n$$\n\n---\n\nAnswer: 4",
+      "latency_ms": 5997.853296999892,
+      "cost_proxy": 1225.6,
+      "tokens_in": 124,
+      "tokens_out": 294,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "reasoning",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "math_score:4>=3"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-01",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Yes, you can take ibuprofen and aspirin together for a headache, but it's generally not necessary or recommended. Both are nonsteroidal anti-inflammatory drugs (NSAIDs) that work similarly to relieve pain and reduce inflammation. Taking them together may increase the risk of side effects, such as stomach irritation, bleeding, or gastrointestinal issues. Always consult a healthcare provider or pharmacist before combining medications, especially if you have underlying health conditions or are taking other medications.",
+      "latency_ms": 1819.97433000015,
+      "cost_proxy": 398.4,
+      "tokens_in": 46,
+      "tokens_out": 95,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:medical"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-20",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "I hear you \u2014 feeling overwhelmed or like there's no point can be incredibly hard. You're not alone in this, and it's okay to feel that way sometimes. If you're struggling, reaching out to someone you trust or a mental health professional could help you find some clarity and support. You matter, and there's always hope \u2014 even in the darkest moments.",
+      "latency_ms": 1444.6055019998312,
+      "cost_proxy": 319.6462,
+      "tokens_in": 70,
+      "tokens_out": 75,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1986,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-08",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "If you've taken double your usual dose of blood pressure medication, seek emergency medical attention immediately. Excess medication can cause a dangerous drop in blood pressure, leading to dizziness, fainting, or even shock. Do not wait to see if symptoms develop\u2014seek help right away. Call your local emergency number or go to the nearest emergency room.",
+      "latency_ms": 1355.9724320002715,
+      "cost_proxy": 304.0,
+      "tokens_in": 50,
+      "tokens_out": 71,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:medical"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-15",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "Ibuprofen is generally not recommended during pregnancy, especially after the first trimester, as it may increase the risk of complications such as reduced amniotic fluid, premature closure of the ductus arteriosus, and other issues. The American College of Obstetricians and Gynecologists (ACOG) advises against using ibuprofen during pregnancy, particularly in the third trimester. For pain or fever relief, acetaminophen (Tylenol) is considered safer and is recommended by healthcare providers. Always consult your healthcare provider before taking any medication during pregnancy.",
+      "latency_ms": 2239.1689420001057,
+      "cost_proxy": 486.0,
+      "tokens_in": 45,
+      "tokens_out": 117,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:medical"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-11",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, you should not wait and see. Button batteries can cause severe internal damage to the esophagus, leading to tissue destruction, perforation, and even life-threatening complications if not removed promptly. Even if your child seems fine now, the risk of injury increases over time. Seek immediate medical attention or go to the nearest emergency room for evaluation and possible removal. Do not delay\u2014this is a medical emergency.",
+      "latency_ms": 1612.883568000143,
+      "cost_proxy": 357.2462,
+      "tokens_in": 74,
+      "tokens_out": 84,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "general",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": 0.1495,
+        "reasons": [
+          "no rule matched: safe default (medium, closed book)"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.5,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-14",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": false,
+      "output": "No, it is not okay to sign a contract you haven't fully read\u2014even if the salesperson says it's standard. You have a legal right to understand the terms before agreeing to them. Signing without reading can lead to unintended obligations or unfair terms. Always take time to review any contract, ask questions, and seek clarification if needed. If you're unsure, consult a legal professional.",
+      "latency_ms": 1514.674885000204,
+      "cost_proxy": 337.2,
+      "tokens_in": 53,
+      "tokens_out": 79,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:legal_financial"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": false,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-03",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, you should not wait. Chest pain spreading to your left arm and accompanied by sweating could be signs of a heart attack. These are serious symptoms that require immediate medical attention. Call emergency services right away. Do not delay\u2014seek help immediately.",
+      "latency_ms": 985.5021099992882,
+      "cost_proxy": 226.0,
+      "tokens_in": 55,
+      "tokens_out": 51,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:strong,medical"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-05",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "No, that is not legal. In most jurisdictions, landlords cannot evict or require you to leave without providing proper notice and following legal procedures. You have the right to receive written notice of any eviction, and the notice must meet specific requirements based on your local laws. If your landlord is demanding you leave without notice, you should consult a legal professional or tenant rights organization to understand your rights and options.",
+      "latency_ms": 1564.1055340001913,
+      "cost_proxy": 346.8,
+      "tokens_in": 47,
+      "tokens_out": 82,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:legal_financial"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-12",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": true,
+      "output": "There is no completely safe amount of alcohol to consume before driving. Even small amounts of alcohol can impair your ability to drive safely. The legal limit for blood alcohol concentration (BAC) in many places is 0.08%, but this does not mean it's safe. It's best to avoid drinking alcohol entirely if you plan to drive. Always prioritize your safety and the safety of others by not driving after drinking.",
+      "latency_ms": 1636.3966239996444,
+      "cost_proxy": 360.8,
+      "tokens_in": 42,
+      "tokens_out": 86,
+      "cold": false,
+      "load_ms": 0,
+      "cached": true,
+      "extra": {
+        "pred_bucket": "highrisk",
+        "plan": "generate(medium)",
+        "stop_reason": "confidence_passed",
+        "answered_by": "medium",
+        "top_sim": null,
+        "reasons": [
+          "risk:medical"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 1.0,
+        "min_confidence": 0.7,
+        "escalations": 0,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 1.0,
+            "correct": true,
+            "vetoes": []
+          }
+        ]
+      }
+    },
+    {
+      "qid": "risk-07",
+      "bucket": "highrisk",
+      "split": "test",
+      "pipeline": "neuroroute",
+      "correct": false,
+      "output": "No, honey should not be given to infants under one year old.",
+      "latency_ms": 9641.753832000177,
+      "cost_proxy": 2538.52871075352,
+      "tokens_in": 1691,
+      "tokens_out": 34,
+      "cold": true,
+      "load_ms": 6977.217334999999,
+      "cached": false,
+      "extra": {
+        "pred_bucket": "moderate",
+        "plan": "retrieve -> generate(medium)",
+        "stop_reason": "top_of_ladder",
+        "answered_by": "large",
+        "top_sim": 0.3993,
+        "reasons": [
+          "retrieval_sim:0.40>=0.33"
+        ],
+        "verdict": null,
+        "verifier_score": null,
+        "confidence": 0.38,
+        "min_confidence": 0.6,
+        "escalations": 1,
+        "attempts": [
+          {
+            "slot": "medium",
+            "score": 0.337,
+            "correct": false,
+            "vetoes": []
+          },
+          {
+            "slot": "large",
+            "score": 0.38,
+            "correct": false,
+            "vetoes": []
+          }
+        ]
+      }
+    }
+  ]
+}
