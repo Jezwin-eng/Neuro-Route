@@ -52,6 +52,29 @@ def graph_of(plan: Any, job: Any, names: dict[str, str]) -> dict[str, Any]:
     return {"nodes": nodes, "edges": edges}
 
 
+def edit_rounds(job: Any) -> list[dict[str, Any]]:
+    """Each round of each picture edit: what the editor was told, what the checking model said, the fix hint it gave, the time and score."""
+    out: list[dict[str, Any]] = []
+    if job is None:
+        return out
+    for n in job.nodes:
+        if n.tool != "edit_image":
+            continue
+        v = job.values.get(n.id)
+        for i, r in enumerate((v.meta.get("rounds") if v is not None else None) or [], 1):
+            out.append({"node": n.id, "n": i, "check": str(r.get("check", "")), "score": r.get("score"), "ms": r.get("latency_ms"),
+                        "instruction": str(r.get("instruction", ""))[:300], "critic": str(r.get("critic", ""))[:1500], "fix": str(r.get("fix", ""))[:200]})
+    return out
+
+
+def edit_caveats(job: Any) -> list[str]:
+    """One neutral line for a picture edit: it is checked and the check can be wrong. (The retries are told in DETAILS; a warning on the picture
+    itself appears only when the check could not confirm the result.)"""
+    if job is None or not any(n.tool == "edit_image" for n in job.nodes):
+        return []
+    return ["Picture edits are checked automatically, but no check is perfect. Look at the result before you rely on it."]
+
+
 def comparable(outcome: Outcome, system: Any) -> tuple[bool, str]:
     """Can the same request be run through the fixed pipeline for a live side by side? (Not when it makes speech, sound or pictures.)"""
     if outcome.plan is None or outcome.job is None:
@@ -106,8 +129,7 @@ def payload(outcome: Outcome, system: Any, job_id: str, wall_s: float | None = N
     notes += list(out.ingest.warnings)
     notes = list(dict.fromkeys(notes))                 # the plan and the job often carry the same sentence
     caveats = list(out.caveats)
-    if out.job is not None and any(n.tool == "edit_image" for n in out.job.nodes):
-        caveats.append("Picture edits are checked automatically, but no check is perfect. Look at the result before you rely on it.")
+    caveats += edit_caveats(out.job)
     data: dict[str, Any] = {
         "status": ml.status_kind(out),
         "ok": bool(out.ok),
@@ -128,6 +150,7 @@ def payload(outcome: Outcome, system: Any, job_id: str, wall_s: float | None = N
         "notes": notes,
         "seen": ml.percept_rows(out),
         "graph": graph_of(out.plan, out.job, names),
+        "edit_rounds": edit_rounds(out.job),
     }
     ok, why = comparable(out, system)
     data["compare"] = {"ok": ok, "why": why}

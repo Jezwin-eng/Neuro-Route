@@ -288,3 +288,25 @@ def test_a_comparison_needs_a_finished_job_the_pages_header_and_a_free_gpu(web):
         assert web.jcall("POST", "/api/compare", {"job": r["job"]})[0] == 409
     finally:
         web.app._busy.release()
+
+
+def test_the_rounds_of_a_picture_edit_reach_the_page_with_what_the_critic_said(tmp_path):
+    from test_imageedit import FakeEdit, Judge, judged_run
+    res = judged_run(FakeEdit(), Judge("VERDICT: NO\nFIX: Add a third monkey on the right branch", "VERDICT: YES\nFIX: NONE"), tmp_path)
+    rows = wl.edit_rounds(res)
+    assert [r["n"] for r in rows] == [1, 2] and [r["check"] for r in rows] == ["not as asked", "ok"]
+    assert rows[0]["fix"] == "Add a third monkey on the right branch" and "Add a third monkey" in rows[1]["instruction"] and rows[0]["critic"].startswith("VERDICT: NO")
+    assert wl.edit_rounds(None) == []
+
+
+def test_a_picture_edit_gets_the_one_plain_caveat_and_a_warning_on_the_picture_only_when_the_check_failed(tmp_path):
+    from test_imageedit import FakeEdit, Judge, judged_run
+    for d in "abc":
+        (tmp_path / d).mkdir()
+    once = judged_run(FakeEdit(), Judge("VERDICT: YES"), tmp_path / "a")
+    twice = judged_run(FakeEdit(), Judge("VERDICT: NO", "VERDICT: YES"), tmp_path / "b")
+    never = judged_run(FakeEdit(), Judge("VERDICT: NO"), tmp_path / "c")
+    line = "Picture edits are checked automatically, but no check is perfect. Look at the result before you rely on it."
+    assert wl.edit_caveats(once) == wl.edit_caveats(twice) == wl.edit_caveats(never) == [line]          # retries are in DETAILS, not in this line
+    assert "note" in never.values["n1"].meta and "note" not in twice.values["n1"].meta
+    assert wl.edit_caveats(None) == []

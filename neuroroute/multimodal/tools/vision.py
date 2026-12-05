@@ -53,9 +53,14 @@ class OllamaVision:
     def _content(r: dict) -> str:
         return _THINK.sub("", (r.get("message") or {}).get("content", "") or "").strip()
 
-    def ask(self, path: Path, question: str) -> dict:
+    def ask_text(self, question: str) -> dict:
+        """The same model, a question with no picture (used to compare two written descriptions)."""
+        return self.ask(None, question)
+
+    def ask(self, path: Path | None, question: str) -> dict:
+        msg = {"role": "user", "content": question, **({"images": [prepare_image(path, self.max_side)]} if path is not None else {})}
         body = {"model": self.model, "stream": False, "think": False, "keep_alive": self.keep_alive,
-                "messages": [{"role": "user", "content": question, "images": [prepare_image(path, self.max_side)]}],
+                "messages": [msg],
                 "options": {"temperature": 0, "num_predict": self.num_predict, "num_ctx": 4096}}
         try:
             try:

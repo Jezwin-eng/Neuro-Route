@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from neuroroute.multimodal.config import load_mm_config  # noqa: E402
-from neuroroute.multimodal.tools.imageedit import change_amount, judge_edit, prepare_image  # noqa: E402
+from neuroroute.multimodal.tools.imageedit import change_amount, judge_edit, next_instruction, parse_fix, prepare_image  # noqa: E402
 from neuroroute.multimodal.tools.vision import OllamaVision  # noqa: E402
 
 
@@ -35,12 +35,16 @@ def main() -> int:
     before, _ = prepare_image(a.original, a.max_side, 16)
     with Image.open(a.edited) as im:
         after = im.convert("RGB").copy()
-    print(f"pixels changed on average: {change_amount(a.original, a.edited):.1f} / 255   (the old check passed anything above 3)")
+    print(f"pixels changed on average: {change_amount(a.original, a.edited):.1f} / 255   (the pixel check alone passes anything above 3)")
     tmp = Path(tempfile.mkdtemp()) / "pair.png"
     t0 = time.time()
     verdict, raw = judge_edit(judge, before, after, a.instruction, tmp)
     print(f"vision model ({v['model']}), {time.time() - t0:.1f} s: {raw or '(no answer: is Ollama running and the model pulled?)'}")
-    print({True: "verdict: the edit FOLLOWED the instruction", False: "verdict: the edit did NOT follow the instruction (the system would retry)",
+    if verdict is False:
+        fix = parse_fix(raw)
+        print("fix hint from the critic:", fix or "(none usable: the next round would use a fixed stronger wording)")
+        print("instruction for the next round:", next_instruction(a.instruction, fix, 1))
+    print({True: "verdict: the edit FOLLOWED the instruction", False: "verdict: the edit did NOT follow the instruction (the system would retry, up to imageedit.max_rounds times)",
            None: "verdict: no clear answer (the system would keep the pixel-check score)"}[verdict])
     return 0
 

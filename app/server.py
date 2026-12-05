@@ -33,6 +33,11 @@ import web_logic as wl  # noqa: E402
 from neuroroute.multimodal.config import ROOT, load_mm_config  # noqa: E402
 from neuroroute.multimodal.ingest import Limits  # noqa: E402
 from neuroroute.multimodal.baseline import run_fixed  # noqa: E402
+
+# The page's own files get fixed types: the system's MIME table differs between machines (some give .ttf "application/octet-stream" or .js "text/plain",
+# and with nosniff on, a wrong type makes the browser refuse the script or font).
+STATIC_TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".ttf": "font/ttf", ".woff": "font/woff",
+                ".svg": "image/svg+xml", ".png": "image/png", ".txt": "text/plain", ".md": "text/markdown"}
 from neuroroute.multimodal.pipeline import build_system, run_request  # noqa: E402
 
 WEB = ROOT / "web"
@@ -274,7 +279,7 @@ def make_handler(app: App):
             target = (WEB / rel).resolve()
             if WEB.resolve() not in target.parents or not target.is_file() or target.suffix not in {".html", ".css", ".js", ".ttf", ".woff", ".svg", ".png", ".txt", ".md"}:
                 return self._fail(404, "not found")
-            ctype = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+            ctype = STATIC_TYPES.get(target.suffix) or mimetypes.guess_type(target.name)[0] or "application/octet-stream"
             if target.suffix in {".html", ".css", ".js", ".svg", ".txt", ".md"}:
                 ctype += "; charset=utf-8"
             self._send(200, target.read_bytes(), ctype)

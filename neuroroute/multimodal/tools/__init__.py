@@ -70,11 +70,16 @@ def build_tools(registry: Registry, mm: dict[str, Any], client=None, router=None
     active = ie["klein"] if klein else ie                      # the settings of the engine in use: folder, steps, max_side
     if edit is None and libraries_present():
         edit = (DiffusersKleinEngine if klein else DiffusersEditEngine)(mm["models_dir"], active["folder"], ie["offload"])
+    critic = vis                                               # the model that checks edits: the picture-reading model, unless imageedit.critic_model names another
+    if ie.get("critic_model") and eng.get("vision") is None:
+        v = mm["vision"]
+        critic = OllamaVision(mm["ollama_url"], str(ie["critic_model"]), v["max_side"], v["num_predict"], v["keep_alive"], v["timeout_s"])
     if edit is not None:
         url = mm["ollama_url"]
         t["edit_image"] = make_edit_image(registry["edit_image"], edit, active["steps"], active["max_side"],
                                           before=(lambda: unload_ollama_models(url)) if ie.get("free_gpu", True) and eng.get("imageedit") is None else None,
-                                          judge=vis if ie.get("verify_with_vision", True) else None)
+                                          judge=critic if ie.get("verify_with_vision", True) else None,
+                                          max_rounds=int(ie.get("max_rounds", 3)))
     if client is not None:
         t["combine"] = make_combine(registry["combine"], client, lim["context_chars"])
         if router is not None:

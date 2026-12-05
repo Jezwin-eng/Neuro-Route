@@ -174,7 +174,7 @@ def default_registry() -> Registry:
                  ladder=("default", "tiled"), threshold=0.5),
         ToolSpec("edit_image", "change an uploaded picture by following a short written instruction ('make it night', 'add a hat'); the result is at most 512 px on its longest side", (("image",),), "image",
                  (Param("instruction", "str", required=True),), est_ms=60000, group="gpu:image",
-                 ladder=("default", "strong"), threshold=0.5),
+                 ladder=("default",), threshold=0.5),      # one rung: the tool retries inside itself (generate, check, sharpen, again), see imageedit.py
         ToolSpec("combine", "merge several texts into one coherent text", (("text",),), "text",
                  (Param("instruction", "str", default="Combine these into one coherent answer."),),
                  est_ms=3500, group="gpu:llm", variadic=True, min_inputs=1),

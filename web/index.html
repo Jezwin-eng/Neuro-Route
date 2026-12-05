@@ -107,7 +107,7 @@
       <ul>
         <li>The <b>first</b> full multimodal run went the other way: routed <b>15.7 s</b> vs fixed 5.2 s, because every file question went through the language-model planner. We narrowed the gate and re-ran on the same tasks, so the numbers above are <b>not a held-out test</b>.</li>
         <li>16 tasks, one machine, synthetic files. Checks are lenient. The planner's 37 of 37 is in-sample (the language model alone: 34 of 37).</li>
-        <li>Picture checks only catch blank, flat or unchanged output. They cannot tell whether an edit is right; they scored every test edit 1.00.</li>
+        <li>Picture editing is <b>beta</b>. A pixel check cannot tell whether an edit is right (it scored every early test edit 1.00), so a small vision model now looks at the result and retries up to 3 times. In testing it was fooled twice, once by counting a monkey that was not there, and the editor often fails to add new objects. Look at every edit.</li>
         <li>Image enhancement is not built. Reading text in pictures is done by the vision model and has misread characters.</li>
       </ul>
     </div>

@@ -79,12 +79,14 @@
     ["speak", "speaker", "Text to speech (Kokoro). Checked by transcribing the clip again."],
     ["audio_effect", "drop", "Changes sound: deep robot voice, monkey, and so on."],
     ["generate_image", "wand", "Draws a picture from a sentence (SD-Turbo)."],
-    ["edit_image", "wand", "Edits a picture from an instruction (FLUX.2 klein 4B). Checks catch blank or unchanged output only."],
+    ["edit_image", "wand", "Edits a picture from an instruction (FLUX.2 klein 4B). A vision model checks the result and retries, up to 3 times. It can be wrong, and the editor often cannot add new objects.", "beta"],
   ];
   const grid = $("#toolgrid");
-  TOOLS.forEach(([n, ic, d]) => {
-    const li = el("li", "tool px cyan"); const i = el("span", "ic"); i.dataset.icon = ic; i.dataset.size = 4;
-    li.append(i, el("h3", "disp", esc(n.toUpperCase().replace(/_/g, " "))), el("p", "", esc(d))); grid.appendChild(li);
+  TOOLS.forEach(([n, ic, d, flag]) => {
+    const li = el("li", "tool px cyan" + (flag ? " " + flag : "")); const i = el("span", "ic"); i.dataset.icon = ic; i.dataset.size = 4;
+    li.append(i, el("h3", "disp", esc(n.toUpperCase().replace(/_/g, " "))));
+    if (flag === "beta") li.append(el("span", "tag", "BETA · IN TESTING"));
+    li.append(el("p", "", esc(d))); grid.appendChild(li);
   });
   const todo = el("li", "tool px todo"); const ti = el("span", "ic"); ti.dataset.icon = "cross"; ti.dataset.size = 4;
   todo.append(ti, el("h3", "disp", "ENHANCE IMAGE"), el("p", "", "Not built. If you ask for it, you get a clear \"cannot do that\", not a made-up result.")); grid.appendChild(todo);

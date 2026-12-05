@@ -153,7 +153,7 @@ def test_an_edit_that_changed_nothing_is_retried_stronger_and_the_better_try_is_
     src = Value("image", path=picture(tmp_path / "in.png", (64, 64)))
     res = runner_for(eng).run(Plan([Node("n1", "edit_image", ["file:f1"], {"instruction": "add a hat"})], ["n1"]), {"f1": src}, ToolContext(tmp_path / "job"))
     n = res.nodes[0]
-    assert res.ok and n.status == "passed" and [a["variant"] for a in n.attempts] == ["default", "strong"] and n.variant == "strong"
+    assert res.ok and n.status == "passed" and [a["variant"] for a in n.attempts] == ["round 1", "round 2"]
     assert (n.attempts[0]["score"] or 0) < 0.5 <= (n.score or 0) and eng.calls[1]["image_guidance"] < eng.calls[0]["image_guidance"]
 
 
@@ -162,7 +162,7 @@ def test_when_every_try_fails_the_check_the_job_still_returns_the_best_picture_a
     src = Value("image", path=picture(tmp_path / "in.png", (64, 64)))
     res = runner_for(eng).run(Plan([Node("n1", "edit_image", ["file:f1"], {"instruction": "add a hat"})], ["n1"]), {"f1": src}, ToolContext(tmp_path / "job"))
     n = res.nodes[0]
-    assert n.status == "low_confidence" and n.stop_reason == "top_of_ladder" and len(eng.calls) == 2 and res.outputs
+    assert n.status == "low_confidence" and n.stop_reason == "top_of_ladder" and len(eng.calls) == 3 and len(n.attempts) == 3 and res.outputs
 
 
 # ---- the engine's memory handling (same ladder as the generator) -----------------------------------------------------------------------
@@ -446,7 +446,10 @@ def judged_run(eng, judge, tmp_path):
     return runner.run(Plan([Node("n1", "edit_image", ["file:f1"], {"instruction": "add one more monkey"})], ["n1"]), {"f1": src}, ToolContext(tmp_path / "job"))
 
 
-@pytest.mark.parametrize("raw,verdict", [("YES", True), ("yes.", True), ("No", False), ("<think>hmm</think>NO, it is the same", False), ("Maybe", None), ("", None)])
+@pytest.mark.parametrize("raw,verdict", [("YES", True), ("yes.", True), ("No", False), ("<think>hmm</think>NO, it is the same", False), ("Maybe", None), ("", None),
+                                         ("LEFT: two monkeys\nRIGHT: two monkeys\nVERDICT: NO\nFIX: add a third monkey", False),
+                                         ("LEFT: two monkeys\nRIGHT: three monkeys\nVERDICT: YES\nFIX: NONE", True),
+                                         ("LEFT: one\nRIGHT: one\nVERDICT: unclear", None)])
 def test_the_judges_words_become_yes_no_or_no_verdict(tmp_path, raw, verdict):
     from neuroroute.multimodal.tools.imageedit import judge_edit
     a = Image.new("RGB", (32, 32), (10, 10, 10))
@@ -467,14 +470,14 @@ def test_a_picture_that_changed_but_does_not_show_what_was_asked_is_retried_and_
     eng, j = FakeEdit(), Judge("NO")
     res = judged_run(eng, j, tmp_path)
     n = res.nodes[0]
-    assert len(eng.calls) == 2 and n.status == "low_confidence" and n.score == 0.45 and res.outputs      # tried twice, kept the best, said so
-    assert len(j.asked) == 2
+    assert len(eng.calls) == 3 and n.status == "low_confidence" and n.score == 0.45 and res.outputs      # tried three times, kept the best, said so
+    assert len(j.asked) == 3 and len(list((tmp_path / "job").glob("image_*.png"))) == 1                 # only the kept picture is left behind
 
 
 def test_a_second_try_that_the_judge_accepts_is_kept(tmp_path):
     res = judged_run(FakeEdit(), Judge("NO", "YES"), tmp_path)
     n = res.nodes[0]
-    assert n.status == "passed" and n.score == 1.0 and [a["variant"] for a in n.attempts] == ["default", "strong"]
+    assert n.status == "passed" and n.score == 1.0 and [a["variant"] for a in n.attempts] == ["round 1", "round 2"]
 
 
 def test_a_judge_that_is_down_or_unsure_never_fails_an_edit_on_its_own(tmp_path):
@@ -488,3 +491,211 @@ def test_no_model_call_is_spent_judging_a_picture_that_already_failed_the_pixel_
     j = Judge("YES")
     res = judged_run(FakeEdit(mode="same"), j, tmp_path)
     assert res.nodes[0].status == "low_confidence" and j.asked == []
+
+
+# ---- the loop: generate -> check -> sharpen the instruction with the critic's hint -> again, from the original -----------------------------
+def tool_for(eng, judge, rounds=3, size=64):
+    return make_edit_image(R["edit_image"], eng, max_side=size, judge=judge, max_rounds=rounds)
+
+
+def test_the_critics_fix_hint_is_added_to_the_next_round_which_starts_again_from_the_original_with_a_new_seed(tmp_path):
+    eng = FakeEdit()
+    critic = Judge("LEFT: two monkeys\nRIGHT: two monkeys\nVERDICT: NO\nFIX: Add a third monkey on the right branch and keep the two others",
+                   "LEFT: two monkeys\nRIGHT: three monkeys\nVERDICT: YES\nFIX: NONE")
+    res = run(tool_for(eng, critic), tmp_path, picture(tmp_path / "in.png", (64, 64)), "add one more monkey")
+    assert len(eng.calls) == 2
+    first, second = eng.calls
+    assert first["instruction"] == "add one more monkey"
+    assert second["instruction"].startswith("add one more monkey.") and "Add a third monkey on the right branch" in second["instruction"]
+    assert second["size"] == first["size"] and second["seed"] != first["seed"] and second["image_guidance"] < first["image_guidance"]
+    rounds = res.value.meta["rounds"]
+    assert [r["check"] for r in rounds] == ["not as asked", "ok"] and rounds[0]["fix"].startswith("Add a third monkey")
+    assert "note" not in res.value.meta and res.meta["rounds"] == 2                          # a success is not a warning
+    # the second check is asked about the SHARPENED instruction
+    assert "Add a third monkey" not in critic.asked[1][1] and "add one more monkey" in critic.asked[1][1]        # the critic never sees the sharpened wording
+
+
+def test_a_critic_that_says_no_without_a_usable_hint_gets_a_stronger_fixed_wording_and_each_round_a_new_seed(tmp_path):
+    eng = FakeEdit()
+    res = run(tool_for(eng, Judge("VERDICT: NO\nFIX: NONE")), tmp_path, picture(tmp_path / "in.png", (64, 64)), "add a hat")
+    assert len(eng.calls) == 3 and len({c["seed"] for c in eng.calls}) == 3
+    assert "in the foreground" in eng.calls[1]["instruction"] and "everything else" in eng.calls[2]["instruction"]
+    assert all(c["instruction"].startswith("add a hat") for c in eng.calls)
+    assert "still could not see the change" in res.value.meta["note"] and res.value.meta["check_score"] == 0.45
+
+
+def test_the_round_limit_is_honoured_and_one_means_no_retry(tmp_path):
+    for limit in (1, 2):
+        eng, j = FakeEdit(), Judge("NO")
+        d = tmp_path / str(limit)
+        d.mkdir()
+        run(tool_for(eng, j, rounds=limit), d, picture(d / "in.png", (64, 64)))
+        assert len(eng.calls) == limit == len(j.asked)
+
+
+def test_a_round_that_does_not_fit_in_the_time_left_is_not_started_and_the_best_so_far_is_kept(tmp_path):
+    eng = FakeEdit()
+    ctx = ToolContext(tmp_path / "job", extras={"time_left_ms": 0.0})
+    res = tool_for(eng, Judge("NO")).run(ctx, [Value("image", path=picture(tmp_path / "in.png", (64, 64)))], {"instruction": "add a hat"}, "default")
+    assert len(eng.calls) == 1 and "time budget ran out" in res.value.meta["note"] and Path(res.value.path).exists()
+    eng2 = FakeEdit()
+    tool_for(eng2, Judge("NO")).run(ToolContext(tmp_path / "job2"), [Value("image", path=picture(tmp_path / "in.png", (64, 64)))], {"instruction": "add a hat"}, "default")
+    assert len(eng2.calls) == 3                                                                      # no limit given = all the rounds
+
+
+def test_the_runner_hands_the_time_left_to_the_tool(tmp_path):
+    seen = []
+    eng = FakeEdit()
+    tool = tool_for(eng, None)
+    inner = tool.run
+    tool.run = lambda ctx, *a: (seen.append(ctx.extras.get("time_left_ms")), inner(ctx, *a))[1]
+    runner = GraphRunner(R, {"edit_image": tool}, max_escalations=1)
+    src = Value("image", path=picture(tmp_path / "in.png", (64, 64)))
+    runner.run(Plan([Node("n1", "edit_image", ["file:f1"], {"instruction": "add a hat"})], ["n1"]), {"f1": src}, ToolContext(tmp_path / "job"), budget_ms=90000)
+    assert len(seen) == 1 and 0 < seen[0] <= 90000
+
+
+def test_a_round_that_crashes_after_a_good_first_picture_keeps_the_first_picture(tmp_path):
+    class Flaky(FakeEdit):
+        def edit(self, *a):
+            if len(self.calls) == 1:
+                self.calls.append({})
+                raise RuntimeError("out of memory")
+            return super().edit(*a)
+    res = run(tool_for(Flaky(), Judge("NO")), tmp_path, picture(tmp_path / "in.png", (64, 64)))
+    assert Path(res.value.path).exists() and "round 2 failed" in res.value.meta["note"] and len(res.value.meta["rounds"]) == 1
+    with pytest.raises(RuntimeError):                                                                  # a crash in round 1 is still an error
+        class Bad(FakeEdit):
+            def edit(self, *a):
+                raise RuntimeError("boom")
+        run(tool_for(Bad(), Judge("NO")), tmp_path, picture(tmp_path / "in.png", (64, 64)))
+
+
+def test_the_hint_is_cleaned_cut_and_filtered_because_it_comes_from_a_model_that_read_the_picture(tmp_path):
+    from neuroroute.multimodal.tools.imageedit import MAX_FIX_CHARS, MAX_INSTRUCTION_CHARS, next_instruction, parse_fix
+    assert parse_fix('VERDICT: NO\nFIX: "Add a third monkey on the branch."') == "Add a third monkey on the branch."
+    assert parse_fix("FIX: NONE") == "" and parse_fix("FIX: none.") == "" and parse_fix("FIX: ok") == "" and parse_fix("no fix line") == ""
+    assert parse_fix("FIX: make the person naked") == ""                                              # the same word list that guards the user's own text
+    assert len(parse_fix("FIX: " + "word " * 100)) <= MAX_FIX_CHARS
+    long = "make the whole beach look like a stormy night " * 8
+    got = next_instruction(long, "Add lightning over the sea", 1)
+    assert len(got) <= MAX_INSTRUCTION_CHARS and "Add lightning over the sea" in got and got.endswith(".")
+    assert "naked" not in next_instruction("add a hat", parse_fix("FIX: add a naked man"), 1)
+    assert next_instruction("add a hat", "", 1).endswith("in the foreground.") and "everything else" in next_instruction("add a hat", "", 2)
+
+
+def test_without_a_vision_model_a_picture_that_barely_changed_is_still_retried_inside_the_tool(tmp_path):
+    eng = FakeEdit(mode="change", first="same")
+    res = run(tool_for(eng, None), tmp_path, picture(tmp_path / "in.png", (64, 64)))
+    assert len(eng.calls) == 2 and [r["check"] for r in res.value.meta["rounds"]] == ["unchecked", "unchecked"] and res.value.meta["check_score"] == 1.0
+
+
+def test_the_rounds_count_as_attempts_so_the_escalation_count_and_the_page_graph_show_them(tmp_path):
+    res = judged_run(FakeEdit(), Judge("NO", "NO", "YES"), tmp_path)
+    n = res.nodes[0]
+    assert n.status == "passed" and len(n.attempts) == 3 and [a["check"] for a in n.attempts] == ["not as asked", "not as asked", "ok"]
+    assert sum(1 for x in res.nodes if len(x.attempts) > 1) == 1
+
+
+def test_a_separate_critic_model_can_be_named_and_otherwise_the_picture_reading_model_checks(tmp_path, monkeypatch):
+    import copy
+    from neuroroute.multimodal import tools as T
+    made = []
+    monkeypatch.setattr(T, "make_edit_image", lambda spec, eng, steps, side, before=None, judge=None, max_rounds=3: made.append((judge, max_rounds)) or None)
+    class V:
+        def __init__(self, url, model, *a): self.model = model
+        def ask(self, *a): return {}
+    monkeypatch.setattr(T, "OllamaVision", V)
+    for critic, expect in (("", "qwen"), ("big:8b", "big:8b")):
+        mm = copy.deepcopy(MM)
+        mm["vision"]["model"], mm["imageedit"]["critic_model"], mm["imageedit"]["max_rounds"] = "qwen", critic, 2
+        made.clear()
+        T.build_tools(R, mm, client=FakeClient(), router=FakeRouter(), engines={"imageedit": FakeEdit(), "asr": object(), "tts": object()})
+        assert made and made[0][0].model == expect and made[0][1] == 2
+
+
+# ---- describe each picture alone, then compare the two descriptions ---------------------------------------------------------------------
+class TextJudge:
+    """A judge that can also answer without a picture. describe: the answers for the two single-picture questions; compare: the text answer."""
+    def __init__(self, describe, compare, boom_text=False):
+        self.describe, self.compare, self.boom_text = list(describe), list(compare), boom_text
+        self.pictures, self.texts = [], []
+
+    def ask(self, path, question):
+        self.pictures.append((Image.open(path).size, question))
+        return {"message": {"content": self.describe.pop(0) if len(self.describe) > 1 else self.describe[0]}}
+
+    def ask_text(self, question):
+        self.texts.append(question)
+        if self.boom_text:
+            raise RuntimeError("down")
+        return {"message": {"content": self.compare.pop(0) if len(self.compare) > 1 else self.compare[0]}}
+
+
+def test_a_judge_that_can_answer_without_a_picture_sees_each_picture_alone_and_then_only_the_two_descriptions(tmp_path):
+    from neuroroute.multimodal.tools.imageedit import judge_edit
+    same = "A monkey on the left of the branch and a monkey on the right of it, with a sign below. COUNT: 2"
+    j = TextJudge([same, same],
+                  ["VERDICT: NO\nFIX: Add a third monkey on the right branch"])
+    a, b = Image.new("RGB", (40, 30)), Image.new("RGB", (40, 30))
+    verdict, raw = judge_edit(j, a, b, "add one more monkey", tmp_path / "c.png")
+    assert verdict is False and [size for size, _ in j.pictures] == [(40, 30), (40, 30)]          # one picture each time, never the pair
+    assert len(j.texts) == 1 and "BEFORE" in j.texts[0] and j.texts[0].count("A monkey on the left") == 2 and "add one more monkey" in j.texts[0]
+    assert raw.startswith("BEFORE: A monkey on the left") and "AFTER:" in raw and "FIX: Add a third monkey" in raw and not (tmp_path / "c.png").exists()
+
+
+def test_the_described_check_gives_no_verdict_rather_than_a_wrong_one_when_a_step_fails(tmp_path):
+    from neuroroute.multimodal.tools.imageedit import judge_edit
+    a = Image.new("RGB", (40, 30))
+    long_text = "A monkey on the left of the branch and a monkey on the right of it, with a sign below."
+    assert judge_edit(TextJudge([long_text], ["VERDICT: NO"], boom_text=True), a, a, "add a hat", tmp_path / "c.png")[0] is None
+    assert judge_edit(TextJudge([""], ["VERDICT: NO"]), a, a, "add a hat", tmp_path / "c.png")[0] is None            # an empty description: nothing to compare
+    assert judge_edit(TextJudge([long_text], ["unclear"]), a, a, "add a hat", tmp_path / "c.png")[0] is None
+
+
+def test_the_loop_uses_the_described_check_and_shows_both_descriptions_on_the_page(tmp_path):
+    two = "Two monkeys sit on a branch above a wooden sign in a green forest. COUNT: 2"
+    j = TextJudge([two, two, "Three monkeys sit on a branch above a wooden sign in a green forest. COUNT: 3"],
+                  ["VERDICT: NO\nFIX: Add a third monkey on the right branch", "VERDICT: YES\nFIX: NONE"])
+    res = judged_run(FakeEdit(), j, tmp_path)
+    n = res.nodes[0]
+    assert n.status == "passed" and [a["check"] for a in n.attempts] == ["not as asked", "ok"]
+    assert len(j.pictures) == 3 and len(j.texts) == 2                                       # the original is described once, the edit once per round
+    assert "BEFORE: Two monkeys" in n.attempts[0]["critic"] and all("add one more monkey" not in q for _, q in j.pictures)               # the pictures are described without the instruction
+    assert all("add one more monkey" in q and "Add a third" not in q.split("Description")[0] for q in j.texts)
+
+
+def test_the_vision_engine_can_be_asked_without_a_picture(monkeypatch):
+    from neuroroute.multimodal.tools.vision import OllamaVision
+    seen = []
+    eng = OllamaVision("http://x", "m")
+    monkeypatch.setattr(eng, "_post", lambda body: (seen.append(body), {"message": {"content": "VERDICT: NO"}})[1])
+    assert eng.ask_text("compare these")["message"]["content"] == "VERDICT: NO"
+    assert "images" not in seen[0]["messages"][0] and seen[0]["messages"][0]["content"] == "compare these"
+
+
+def test_a_hint_that_only_repeats_the_instruction_is_replaced_by_the_stronger_wording_but_a_real_hint_is_kept():
+    from neuroroute.multimodal.tools.imageedit import adds_nothing, next_instruction
+    assert adds_nothing("add one more monkey", "Add one more monkey to the scene.") and not adds_nothing("add one more monkey", "Add a third monkey on the right branch")
+    assert "scene" not in next_instruction("add one more monkey", "Add one more monkey to the scene.", 1) and "foreground" in next_instruction("add one more monkey", "Add one more monkey to the scene.", 1)
+    assert "right branch" in next_instruction("add one more monkey", "Add a third monkey on the right branch", 1)
+
+
+def test_a_description_that_echoes_the_instruction_or_repeats_itself_is_not_used_and_gives_no_verdict(tmp_path):
+    from neuroroute.multimodal.tools.imageedit import judge_edit, usable_description
+    good = "Two monkeys sit on a branch above a wooden sign in a green forest."
+    echo = "The instruction is about adding one more monkey. The monkey must be large, clear, and in the foreground."
+    stuck = "One more monkey.\n" + "The monkey is to be large and clear, not small or blurry.\n" * 4
+    assert usable_description(good) and not usable_description(echo) and not usable_description(stuck) and not usable_description("ok")
+    a = Image.new("RGB", (40, 30))
+    j = TextJudge([good, stuck], ["VERDICT: YES"])
+    verdict, raw = judge_edit(j, a, a, "add one more monkey", tmp_path / "c.png")
+    assert verdict is None and not j.texts and "not usable" in raw                              # the comparison is never asked on junk
+
+
+def test_the_original_is_described_once_across_rounds_and_an_unusable_check_is_flagged_not_trusted(tmp_path):
+    good = "Two monkeys sit on a branch above a wooden sign in a green forest. COUNT: 2"
+    j = TextJudge([good, "The instruction is about monkeys, it says add one."], ["VERDICT: YES"])
+    res = judged_run(FakeEdit(), j, tmp_path)
+    n = res.nodes[0]
+    assert [a["check"] for a in n.attempts] == ["unsure"] and "could not give a clear answer" in res.values["n1"].meta["note"]

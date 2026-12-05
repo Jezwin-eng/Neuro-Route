@@ -166,6 +166,7 @@ class GraphRunner:
                 stop = "budget_exhausted"
                 break
             t0 = time.perf_counter()
+            ctx.extras["time_left_ms"] = None if budget is None else max(0.0, budget - trace.latency_ms)       # a tool with its own inner loop reads this
             try:
                 res = tool.run(ctx, ins, node.params, variant)
             except ToolError as e:
@@ -195,8 +196,12 @@ class GraphRunner:
                                                tokens_in=0, tokens_out=0, cost_proxy=0.0,
                                                meta={"node": node.id, "variant": variant}))
                 rec.latency_ms += vlat
-            rec.attempts.append({"variant": variant, "score": score, "latency_ms": round(lat, 1),
-                                 **({"verifier_error": verr} if verr else {})})
+            rounds = res.meta.get("rounds_log")                # a tool that retries inside itself (edit_image) reports each round as an attempt
+            if rounds:
+                rec.attempts.extend({k: r.get(k) for k in ("variant", "score", "latency_ms", "check", "instruction", "critic", "fix")} for r in rounds)
+            else:
+                rec.attempts.append({"variant": variant, "score": score, "latency_ms": round(lat, 1),
+                                     **({"verifier_error": verr} if verr else {})})
             if best is None or (score if score is not None else 1.0) > best[0]:
                 best = (score if score is not None else 1.0, res.value, variant)
                 rec.variant, rec.score = variant, score

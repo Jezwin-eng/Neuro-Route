@@ -288,7 +288,7 @@
     });
     return h("div", { class: "graphwrap" }, svg);
   }
-  const GRAPH_KEY = "Blue = passed · orange = kept below the confidence bar · red = failed · double border = final output · “2 tries” = it escalated and was retried.";
+  const GRAPH_KEY = "Blue = passed · orange = kept below the confidence bar · red = failed · double border = final output · “2 tries” = it was retried (for a picture edit: the check was not satisfied, so it was sharpened and made again).";
 
   function compareTable(r, f) {
     const routedAns = r.outputs.filter((o) => o.kind === "text").map((o) => o.text).join("\n") || "(" + r.outputs.map((o) => o.kind).join(", ") + ")";
@@ -334,6 +334,14 @@
     if (m.latency_s != null) rows.push(h("p", {}, "Time " + m.latency_s.toFixed(1) + " s · GPU time " + m.gpu_s.toFixed(1) + " s · " + m.steps + " step" + (m.steps === 1 ? "" : "s") + " · " + m.escalations + " escalation" + (m.escalations === 1 ? "" : "s")));
     if (r.graph && r.graph.nodes.length) rows.push(h("h4", {}, "MODEL / TOOL GRAPH"), drawGraph(r.graph), h("p", { class: "dim" }, GRAPH_KEY));
     if (r.steps.length) rows.push(h("h4", {}, "THE PLAN IN WORDS"), ...r.steps.map((s) => h("p", {}, s.n + ". " + s.tool + ": " + s.what + (s.from.length ? "  (from " + s.from.join(", ") + ")" : "") + (s.params ? "  [" + s.params + "]" : ""))));
+    if (r.edit_rounds && r.edit_rounds.length) {
+      rows.push(h("h4", {}, "THE PICTURE CHECK, ROUND BY ROUND"), h("p", { class: "dim" }, "Each round: the editor makes the picture, then a vision model compares it with the original. If it does not see the change asked for, its fix hint is added to the instruction and the picture is made again from the original. It stops when the check is satisfied, after the round limit, or when the time budget runs out. The checking model is small and can be wrong in either direction."),
+        ...r.edit_rounds.flatMap((x) => [
+          h("p", { class: x.check === "ok" || x.check === "unchecked" ? "good" : "warn" }, "Round " + x.n + " · " + (x.check === "ok" ? "check satisfied" : x.check === "not as asked" ? "check NOT satisfied" : x.check === "pixels only" ? "barely changed (pixel check)" : x.check === "unsure" ? "check unsure" : "not checked by a model") + " · " + (x.ms != null ? (x.ms / 1000).toFixed(1) + " s" : "") + " · score " + x.score),
+          h("p", { class: "dim" }, "told the editor: " + x.instruction),
+          x.critic ? h("pre", {}, x.critic) : null,
+          x.fix ? h("p", { class: "dim" }, "fix added for the next round: " + x.fix) : null].filter(Boolean)));
+    }
     if (r.step_rows.length) {
       const cols = ["node", "tool", "status", "variant", "score", "latency ms", "why it stopped"];
       rows.push(h("h4", {}, "WHAT EACH STEP DID"), h("div", { class: "tablewrap" }, h("table", {}, h("tr", {}, cols.map((c) => h("th", {}, c))),
