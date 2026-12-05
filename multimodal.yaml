@@ -38,6 +38,21 @@ imagegen:                      # text to image (SD-Turbo). Needs: uv add torch d
   offload: true                # keep only the running part in GPU memory (slower, but fits next to the Ollama models on 6 GB)
   free_gpu: true               # unload Ollama's models (planner, vision) before drawing so the picture has the GPU to itself; they reload on next use
 
+imageedit:                     # change an uploaded picture from a written instruction. Same libraries as imagegen; then python scripts/fetch_models.py --edit
+  engine: klein                # klein = FLUX.2 [klein] 4B in 4-bit (tested on the RTX 3050: ~7 s per edit, 3 GB GPU). pix2pix = InstructPix2Pix, the fallback
+  folder: instruct-pix2pix     # under models_dir (the pix2pix engine)
+  repo: timbrooks/instruct-pix2pix
+  revision: fp16               # the branch that holds the half-size weights (about 2 GB instead of 8)
+  steps: 20                    # more steps = slower, a little cleaner
+  max_side: 512                # the picture is shrunk to at most this many pixels on its longest side before editing (the edited copy is that size)
+  offload: true
+  free_gpu: true               # unload Ollama's models before editing so the edit has the GPU to itself
+  klein:                       # used only when engine: klein. Needs: uv add -U diffusers transformers accelerate bitsandbytes, then python scripts/fetch_models.py --edit-klein (about 16 GB)
+    folder: flux2-klein-4b
+    repo: black-forest-labs/FLUX.2-klein-4B
+    steps: 4                   # a distilled model: 4 steps is what it was made for
+    max_side: 512              # raise to 768 only after try_klein.py shows memory to spare
+
 limits:
   max_audio_seconds: 600      # audio longer than this is cut for transcription (the result says so)
   doc_pages: 100

@@ -78,7 +78,7 @@ def test_readiness_reports_what_is_missing(tmp_path, monkeypatch):
         def read(self): return json.dumps({"models": [{"name": "qwen3-vl:4b-instruct"}, {"name": MM["planner"]["model"]}]}).encode()
     monkeypatch.setattr(ml.urllib.request, "urlopen", lambda *a, **k: Resp())
     monkeypatch.setattr(ml.shutil, "which", lambda n: "/usr/bin/ffmpeg")
-    mm = {**MM, "models_dir": tmp_path}
+    mm = {**MM, "models_dir": tmp_path, "imageedit": {**MM["imageedit"], "engine": "pix2pix"}}       # not whatever multimodal.yaml says
     by = {c.name: c for c in ml.readiness(mm)}
     assert by["ffmpeg"].ok and by["Ollama"].ok and by["vision model qwen3-vl:4b-instruct"].ok
     assert not by["text-to-speech (Kokoro)"].ok and "fetch_models" in by["text-to-speech (Kokoro)"].fix
@@ -90,6 +90,8 @@ def test_readiness_reports_what_is_missing(tmp_path, monkeypatch):
     import neuroroute.multimodal.tools.imagegen as ig
     monkeypatch.setattr(ig, "libraries_present", lambda: True)
     (tmp_path / "sd-turbo").mkdir(); (tmp_path / "sd-turbo" / "model_index.json").write_text("{}")
+    assert [c.name for c in ml.readiness(mm) if not c.ok] == ["image editing (InstructPix2Pix)"]      # only the editing weights are still missing
+    (tmp_path / "instruct-pix2pix").mkdir(); (tmp_path / "instruct-pix2pix" / "model_index.json").write_text("{}")
     assert all(c.ok for c in ml.readiness(mm))
     monkeypatch.setattr(ig, "libraries_present", lambda: False)
     assert "uv add torch diffusers" in {c.name: c for c in ml.readiness(mm)}["image generation (SD-Turbo)"].fix

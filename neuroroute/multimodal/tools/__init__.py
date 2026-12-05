@@ -10,6 +10,7 @@ from ..runner import Tool, ToolError, ToolResult, Value
 from .audiofx import make_audio_effect
 from .asr import FasterWhisperEngine, make_transcribe
 from .docs import make_extract_document
+from .imageedit import DiffusersEditEngine, DiffusersKleinEngine, make_edit_image
 from .imagegen import DiffusersImageEngine, libraries_present, make_generate_image, unload_ollama_models
 from .media import make_extract_audio, make_video_contact_sheet
 from .tts import KokoroEngine, make_speak
@@ -35,7 +36,7 @@ def _literal(spec):
 
 
 def build_tools(registry: Registry, mm: dict[str, Any], client=None, router=None, engines: dict[str, Any] | None = None) -> dict[str, Tool]:
-    """engines may override 'asr', 'tts', 'vision', 'imagegen' (tests do; the app uses the real ones). Tools whose dependencies
+    """engines may override 'asr', 'tts', 'vision', 'imagegen', 'imageedit' (tests do; the app uses the real ones). Tools whose dependencies
     are absent (no client/router) are simply not installed; the runner reports that as a failed node."""
     eng = dict(engines or {})
     lim = mm["limits"]
@@ -63,6 +64,16 @@ def build_tools(registry: Registry, mm: dict[str, Any], client=None, router=None
         url = mm["ollama_url"]
         t["generate_image"] = make_generate_image(registry["generate_image"], img, ig["steps"], ig["size"],
                                                   before=(lambda: unload_ollama_models(url)) if ig.get("free_gpu", True) and eng.get("imagegen") is None else None)
+    edit = eng.get("imageedit")
+    ie = mm["imageedit"]
+    klein = ie.get("engine") == "klein"
+    active = ie["klein"] if klein else ie                      # the settings of the engine in use: folder, steps, max_side
+    if edit is None and libraries_present():
+        edit = (DiffusersKleinEngine if klein else DiffusersEditEngine)(mm["models_dir"], active["folder"], ie["offload"])
+    if edit is not None:
+        url = mm["ollama_url"]
+        t["edit_image"] = make_edit_image(registry["edit_image"], edit, active["steps"], active["max_side"],
+                                          before=(lambda: unload_ollama_models(url)) if ie.get("free_gpu", True) and eng.get("imageedit") is None else None)
     if client is not None:
         t["combine"] = make_combine(registry["combine"], client, lim["context_chars"])
         if router is not None:

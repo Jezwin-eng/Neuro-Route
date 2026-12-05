@@ -1,0 +1,52 @@
+/* NeuroRoute pixel look: shared by both pages. Everything is local (fonts, sprites, no external requests). */
+@font-face { font-family: "NR Pixel"; src: url(/static/fonts/nr-pixel.ttf) format("truetype"); font-display: block; }
+@font-face { font-family: "Unifont"; src: url(/static/fonts/unifont-subset.woff) format("woff"); font-display: block; }
+
+:root {
+  --black: #000; --ink: #06061a; --panel: #0a0a24; --maze: #2a2aff; --maze-dim: #16168f;
+  --yellow: #ffe100; --yellow-dk: #8a7a00; --pink: #ff9ee8; --cyan: #00f0ff; --red: #ff3b3b; --orange: #ffb347;
+  --green: #4dff88; --white: #f2f2ff; --grey: #9a9ac4; --grey-dim: #50507e;
+  --disp: "NR Pixel", ui-monospace, monospace;
+  --body: "Unifont", "NR Pixel", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: none; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeSpeed; scroll-behavior: auto; }
+body { background: var(--black); color: var(--white); font: 16px/24px var(--body); min-height: 100vh; overflow-x: hidden; }
+canvas, svg.px-icon, img.pixelated { image-rendering: pixelated; }
+a { color: var(--cyan); }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 4px solid var(--yellow); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.disp { font-family: var(--disp); line-height: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* CRT scanlines, very light, over everything */
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 2px, transparent 2px 4px); }
+
+/* notched pixel border: four 4px bars, corners left out */
+.px { --bc: var(--maze); position: relative; background: var(--panel); margin: 4px;
+  box-shadow: 0 -4px 0 0 var(--bc), 0 4px 0 0 var(--bc), -4px 0 0 0 var(--bc), 4px 0 0 0 var(--bc); }
+.px.cyan { --bc: var(--cyan); } .px.yellow { --bc: var(--yellow); } .px.pink { --bc: var(--pink); }
+.px.red { --bc: var(--red); } .px.green { --bc: var(--green); } .px.grey { --bc: var(--grey-dim); }
+
+/* the arcade button: flat colour, a darker slab underneath, presses down 4px */
+.btn { --c: var(--yellow); --d: var(--yellow-dk); display: inline-block; background: var(--c); color: #000; border: 0; cursor: pointer;
+  font: 24px/1 var(--disp); padding: 16px 24px; margin: 8px 4px 12px; text-decoration: none; text-align: center; position: relative;
+  box-shadow: 0 -4px 0 0 var(--c), -4px 0 0 0 var(--c), 4px 0 0 0 var(--c), 0 4px 0 0 var(--c),
+              0 8px 0 0 var(--d), -4px 8px 0 -0px var(--d), 4px 8px 0 0 var(--d), 0 12px 0 0 var(--d); }
+.btn:hover { filter: brightness(1.15); }
+.btn:active { transform: translateY(8px); box-shadow: 0 -4px 0 0 var(--c), -4px 0 0 0 var(--c), 4px 0 0 0 var(--c), 0 4px 0 0 var(--c); }
+.btn.cyan { --c: var(--cyan); --d: #007c85; } .btn.pink { --c: var(--pink); --d: #86507a; } .btn.red { --c: var(--red); --d: #7a1d1d; }
+.btn.ghost { --c: transparent; --d: transparent; color: var(--cyan); box-shadow: 0 -4px 0 0 var(--cyan), -4px 0 0 0 var(--cyan), 4px 0 0 0 var(--cyan), 0 4px 0 0 var(--cyan); background: #000; }
+.btn.small { font-size: 16px; padding: 12px 16px; }
+.btn[disabled] { filter: grayscale(1) brightness(.5); cursor: not-allowed; }
+
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.step-in { animation: stepin .5s steps(5) both; }
+@keyframes stepin { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; }
+}

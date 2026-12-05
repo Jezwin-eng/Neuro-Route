@@ -49,7 +49,7 @@ What different requests become (each plan is built per request, not chosen from 
 | "Draw a red bicycle on a hill" | `generate_image` (checked for a blank result, retried with another seed) |
 | "Create a video of a dog" | refused, with what the app can do |
 
-Tools (12 working): `answer_text`, `combine`, `literal_text`, `extract_document`, `transcribe`, `describe_image`, `ocr_image`, `extract_audio`, `video_contact_sheet`, `speak`, `audio_effect`, `generate_image`. `enhance_image` and `edit_image` are specified but **not implemented**: requests for them are refused and say so.
+Tools (13): `answer_text`, `combine`, `literal_text`, `extract_document`, `transcribe`, `describe_image`, `ocr_image`, `extract_audio`, `video_contact_sheet`, `speak`, `audio_effect`, `generate_image`, `edit_image` (InstructPix2Pix by default: change an uploaded picture from a short written instruction; the check looks at the picture, not at whether the edit is right. A stronger FLUX.2 klein 4B engine is available as an opt-in, `imageedit.engine: klein`, see below). `enhance_image` is specified but **not implemented**: requests for it are refused and say so.
 
 ### Two planners
 
@@ -181,7 +181,7 @@ Read these before trusting the numbers. The first group is about the multimodal 
 
 - Small, synthetic evaluation: 16 tasks, one machine, 3 runs each; the accuracy gap over the fixed pipeline rests on two synthetic video tasks. The speed result was obtained after a first run that went the other way and a fix, using the same tasks (see [Multimodal results](#multimodal-results)).
 - The planner score (37/37) is in-sample; the language-model planner alone scores 34/37.
-- `enhance_image` and `edit_image` are not implemented. The image generator is SD-Turbo at 512 px (about 12 s, quality is modest), its safety filter is a word list, and the model's own safety checker is disabled.
+- `enhance_image` is not implemented. `edit_image` works through InstructPix2Pix (default) or FLUX.2 klein 4B at up to 512 px (the edited copy is smaller than a large original); its picture check catches blank, unchanged and destroyed results but cannot tell whether the requested change was made correctly (in our tests it scored every edit 1.00, including ones that replaced a person's face). Settings were picked by eye with `scripts/tune_edit.py` on one photo and two prompts: image guidance below 2.0 often replaced the face, 2.0 to 2.5 kept it; naming the place ("put a top hat on his head") kept the person better than "give the man a top hat", and colour words can spill onto clothes and furniture. Optional stronger editor: FLUX.2 [klein] 4B (Apache 2.0) with its transformer and text encoder quantised to 4 bits. Setup: `uv add -U diffusers transformers accelerate bitsandbytes`, `python scripts/fetch_models.py --edit-klein` (about 16 GB), then `python scripts/try_klein.py photo.jpg "put a blue top hat on his head"`, which prints time and GPU/RAM peaks and writes a before/after picture. Only if that works and looks better, set `imageedit.engine: klein` in `multimodal.yaml`. The vendor's own figure for this model is about 13 GB of GPU memory, so a 6 GB card depends on the 4-bit loading. Measured on the RTX 3050 6 GB laptop (one photo, "put a blue top hat on his head", 512 px): about 7 s per edit once loaded, 3.1 GB GPU peak, about 46 s for the first edit (loading and quantising), 10.5 GB system RAM peak while loading. On that photo the face, glasses and clothes stayed unchanged and no colour spilled, which InstructPix2Pix did not manage; on the anime picture "make the skull black" it kept the picture intact. That is a handful of tests judged by eye, not a benchmark; the first app run of the anime picture failed once with a meta-tensor error that did not recur after the memory handling was changed, and its cause was not established. The same picture check applies to both engines. The image generator is SD-Turbo at 512 px (about 12 s, quality is modest), its safety filter is a word list, and the model's own safety checker is disabled.
 - Prompt-injection defence (scan, fence, typed-intent rule, confirm-before-act) lowers the risk and cannot eliminate it. Reading text inside images uses the vision model, not a dedicated OCR engine.
 - Voice choices are a female or a male preset plus audio effects; cloning a person's voice is refused. The monkey and some other effects are approximate and say so.
 - Speed numbers include model loading on a 6 GB GPU; a larger GPU would change them.
@@ -208,11 +208,12 @@ Requirements: Linux or macOS, Python 3.10+ (developed on 3.13), [Ollama](https:/
 for m in qwen3:1.7b qwen3:4b-instruct-2507-q4_K_M qwen3:8b qwen3-vl:4b-instruct all-minilm; do ollama pull $m; done
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
-python scripts/fetch_models.py            # Kokoro voices + Whisper, once (add --image for SD-Turbo drawing, see requirements.txt)
+python scripts/fetch_models.py            # Kokoro voices + Whisper, once (add --image for SD-Turbo drawing and --edit for picture editing, see requirements.txt)
 python scripts/check_env.py               # what is installed and what is missing
 
 pytest -q                                 # unit tests, fake models, no GPU needed
-streamlit run app/mm_app.py               # the web app
+python app/server.py                      # the pixel web UI: landing page at http://127.0.0.1:8765, play page at /app
+streamlit run app/mm_app.py               # the same system in a Streamlit page (fallback)
 python scripts/smoke_tools.py --planner   # end-to-end check on the real models
 python scripts/eval_planner.py            # planner evaluation
 python scripts/compare_multimodal.py --repeats 3 --skip-generation     # routed vs fixed pipeline
@@ -249,9 +250,10 @@ neuroroute/
 data/gate/             written exemplars for the risk and easy checks
 data/eval/             dev / test splits, data/corpus/ retrieval passages
 scripts/               run_router, run_baselines, make_report, ...; multimodal: smoke_tools, eval_planner, compare_multimodal, fetch_models
-app/                   mm_app.py (the web app), streamlit_app.py (text-router demo)
+app/                   server.py + web_logic.py (pixel web UI, standard library only), mm_app.py (Streamlit version), streamlit_app.py (text-router demo)
+web/                   the pixel UI: index.html (landing), app.html (play page), css/, js/, fonts/ (self-made pixel font + Unifont subset, see fonts/README.md)
 docs/                  ROADMAP*.md, REPORT.md, RESULTS_*.md, MULTIMODAL_RESULTS_*.md, figs/
-tests/                 unit tests (457, fake models)
+tests/                 unit tests (514, fake models)
 ```
 
 ## License

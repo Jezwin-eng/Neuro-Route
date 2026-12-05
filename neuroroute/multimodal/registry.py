@@ -172,7 +172,7 @@ def default_registry() -> Registry:
         ToolSpec("enhance_image", "upscale and sharpen an image", (("image",),), "image",
                  (Param("scale", "int", default=2, lo=2, hi=4),), est_ms=15000, group="gpu:image",
                  ladder=("default", "tiled"), threshold=0.5),
-        ToolSpec("edit_image", "edit an image following a text instruction", (("image",),), "image",
+        ToolSpec("edit_image", "change an uploaded picture by following a short written instruction ('make it night', 'add a hat'); the result is at most 512 px on its longest side", (("image",),), "image",
                  (Param("instruction", "str", required=True),), est_ms=60000, group="gpu:image",
                  ladder=("default", "strong"), threshold=0.5),
         ToolSpec("combine", "merge several texts into one coherent text", (("text",),), "text",

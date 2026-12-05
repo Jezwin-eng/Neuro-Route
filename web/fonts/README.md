@@ -1,0 +1,4 @@
+# Fonts (all local; the pages load nothing from the internet)
+
+- `nr-pixel.ttf`: the arcade headline font, drawn from a 5x7 bitmap table in `scripts/build_pixel_font.py` (rebuild with `python scripts/build_pixel_font.py`). MIT, same as the project. Use it at 16, 24, 32, 48... px so every font pixel lands on the screen grid.
+- `unifont-subset.woff`: GNU Unifont 15.1 (16 px bitmap font), cut down with `pyftsubset` to Latin, punctuation, arrows, shapes, kana and full-width forms (12 KB). Unifont is dual-licensed: SIL Open Font License 1.1, or GNU GPL v2+ with the font-embedding exception (https://unifoundry.com/unifont/). It is used for body text and answers because it is readable in mixed case. Kanji fall back to a system font.

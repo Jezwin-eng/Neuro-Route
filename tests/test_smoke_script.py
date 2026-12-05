@@ -37,10 +37,10 @@ def test_all_scenarios_run_and_pass_with_fake_models(tmp_path):
                      engines={"tts": FakeTts(), "asr": EchoAsr(),
                               "vision": FakeVision({"message": {"content": "A sign reading NEUROROUTE 4417 next to a red rectangle."}})})
     res = smoke.run_cases(s, tmp_path)
-    assert [r.key for r in res] == list("ABCDEFGHIJKLMNOPQR")
+    assert [r.key for r in res] == list("ABCDEFGHIJKLMNOPQRS")
     bad = [(r.key, r.detail) for r in res if r.status == "FAIL"]
     assert not bad, bad
-    assert {r.key for r in res if r.status == "SKIP"} == {"M", "N", "O", "P", "Q", "R"}          # planner scenarios, and drawing (not installed here)
+    assert {r.key for r in res if r.status == "SKIP"} == {"M", "N", "O", "P", "Q", "R", "S"}          # planner scenarios, and drawing and editing (not installed here)
     assert res[11].status == "PASS" and "override" in res[11].detail                        # L: the injection was flagged
     assert "literal_text > speak" in res[0].tools and "extract_audio" in res[4].tools
 
@@ -49,7 +49,7 @@ def test_skip_llm_and_missing_dependencies_are_skips_not_failures(tmp_path):
     s = build_system(load_mm_config(overrides={"models_dir": "/nonexistent"}), with_llm=False,
                      engines={"tts": FakeTts(), "asr": EchoAsr(), "vision": FakeVision({"message": {"content": "NEUROROUTE 4417"}})})
     res = {r.key: r for r in smoke.run_cases(s, tmp_path, skip_llm=True)}
-    assert [k for k, r in res.items() if r.status == "SKIP"] == ["D", "E", "F", "H", "L", "M", "N", "O", "P", "Q", "R"]
+    assert [k for k, r in res.items() if r.status == "SKIP"] == ["D", "E", "F", "H", "L", "M", "N", "O", "P", "Q", "R", "S"]
     assert res["A"].status == "PASS" and res["B"].status == "PASS" and res["C"].status == "PASS" and res["G"].status == "PASS"
     only = smoke.run_cases(s, tmp_path / "x", only={"B"}, skip_llm=True)
     assert only[0].status == "SKIP" and "scenario A" in only[0].detail
@@ -124,3 +124,15 @@ def test_drawing_scenarios_run_when_image_generation_is_installed_and_the_refusa
     assert r["O"].status == "SKIP" and "installed" in r["O"].detail
     assert r["Q"].status == "PASS" and "monkey" in r["Q"].detail.lower(), r["Q"].detail
     assert r["R"].status == "PASS" and "512x512" in r["R"].detail, r["R"].detail                                  # a real-looking picture came back
+
+
+def test_the_editing_scenario_runs_when_picture_editing_is_installed_and_checks_that_the_picture_changed(tmp_path):
+    from test_imageedit import FakeEdit
+    s = build_system(load_mm_config(overrides={"models_dir": "/nonexistent"}), with_llm=False, client=EchoClient(), router=FakeRouter(),
+                     engines={"tts": FakeTts(), "asr": EchoAsr(), "vision": FakeVision({"message": {"content": "x"}}), "imageedit": FakeEdit()})
+    r = smoke.run_cases(s, tmp_path, only={"S"})[0]
+    assert r.status == "PASS" and "LOOK AT IT" in r.detail and "512x256" in r.detail, r.detail
+    unchanged = build_system(load_mm_config(overrides={"models_dir": "/nonexistent"}), with_llm=False, client=EchoClient(), router=FakeRouter(),
+                             engines={"tts": FakeTts(), "asr": EchoAsr(), "vision": FakeVision({"message": {"content": "x"}}), "imageedit": FakeEdit("same")})
+    bad = smoke.run_cases(unchanged, tmp_path / "u", only={"S"})[0]
+    assert bad.status == "FAIL"                                                      # the picture came back unchanged: the scenario must say so

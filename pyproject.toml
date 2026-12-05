@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
     "accelerate>=1.15.0",
+    "bitsandbytes>=0.50.2",
     "diffusers>=0.41.0",
     "matplotlib>=3.10.9",
     "pyyaml>=6",

@@ -24,7 +24,9 @@ from .runner import GraphRunner, JobResult, Tool, ToolContext, Value
 from .tools import build_tools, file_values
 
 
-SETUP_HINTS = {"generate_image": "uv add torch diffusers transformers accelerate, then python scripts/fetch_models.py --image"}
+SETUP_HINTS = {"generate_image": "uv add torch diffusers transformers accelerate, then python scripts/fetch_models.py --image",
+               "edit_image": "uv add torch diffusers transformers accelerate, then python scripts/fetch_models.py --edit",
+               "enhance_image": "not implemented yet"}
 
 
 @dataclass

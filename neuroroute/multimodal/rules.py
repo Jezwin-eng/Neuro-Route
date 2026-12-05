@@ -63,7 +63,7 @@ _GEN_PREFIX = re.compile(r"^\W*(?:please\s+)?(?:(?:can|could|would)\s+you\s+)?(?
                          r"(?:(?:an?|the|some)\s+(?:new\s+)?(?:image|picture|photo|painting|logo|illustration|drawing)s?\s*(?:of|with|showing|depicting)?\s*)?", re.I)
 _GEN_TAIL = re.compile(r"\s+in\s+(?:it|them|the\s+(?:image|picture|photo))\W*$|[.!?\s]+$", re.I)
 NO_IMAGEGEN = ("I cannot generate an image yet: image generation is not set up on this computer "
-               "(uv add torch diffusers transformers accelerate, then python scripts/fetch_models.py --image). I can still enhance or edit an image you upload.")
+               "(uv add torch diffusers transformers accelerate, then python scripts/fetch_models.py --image). I can still answer questions about an image you upload.")
 
 
 def image_prompt(req: str) -> str:

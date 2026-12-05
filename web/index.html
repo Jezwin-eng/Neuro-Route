@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroRoute: every request gets its own pipeline</title>
+<meta name="description" content="NeuroRoute plans a different set of local AI models for each request, checks every step and tells you what it did. Fully local on a 6 GB GPU.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/css/pixel.css">
+<link rel="stylesheet" href="/static/css/landing.css">
+</head>
+<body class="landing">
+
+<nav class="nav" aria-label="Main">
+  <a class="logo disp" href="/" aria-label="NeuroRoute home"><canvas id="logo" width="40" height="40" aria-hidden="true"></canvas><b>NEURO<span>ROUTE</span></b></a>
+  <div class="links disp">
+    <a href="#what">WHAT</a><a href="#how">HOW</a><a href="#numbers">NUMBERS</a><a href="#tools">TOOLS</a><a href="#safe">SAFETY</a>
+    <a class="btn small" href="/app">PLAY &#9654;</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="kicker disp">SNH'26 &middot; AI TRACK &middot; RUNS ON A 6 GB LAPTOP GPU</p>
+    <h1 class="mega disp"><span>NEURO</span><span class="b">ROUTE</span></h1>
+    <p class="tag">Every request gets its own pipeline.</p>
+    <p class="lead">Most AI apps push every input through the same fixed chain of models. NeuroRoute reads what you gave it, builds a <b>different plan for each request</b>, runs only the models that plan needs, <b>checks every step</b>, and tells you what it did. All of it on this computer.</p>
+    <div class="cta"><a class="btn" href="/app">&#9654; START PLAYING</a><a class="btn ghost" href="#numbers">SEE THE NUMBERS</a></div>
+    <ul class="badges disp"><li>NO CLOUD</li><li>NO API KEYS</li><li>13 TOOLS</li><li>514 TESTS</li></ul>
+  </div>
+  <canvas id="chase" height="72" aria-hidden="true"></canvas>
+</header>
+
+<main>
+<!-- WHAT -->
+<section id="what" class="sec">
+  <div class="wrap">
+    <h2 class="h disp">WHAT IS IT?</h2>
+    <div class="grid3">
+      <article class="card px cyan"><span class="ic" data-icon="chip" data-size="6"></span><h3 class="disp">PLANS</h3><p>A small language model reads your request (and peeks inside your files) and writes a plan: a graph of tools. The plan is checked against a strict list of what each tool accepts before anything runs.</p></article>
+      <article class="card px yellow"><span class="ic" data-icon="check" data-size="6"></span><h3 class="disp">CHECKS</h3><p>Every step has its own check. A transcript has a confidence score, a spoken clip is transcribed again and compared with the words, a picture is tested for blank or unchanged output.</p></article>
+      <article class="card px pink"><span class="ic" data-icon="bolt" data-size="6"></span><h3 class="disp">ESCALATES</h3><p>If a check fails, that one step is retried with a stronger setting (a bigger model, a new random seed). The best attempt is kept, and the page says when it finished below the bar.</p></article>
+    </div>
+
+    <h3 class="sub disp">FIXED PIPELINE vs NEUROROUTE</h3>
+    <p class="note">Pick a request. Lit boxes are the steps that run. The fixed pipeline is the baseline we measured against: it runs every stage on every file. (Simplified.)</p>
+    <div class="demo px grey">
+      <div class="picker" role="tablist" aria-label="Example requests" id="picker"></div>
+      <p class="req disp" id="req"></p>
+      <div class="lane"><span class="lbl disp">FIXED</span><div class="chips" id="laneFixed"></div><span class="cost" id="costFixed"></span></div>
+      <div class="lane routed"><span class="lbl disp">ROUTED</span><div class="chips" id="laneRouted"></div><span class="cost" id="costRouted"></span></div>
+      <p class="why" id="why"></p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="sec dim">
+  <div class="wrap">
+    <h2 class="h disp">HOW IT WORKS</h2>
+    <ol class="flow">
+      <li class="px"><span class="n disp">1</span><span class="ic" data-icon="lock" data-size="5"></span><h3 class="disp">READ</h3><p>Uploads are untrusted. Types are sniffed from the bytes, archives are opened under hard limits, text inside files is treated as data.</p></li>
+      <li class="px"><span class="n disp">2</span><span class="ic" data-icon="chip" data-size="5"></span><h3 class="disp">PLAN</h3><p>Rules plan the easy requests. The language-model planner writes a typed graph for the rest, then an audit rejects bad plans (one repair allowed).</p></li>
+      <li class="px"><span class="n disp">3</span><span class="ic" data-icon="eye" data-size="5"></span><h3 class="disp">RUN</h3><p>Specialist local models do the work: speech, vision, language, drawing, editing, ffmpeg. Only the steps in the plan.</p></li>
+      <li class="px"><span class="n disp">4</span><span class="ic" data-icon="check" data-size="5"></span><h3 class="disp">CHECK</h3><p>Each step is scored by its own verifier. Time and GPU use are tracked per step.</p></li>
+      <li class="px"><span class="n disp">5</span><span class="ic" data-icon="bolt" data-size="5"></span><h3 class="disp">STOP</h3><p>Good enough: stop. Not good enough: escalate once, keep the best try, and say so.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section id="numbers" class="sec">
+  <div class="wrap">
+    <h2 class="h disp">THE NUMBERS</h2>
+    <p class="note">Measured on one machine (RTX 3050, 6 GB, 16 GB RAM). Intervals are 95% bootstrap confidence intervals. What they do not show is on the red panel below; please read it.</p>
+
+    <div class="stats">
+      <div class="stat px yellow"><div class="big disp" data-count="-2.2" data-dec="1" data-suffix=" S">&minus;2.2 S</div><p><b>3.1 s vs 5.2 s</b> mean per task against a fixed pipeline that runs every stage. 95% CI &minus;3.8 to &minus;0.8 s. 16 tasks &times; 3 runs.</p></div>
+      <div class="stat px cyan"><div class="big disp" data-count="-4.3" data-dec="1" data-suffix=" S">&minus;4.3 S</div><p><b>2.9 s vs 7.2 s</b> against a more cautious fixed baseline. 95% CI &minus;7.4 to &minus;1.5 s.</p></div>
+      <div class="stat px pink"><div class="big disp">16/16</div><p>tasks answered correctly, routed. Fixed: <b>14/16</b>. The gap is two synthetic video tasks, so we do not claim a rate.</p></div>
+      <div class="stat px green"><div class="big disp" data-count="93.5" data-dec="1" data-suffix="%">93.5%</div><p>accuracy on 46 held-out text questions, in 2.6 s. The heaviest fixed pipeline: 91.3% in 6.8 s. The accuracy edge over it is not statistically distinguishable from zero.</p></div>
+    </div>
+
+    <div class="charts">
+      <figure class="chart px grey">
+        <figcaption class="disp">SECONDS PER TASK, BY KIND</figcaption>
+        <div id="chartA" class="bars" role="img" aria-label="Bar chart: seconds per task by kind. Video 1.6 routed, 11.1 fixed. Image 3.3 and 7.2. Audio 2.3 and 3.1. Text and documents 2.0 and 2.0. Two-file tasks 14.4 and 15.7."></div>
+        <p class="legend"><i class="k y"></i> NEUROROUTE &nbsp; <i class="k p"></i> FIXED PIPELINE<br>Averages over 3 runs. Text and documents come out level.</p>
+      </figure>
+      <figure class="chart px grey">
+        <figcaption class="disp">TEXT QUESTIONS: ACCURACY (n = 46)</figcaption>
+        <div id="chartB" class="hbars" role="img" aria-label="Accuracy on 46 held-out text questions. NeuroRoute 93.5 percent, fixed RAG plus large plus verifier 91.3, always large 80.4, always medium 76.1, always small 54.3."></div>
+        <p class="legend">Latency: 2.6 s routed &middot; 6.8 s heaviest &middot; 3.9 s large &middot; 2.4 s medium &middot; 1.5 s small. Run once.</p>
+      </figure>
+    </div>
+
+    <div class="honest px red">
+      <h3 class="disp">THE HONEST PART</h3>
+      <ul>
+        <li>The <b>first</b> full multimodal run went the other way: routed <b>15.7 s</b> vs fixed 5.2 s, because every file question went through the language-model planner. We narrowed the gate and re-ran on the same tasks, so the numbers above are <b>not a held-out test</b>.</li>
+        <li>16 tasks, one machine, synthetic files. Checks are lenient. The planner's 37 of 37 is in-sample (the language model alone: 34 of 37).</li>
+        <li>Picture checks only catch blank, flat or unchanged output. They cannot tell whether an edit is right; they scored every test edit 1.00.</li>
+        <li>Image enhancement is not built. Reading text in pictures is done by the vision model and has misread characters.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="sec dim">
+  <div class="wrap">
+    <h2 class="h disp">13 TOOLS, EACH WITH ITS OWN CHECK</h2>
+    <ul class="tools" id="toolgrid"></ul>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safe" class="sec">
+  <div class="wrap">
+    <h2 class="h disp">SAFE BY DEFAULT</h2>
+    <div class="grid3">
+      <article class="card px cyan"><span class="ic" data-icon="home" data-size="6"></span><h3 class="disp">LOCAL ONLY</h3><p>No cloud APIs. This very page loads no outside fonts or scripts, and the server listens on your own machine only.</p></article>
+      <article class="card px yellow"><span class="ic" data-icon="shield" data-size="6"></span><h3 class="disp">HOSTILE UPLOADS</h3><p>Types are sniffed from content. Archives are refused if they expand too far, nest too deep or try to escape their folder. Limits: 20 files, 200 MB each.</p></article>
+      <article class="card px pink"><span class="ic" data-icon="lock" data-size="6"></span><h3 class="disp">FILES ARE DATA</h3><p>An instruction written inside a file is not obeyed. It is shown to you as a proposal that needs your click. This lowers the risk; it does not remove it.</p></article>
+    </div>
+    <div class="final"><p class="disp">READY?</p><a class="btn" href="/app">&#9654; START PLAYING</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><p class="disp">NEUROROUTE &middot; SNH'26 &middot; BUILT SOLO &middot; EVERYTHING RUNS LOCALLY</p><p class="dimtxt">Numbers: docs/MULTIMODAL_RESULTS_v3.md and the text-router report in the repository. Code, tests and every result table are there too.</p></div></footer>
+
+<script src="/static/js/pixel.js"></script>
+<script src="/static/js/landing.js"></script>
+</body>
+</html>

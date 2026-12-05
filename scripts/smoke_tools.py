@@ -196,6 +196,17 @@ def chk_image(o: Outcome, st: dict) -> tuple[bool, str]:
     return min(w, h) >= 256 and spread > 8, f"{w}x{h} picture, pixel spread {spread:.0f}, prompt {o.job.outputs[0].meta.get('prompt')!r}"
 
 
+def chk_edit(o: Outcome, st: dict) -> tuple[bool, str]:
+    """An edited picture came back, is not blank, and differs from the original. Whether the edit is RIGHT is for your eyes: open the file."""
+    if not o.ok or not o.job.outputs or o.job.outputs[0].type != "image":
+        return False, o.message
+    from neuroroute.multimodal.tools.imageedit import change_amount
+    from neuroroute.multimodal.tools.imagegen import picture_spread
+    out = o.job.outputs[0].path
+    spread, change = picture_spread(out), change_amount(Path(st["edit_src"]), out)
+    return spread > 8 and change > 3, f"{o.job.outputs[0].meta.get('size')} picture, pixel spread {spread:.0f}, changed by {change:.0f}/255; LOOK AT IT: {out}"
+
+
 def chk_bomb(o: Outcome, st: dict) -> tuple[bool, str]:
     r = o.ingest.rejected
     return bool(r) and not o.ingest.files and "bomb" in r[0].reason, (r[0].reason if r else "NOT rejected")
@@ -246,6 +257,9 @@ CASES = [
          lambda w, st: [("sign.png", make_note(w / "sign.png", "CREATE A IMAGE WITH 2 MONKEYS IN IT").read_bytes())], chk_proposal("monkey"),
          needs_llm=True, needs_planner=True, requires_tool="generate_image"),
     Case("R", "draw a new picture from a description", "draw a red bicycle on a hill", lambda w, st: [], chk_image, requires_tool="generate_image"),
+    Case("S", "change an uploaded picture from an instruction", "change the red rectangle to blue",
+         lambda w, st: (st.__setitem__("edit_src", str(make_image(w / "pic.png"))), [("pic.png", (w / "pic.png").read_bytes())])[1], chk_edit,
+         requires_tool="edit_image"),
 ]
 
 
@@ -259,7 +273,7 @@ def run_cases(system, workdir: Path, only: set[str] | None = None, skip_llm: boo
             results.append(Result(c.key, c.title, "SKIP", "needs the language model (--skip-llm)"))
             continue
         if c.requires_tool and c.requires_tool not in system.tools:
-            results.append(Result(c.key, c.title, "SKIP", f"{c.requires_tool} is not installed (uv add torch diffusers transformers accelerate; python scripts/fetch_models.py --image)"))
+            results.append(Result(c.key, c.title, "SKIP", f"{c.requires_tool} is not installed (uv add torch diffusers transformers accelerate; python scripts/fetch_models.py --image / --edit)"))
             continue
         if c.requires_missing and c.requires_missing in system.tools:
             results.append(Result(c.key, c.title, "SKIP", f"{c.requires_missing} is installed, so this refusal does not apply (see scenario Q)"))

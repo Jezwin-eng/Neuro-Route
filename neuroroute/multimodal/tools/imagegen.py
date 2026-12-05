@@ -52,6 +52,9 @@ class DiffusersImageEngine:
     """SD-Turbo through diffusers. Offload keeps only the running part in GPU memory; if that still runs out of memory the pipeline is
     reloaded with sequential offload (slowest, smallest) and the picture is tried once more."""
 
+    FETCH_CMD = "python scripts/fetch_models.py --image"          # shown when the weights are missing (the editing engine overrides it)
+    LABEL = "image"
+
     def __init__(self, models_dir: Path, folder: str = "sd-turbo", offload: bool = True):
         self.path, self.offload = Path(models_dir) / folder, offload
         self.mode = "model" if offload else "gpu"            # gpu | model | sequential
@@ -102,41 +105,62 @@ class DiffusersImageEngine:
     def _load(self):
         if self._pipe is None:
             if not (self.path / "model_index.json").exists():
-                raise ToolError(f"the image model is not downloaded ({self.path.name}); run: python scripts/fetch_models.py --image")
+                raise ToolError(f"the {self.LABEL} model is not downloaded ({self.path.name}); run: {self.FETCH_CMD}")
             t = time.perf_counter()
             try:
                 self._pipe = self._build()
             except ImportError:
                 raise ToolError("torch/diffusers are not installed (uv add torch diffusers transformers accelerate)") from None
+            except ToolError:                                  # an engine that already wrote its own message (a subclass's _build)
+                raise
             except Exception as e:  # noqa: BLE001
                 if self._is_oom(e) and self.mode != "sequential":
                     self.mode = "sequential"
                     self._free_gpu()
                     return self._load()
-                raise ToolError(f"could not start the image model ({e.__class__.__name__}: {str(e)[:160]})") from None
+                raise ToolError(f"could not start the {self.LABEL} model ({e.__class__.__name__}: {str(e)[:160]})") from None
             self.last_load_ms += (time.perf_counter() - t) * 1000
         return self._pipe
 
-    def generate(self, prompt: str, seed: int, steps: int, size: int):
+    def _record_failure(self, e: Exception) -> str:
+        """Write the full traceback next to the models (last_error.txt) so a one-line message in the app can be diagnosed; returns ' at file:line'."""
+        import traceback
+        try:
+            (self.path.parent / "last_error.txt").write_text(f"{self.LABEL}: {e.__class__.__name__}: {e}\n\n" + "".join(traceback.format_exception(e)))
+            last = traceback.extract_tb(e.__traceback__)[-1]
+            return f" at {Path(last.filename).name}:{last.lineno} (full trace: {self.path.parent / 'last_error.txt'})"
+        except Exception:  # noqa: BLE001  diagnostics must never hide the real error
+            return ""
+
+    def _after_failure(self, e: Exception) -> None:
+        """Hook: called after a failure that was not an out-of-memory error, before the error is raised. The base engine keeps its pipeline."""
+
+    def _guarded(self, run):
+        """run(pipe) with the out-of-memory ladder: on OOM reload with sequential offload (smallest footprint) and try once more."""
         self.last_load_ms = 0.0
         pipe = self._load()
         for attempt in (1, 2):
             try:
-                img = self._run(pipe, prompt, seed, steps, size)
+                result = run(pipe)
                 self._free_gpu_cache()
-                return img
+                return result
             except Exception as e:  # noqa: BLE001
                 if not self._is_oom(e):
-                    raise ToolError(f"image generation failed ({e.__class__.__name__}: {str(e)[:160]})") from None
+                    where = self._record_failure(e)
+                    self._after_failure(e)
+                    raise ToolError(f"{self.LABEL} generation failed ({e.__class__.__name__}: {str(e)[:160]}){where}") from None
                 if attempt == 2 or self.mode == "sequential":
                     self._free_gpu()
-                    raise ToolError("the GPU ran out of memory even with the smallest setting (close other GPU programs, or lower imagegen.size)") from None
+                    raise ToolError("the GPU ran out of memory even with the smallest setting (close other GPU programs, or use a smaller picture)") from None
                 self.mode = "sequential"                       # reload with the smallest memory footprint and try once more
                 self._free_gpu()
                 t = time.perf_counter()
                 pipe = self._load()
                 self.last_load_ms += (time.perf_counter() - t) * 1000
-        raise ToolError("image generation failed")             # unreachable; keeps the return type honest
+        raise ToolError(f"{self.LABEL} generation failed")     # unreachable; keeps the return type honest
+
+    def generate(self, prompt: str, seed: int, steps: int, size: int):
+        return self._guarded(lambda pipe: self._run(pipe, prompt, seed, steps, size))
 
     def _free_gpu_cache(self) -> None:
         try:

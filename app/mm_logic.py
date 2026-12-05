@@ -233,6 +233,16 @@ def readiness(mm: dict[str, Any], timeout: float = 2.0) -> list[Check]:
         libs, weights = libraries_present(), (md / ig.get("folder", "sd-turbo") / "model_index.json").exists()
         fix = "" if libs and weights else ("uv add torch diffusers transformers accelerate" if not libs else "python scripts/fetch_models.py --image")
         checks.append(Check("image generation (SD-Turbo)", libs and weights, fix + ("" if libs or not fix else "  then: python scripts/fetch_models.py --image")))
+    ie = mm.get("imageedit", {})
+    if ie:
+        from neuroroute.multimodal.tools.imagegen import libraries_present
+        klein = ie.get("engine") == "klein"
+        name, flag = ("image editing (FLUX.2 klein 4B)", "--edit-klein") if klein else ("image editing (InstructPix2Pix)", "--edit")
+        folder = ie.get("klein", {}).get("folder", "flux2-klein-4b") if klein else ie.get("folder", "instruct-pix2pix")
+        libs, weights = libraries_present(), (md / folder / "model_index.json").exists()
+        pip = "uv add torch diffusers transformers accelerate" + (" bitsandbytes" if klein else "")
+        fix = "" if libs and weights else (pip if not libs else f"python scripts/fetch_models.py {flag}")
+        checks.append(Check(name, libs and weights, fix + ("" if libs or not fix else f"  then: python scripts/fetch_models.py {flag}")))
     return checks
 
 

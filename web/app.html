@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroRoute: play</title>
+<meta name="description" content="Drop a file, say what you want, press enter. Everything runs on this computer.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/css/pixel.css">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="app">
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="back disp" href="/">&#9664; HOME</a>
+  <button class="pill disp" id="pill" type="button" aria-expanded="false" aria-controls="pillbox"><i class="dot"></i><span id="pilltext">CHECKING</span></button>
+  <div class="pillbox px grey" id="pillbox" hidden role="region" aria-label="Local model status"></div>
+</header>
+
+<main>
+  <!-- STAGE: what the pac-man eats -->
+  <section id="stage" class="stage" aria-label="Make a request">
+    <h1 class="title disp eat" id="title">NEURO<span>ROUTE</span></h1>
+    <p class="sub eat" id="sub">Drop a file. Say what you want. Press enter.</p>
+
+    <div id="drop" class="drop eat" tabindex="0" role="button" aria-label="Drop files here, or press Enter to choose files">
+      <span class="dropicon" data-icon="drop" data-size="8"></span>
+      <span class="droptitle disp">DROP FILES HERE</span>
+      <span class="dropsub">or click to browse &middot; images, audio, video, PDF, DOCX, text, ZIP</span>
+      <input id="file" type="file" multiple hidden>
+    </div>
+    <ul id="chips" class="chips" aria-label="Attached files"></ul>
+
+    <form id="bar" class="bar px cyan eat" autocomplete="off">
+      <label class="prompt disp" for="text" aria-hidden="true">&#9654;</label>
+      <textarea id="text" rows="1" maxlength="4000" spellcheck="false" placeholder="What do you want done?" aria-label="What do you want done?"></textarea>
+      <button class="btn" id="go" type="submit">ENTER</button>
+    </form>
+    <p id="err" class="err" role="alert"></p>
+
+    <div class="examples eat" id="examples" aria-label="Example requests"></div>
+    <div class="foot eat">
+      <label for="budget">TIME LIMIT</label>
+      <select id="budget"><option value="30">30 s</option><option value="60">1 min</option><option value="120" selected>2 min</option><option value="300">5 min</option></select>
+      <span>Nothing leaves this computer.</span>
+    </div>
+  </section>
+
+  <!-- LOADER -->
+  <section id="loader" class="loader" hidden aria-live="polite">
+    <canvas id="lcv" aria-hidden="true"></canvas>
+    <p class="working disp" id="working">WORKING<span class="dots" aria-hidden="true"></span></p>
+    <p class="clock disp" id="clock">00:00</p>
+    <p class="lhint" id="lhint"></p>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="result" hidden aria-live="polite" aria-label="Result">
+    <div id="notice"></div>
+    <div id="outputs" class="outputs"></div>
+    <div id="extras"></div>
+    <div class="actions">
+      <button class="btn cyan" id="again" type="button">NEW REQUEST</button>
+      <button class="btn ghost small" id="edit" type="button">EDIT REQUEST</button>
+      <button class="btn ghost small" id="moreBtn" type="button" aria-expanded="false" aria-controls="more">DETAILS</button>
+    </div>
+    <div id="more" class="more px grey" hidden></div>
+  </section>
+</main>
+
+<script src="/static/js/pixel.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
