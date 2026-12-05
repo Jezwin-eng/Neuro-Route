@@ -215,6 +215,7 @@ pytest -q                                 # unit tests, fake models, no GPU need
 python app/server.py                      # the pixel web UI: landing page at http://127.0.0.1:8765, play page at /app
 streamlit run app/mm_app.py               # the same system in a Streamlit page (fallback)
 python scripts/smoke_tools.py --planner   # end-to-end check on the real models
+python scripts/try_edit_check.py before.png after.png "add a hat"   # does the vision judge agree an edit worked?
 python scripts/eval_planner.py            # planner evaluation
 python scripts/compare_multimodal.py --repeats 3 --skip-generation     # routed vs fixed pipeline
 ```
@@ -253,7 +254,7 @@ scripts/               run_router, run_baselines, make_report, ...; multimodal: 
 app/                   server.py + web_logic.py (pixel web UI, standard library only), mm_app.py (Streamlit version), streamlit_app.py (text-router demo)
 web/                   the pixel UI: index.html (landing), app.html (play page), css/, js/, fonts/ (self-made pixel font + Unifont subset, see fonts/README.md)
 docs/                  ROADMAP*.md, REPORT.md, RESULTS_*.md, MULTIMODAL_RESULTS_*.md, figs/
-tests/                 unit tests (514, fake models)
+tests/                 unit tests (530, fake models)
 ```
 
 ## License

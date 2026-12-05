@@ -32,6 +32,7 @@ import mm_logic as ml  # noqa: E402  (also puts the repo root on sys.path)
 import web_logic as wl  # noqa: E402
 from neuroroute.multimodal.config import ROOT, load_mm_config  # noqa: E402
 from neuroroute.multimodal.ingest import Limits  # noqa: E402
+from neuroroute.multimodal.baseline import run_fixed  # noqa: E402
 from neuroroute.multimodal.pipeline import build_system, run_request  # noqa: E402
 
 WEB = ROOT / "web"
@@ -108,7 +109,7 @@ class App:
         if not self._busy.acquire(blocking=False):
             raise JobBusy()
         job_id = uuid.uuid4().hex[:12]
-        self.jobs[job_id] = {"state": "running", "t0": time.time(), "files": []}
+        self.jobs[job_id] = {"state": "running", "t0": time.time(), "files": [], "req": {"text": text, "picked": picked, "budget_s": budget_s}}
         threading.Thread(target=self._run, args=(job_id, text, picked, budget_s, follow), daemon=True).start()
         return job_id
 
@@ -116,9 +117,10 @@ class App:
         job = self.jobs[job_id]
         try:
             work = ml.new_workdir(self.jobs_dir)
+            t0 = time.perf_counter()
             outcome = run_request(self.system, text, [(name, path) for name, path, _ in picked], work, budget_ms=budget_s * 1000,
                                   job_id=work.name, follow_file_instructions=follow)
-            data, files = wl.payload(outcome, self.system, job_id)
+            data, files = wl.payload(outcome, self.system, job_id, wall_s=time.perf_counter() - t0)
             job.update(state="done", result=data, files=files)
             ml.prune_old_jobs(self.jobs_dir, keep=10)
         except Exception as e:  # noqa: BLE001  never a traceback in the page; the terminal gets it
@@ -131,6 +133,34 @@ class App:
             for old in list(self.jobs)[:-20]:
                 self.jobs.pop(old, None)
 
+    def start_compare(self, job_id: str) -> None:
+        """Run the SAME request and files through the fixed pipeline (every stage, always the large model, no retries), timed the same way."""
+        job = self.jobs.get(job_id)
+        if job is None or job.get("state") != "done":
+            raise KeyError(job_id)
+        cmp = job["result"].get("compare", {})
+        if not cmp.get("ok"):
+            raise ValueError(cmp.get("why") or "this request cannot be compared")
+        if not self._busy.acquire(blocking=False):
+            raise JobBusy()
+        job["compare"] = {"state": "running"}
+        threading.Thread(target=self._run_compare, args=(job,), daemon=True).start()
+
+    def _run_compare(self, job: dict[str, Any]) -> None:
+        try:
+            req = job["req"]
+            work = ml.new_workdir(self.jobs_dir)
+            t0 = time.perf_counter()
+            fo = run_fixed(self.system, req["text"], [(name, path) for name, path, _ in req["picked"]], work,
+                           budget_ms=req["budget_s"] * 1000, job_id=work.name + "-fixed")
+            job["compare"] = {"state": "done", "result": wl.fixed_payload(fo, time.perf_counter() - t0)}
+        except Exception as e:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            job["compare"] = {"state": "error", "error": f"{type(e).__name__}: {str(e)[:200]}"}
+        finally:
+            self._busy.release()
+
     def job_view(self, job_id: str) -> dict[str, Any] | None:
         job = self.jobs.get(job_id)
         if job is None:
@@ -140,6 +170,8 @@ class App:
             view["result"] = job["result"]
         elif job["state"] == "error":
             view["error"] = job["error"]
+        if "compare" in job:
+            view["compare"] = job["compare"]
         return view
 
     def job_file(self, job_id: str, index: int) -> Path | None:
@@ -301,11 +333,28 @@ def make_handler(app: App):
                 return self._fail(403, "this server only answers localhost")
             if not self._change_ok():
                 return self._fail(403, "request not allowed")
-            if urlparse(self.path).path != "/api/run":
+            route = urlparse(self.path).path
+            if route not in ("/api/run", "/api/compare"):
                 return self._fail(404, "not found")
             raw = self.headers.get("Content-Length", "")
             if not raw.isdigit() or int(raw) > MAX_JSON:
                 return self._fail(400, "bad request")
+            if route == "/api/compare":
+                try:
+                    jid = str(json.loads(self.rfile.read(int(raw)) or b"{}").get("job", ""))
+                    if not re.fullmatch(r"[0-9a-f]{12}", jid):
+                        raise ValueError
+                except (ValueError, TypeError, AttributeError):
+                    return self._fail(400, "bad request")
+                try:
+                    app.start_compare(jid)
+                except JobBusy:
+                    return self._fail(409, "another job is still running")
+                except KeyError:
+                    return self._fail(404, "no such job")
+                except ValueError as e:
+                    return self._fail(400, str(e))
+                return self._json(200, {"job": jid})
             try:
                 body = json.loads(self.rfile.read(int(raw)) or b"{}")
                 text = str(body.get("text", "")).strip()[:4000]

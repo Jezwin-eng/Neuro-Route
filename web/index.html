@@ -12,24 +12,31 @@
 <body class="landing">
 
 <nav class="nav" aria-label="Main">
-  <a class="logo disp" href="/" aria-label="NeuroRoute home"><canvas id="logo" width="40" height="40" aria-hidden="true"></canvas><b>NEURO<span>ROUTE</span></b></a>
+  <a class="logo disp" href="/" aria-label="NeuroRoute home"><span class="mark" data-icon="chip" data-size="3" aria-hidden="true"></span><b>NEURO<span>ROUTE</span></b></a>
   <div class="links disp">
     <a href="#what">WHAT</a><a href="#how">HOW</a><a href="#numbers">NUMBERS</a><a href="#tools">TOOLS</a><a href="#safe">SAFETY</a>
-    <a class="btn small" href="/app">PLAY &#9654;</a>
+    <a class="btn small" href="/app">TRY IT</a>
   </div>
 </nav>
 
 <header class="hero">
-  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="kicker disp">SNH'26 &middot; AI TRACK &middot; RUNS ON A 6 GB LAPTOP GPU</p>
     <h1 class="mega disp"><span>NEURO</span><span class="b">ROUTE</span></h1>
     <p class="tag">Every request gets its own pipeline.</p>
     <p class="lead">Most AI apps push every input through the same fixed chain of models. NeuroRoute reads what you gave it, builds a <b>different plan for each request</b>, runs only the models that plan needs, <b>checks every step</b>, and tells you what it did. All of it on this computer.</p>
-    <div class="cta"><a class="btn" href="/app">&#9654; START PLAYING</a><a class="btn ghost" href="#numbers">SEE THE NUMBERS</a></div>
-    <ul class="badges disp"><li>NO CLOUD</li><li>NO API KEYS</li><li>13 TOOLS</li><li>514 TESTS</li></ul>
+    <div class="cta"><a class="btn" href="/app">TRY IT NOW</a><a class="btn ghost" href="#numbers">SEE THE NUMBERS</a></div>
+    <ul class="badges disp"><li>NO CLOUD</li><li>NO API KEYS</li><li>13 TOOLS</li><li>530 TESTS</li></ul>
   </div>
-  <canvas id="chase" height="72" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <ol class="diagram" id="diagram" aria-label="A request flows through input, plan, run, check and answer">
+      <li class="dn on"><span data-icon="file" data-size="4"></span><b class="disp">INPUT</b></li>
+      <li class="dn"><span data-icon="chip" data-size="4"></span><b class="disp">PLAN</b></li>
+      <li class="dn"><span data-icon="eye" data-size="4"></span><b class="disp">RUN</b></li>
+      <li class="dn"><span data-icon="check" data-size="4"></span><b class="disp">CHECK</b></li>
+      <li class="dn"><span data-icon="text" data-size="4"></span><b class="disp">ANSWER</b></li>
+    </ol>
+  </div>
 </header>
 
 <main>
@@ -124,7 +131,7 @@
       <article class="card px yellow"><span class="ic" data-icon="shield" data-size="6"></span><h3 class="disp">HOSTILE UPLOADS</h3><p>Types are sniffed from content. Archives are refused if they expand too far, nest too deep or try to escape their folder. Limits: 20 files, 200 MB each.</p></article>
       <article class="card px pink"><span class="ic" data-icon="lock" data-size="6"></span><h3 class="disp">FILES ARE DATA</h3><p>An instruction written inside a file is not obeyed. It is shown to you as a proposal that needs your click. This lowers the risk; it does not remove it.</p></article>
     </div>
-    <div class="final"><p class="disp">READY?</p><a class="btn" href="/app">&#9654; START PLAYING</a></div>
+    <div class="final"><p class="disp">TRY IT ON YOUR OWN FILES</p><a class="btn" href="/app">TRY IT NOW</a></div>
   </div>
 </section>
 </main>

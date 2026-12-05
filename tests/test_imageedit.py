@@ -425,3 +425,66 @@ def test_a_failed_edit_keeps_its_traceback_in_a_file_says_where_it_failed_and_dr
 def test_klein_never_uses_layer_by_layer_offload_which_breaks_four_bit_weights():
     import inspect
     assert "enable_sequential_cpu_offload" not in inspect.getsource(DiffusersKleinEngine._build)
+
+
+# ---- the vision judge: a picture that changed is also shown, next to the original, to a vision model ---------------------------------------
+class Judge:
+    def __init__(self, *answers, boom=False):
+        self.answers, self.asked, self.boom = list(answers), [], boom
+
+    def ask(self, path, question):
+        self.asked.append((path.exists(), question))
+        if self.boom:
+            raise RuntimeError("ollama is down")
+        return {"message": {"content": self.answers.pop(0) if len(self.answers) > 1 else self.answers[0]}}
+
+
+def judged_run(eng, judge, tmp_path):
+    from neuroroute.multimodal.graph import Node, Plan
+    runner = GraphRunner(R, {"edit_image": make_edit_image(R["edit_image"], eng, max_side=64, judge=judge)}, max_escalations=1)
+    src = Value("image", path=picture(tmp_path / "in.png", (64, 64)))
+    return runner.run(Plan([Node("n1", "edit_image", ["file:f1"], {"instruction": "add one more monkey"})], ["n1"]), {"f1": src}, ToolContext(tmp_path / "job"))
+
+
+@pytest.mark.parametrize("raw,verdict", [("YES", True), ("yes.", True), ("No", False), ("<think>hmm</think>NO, it is the same", False), ("Maybe", None), ("", None)])
+def test_the_judges_words_become_yes_no_or_no_verdict(tmp_path, raw, verdict):
+    from neuroroute.multimodal.tools.imageedit import judge_edit
+    a = Image.new("RGB", (32, 32), (10, 10, 10))
+    got, text = judge_edit(Judge(raw), a, a, "add a hat", tmp_path / "c.png")
+    assert got is verdict and not (tmp_path / "c.png").exists()                        # the comparison picture is cleaned up
+
+
+def test_the_judge_sees_both_pictures_side_by_side_and_the_instruction(tmp_path):
+    from neuroroute.multimodal.tools.imageedit import side_by_side
+    assert side_by_side(Image.new("RGB", (40, 30)), Image.new("RGB", (40, 30))).size == (96, 30)
+    j = Judge("YES")
+    judged_run(FakeEdit(), j, tmp_path)
+    exists, question = j.asked[0]
+    assert exists and "add one more monkey" in question and "LEFT" in question and "RIGHT" in question
+
+
+def test_a_picture_that_changed_but_does_not_show_what_was_asked_is_retried_and_flagged_if_it_never_does(tmp_path):
+    eng, j = FakeEdit(), Judge("NO")
+    res = judged_run(eng, j, tmp_path)
+    n = res.nodes[0]
+    assert len(eng.calls) == 2 and n.status == "low_confidence" and n.score == 0.45 and res.outputs      # tried twice, kept the best, said so
+    assert len(j.asked) == 2
+
+
+def test_a_second_try_that_the_judge_accepts_is_kept(tmp_path):
+    res = judged_run(FakeEdit(), Judge("NO", "YES"), tmp_path)
+    n = res.nodes[0]
+    assert n.status == "passed" and n.score == 1.0 and [a["variant"] for a in n.attempts] == ["default", "strong"]
+
+
+def test_a_judge_that_is_down_or_unsure_never_fails_an_edit_on_its_own(tmp_path):
+    for i, judge in enumerate((Judge("I cannot tell"), Judge("x", boom=True))):
+        (tmp_path / str(i)).mkdir()
+        res = judged_run(FakeEdit(), judge, tmp_path / str(i))
+        assert res.nodes[0].status == "passed" and res.nodes[0].score == 1.0 and len(res.nodes[0].attempts) == 1
+
+
+def test_no_model_call_is_spent_judging_a_picture_that_already_failed_the_pixel_check(tmp_path):
+    j = Judge("YES")
+    res = judged_run(FakeEdit(mode="same"), j, tmp_path)
+    assert res.nodes[0].status == "low_confidence" and j.asked == []

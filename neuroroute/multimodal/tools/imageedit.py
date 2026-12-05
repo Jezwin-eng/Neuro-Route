@@ -189,8 +189,40 @@ def edit_score(spread: float, change: float) -> float:
     return min(base, seen)
 
 
-def make_edit_image(spec: ToolSpec, engine: EditEngine, steps: int = 20, max_side: int = 512, before=None) -> Tool:
-    """before: called just before an edit (the app passes a function that unloads Ollama's models to free GPU memory)."""
+JUDGE_PROMPT = ("You are checking an image edit. The LEFT picture is the original. The RIGHT picture is the edited version. "
+                'The instruction was: "{instruction}". Compare the two pictures carefully. Is the change that was asked for clearly '
+                "visible in the RIGHT picture, and absent from the LEFT one? Answer with exactly one word: YES or NO.")
+_THINK = re.compile(r"<think>.*?</think>\s*", re.S)
+
+
+def side_by_side(before, after, gap: int = 16):
+    """The original on the left, the edit on the right, one picture, so a vision model can compare them in a single look."""
+    from PIL import Image
+    canvas = Image.new("RGB", (before.width + gap + after.width, max(before.height, after.height)), (255, 255, 255))
+    canvas.paste(before, (0, 0))
+    canvas.paste(after, (before.width + gap, 0))
+    return canvas
+
+
+def judge_edit(judge, before, after, instruction: str, tmp: Path) -> tuple[bool | None, str]:
+    """(did the edit follow the instruction?, the model's raw words). None = no clear answer or the model could not be asked:
+    the check then says nothing, it never fails an edit on its own mistake."""
+    try:
+        side_by_side(before, after).save(tmp)
+        r = judge.ask(tmp, JUDGE_PROMPT.format(instruction=instruction))
+        raw = _THINK.sub("", (r.get("message") or {}).get("content", "") or "").strip()
+    except Exception:  # noqa: BLE001  Ollama down, model missing, unreadable picture: no verdict
+        return None, ""
+    finally:
+        tmp.unlink(missing_ok=True)
+    m = re.match(r"\W*(yes|no)\b", raw, re.I)
+    return (None if not m else m.group(1).lower() == "yes"), raw
+
+
+def make_edit_image(spec: ToolSpec, engine: EditEngine, steps: int = 20, max_side: int = 512, before=None, judge=None) -> Tool:
+    """before: called just before an edit (the app passes a function that unloads Ollama's models to free GPU memory).
+    judge: a vision engine (anything with .ask(path, question)). When given, a picture that did change is also shown, next to the original,
+    to the vision model, which says whether the change asked for is visible. A pixel count alone cannot tell a real edit from a re-render."""
 
     def run(ctx: ToolContext, ins: list[Value], params: dict, variant: str) -> ToolResult:
         v = ins[0]
@@ -227,5 +259,16 @@ def make_edit_image(spec: ToolSpec, engine: EditEngine, steps: int = 20, max_sid
                           load_ms=load, cold=load > 250, meta=meta)
 
     def verify(ctx: ToolContext, ins: list[Value], params: dict, out: Value) -> float:
-        return edit_score(picture_spread(out.path), change_amount(ins[0].path, out.path))
+        score = edit_score(picture_spread(out.path), change_amount(ins[0].path, out.path))
+        if judge is None or score < 0.5:                       # already failing: no need to spend a model call
+            return score
+        try:
+            from PIL import Image
+            before_img, _ = prepare_image(ins[0].path, max_side, getattr(engine, "MULTIPLE", 8))
+            with Image.open(out.path) as a:
+                after_img = a.convert("RGB").copy()
+        except Exception:  # noqa: BLE001
+            return score
+        verdict, _ = judge_edit(judge, before_img, after_img, re.sub(r"\s+", " ", str(params["instruction"])).strip(), out_path(ctx, "check", "png"))
+        return min(score, 0.45) if verdict is False else score
     return Tool(spec, run, verify)

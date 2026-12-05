@@ -5,7 +5,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const HDR = { "X-NeuroRoute": "1" };
   const EXAMPLES = ['Say "Hello world" in a girl voice', "What is the capital of France?", "Create an image of a lighthouse at night", "What is in this image? Read any text you can see."];
-  const state = { files: [], busy: false, limits: { max_files: 20, max_file_mb: 200, max_upload_mb: 500 }, lastText: "", pollTimer: null, loaderTimer: null };
+  const state = { files: [], busy: false, limits: { max_files: 20, max_file_mb: 200, max_upload_mb: 500 }, lastText: "", job: "", pollTimer: null, loaderTimer: null };
 
   function h(tag, attrs, ...kids) {
     const e = document.createElement(tag);
@@ -121,7 +121,7 @@
       try { r = await fetch("/api/run", { method: "POST", headers: { ...HDR, "Content-Type": "application/json" }, body: JSON.stringify(body) }); j = await r.json(); }
       catch (e) { throw new Error("Cannot reach the local server."); }
       if (!r.ok) throw new Error(j.error || "The server refused the request.");
-      state.lastText = t;
+      state.lastText = t; state.job = j.job;
       if (opts.noEat || $("#stage").hidden) show("stage");
       const eating = opts.noEat ? Promise.resolve() : eatStage();
       await eating;
@@ -171,21 +171,24 @@
   /* ------------------------------------------------------------------ loader ------------------------------------------------------ */
   const HINTS = ["The first request after starting loads each model onto the GPU. That can take a minute.", "Each step is checked before the next one starts.",
     "If a check fails, the step is tried again with a stronger setting.", "Everything here runs on this computer. Nothing is sent anywhere."];
+  const PIPE = [["file", "READ"], ["chip", "PLAN"], ["eye", "RUN"], ["check", "CHECK"], ["text", "ANSWER"]];
   function startLoader() {
     show("loader");
-    const cv = $("#lcv"), ctx = PX.fit(cv, 720, 160), W = cv.width, cell = 6, n = 13, py = Math.round((160 - n * cell) / 2);
-    let x = -n * cell, tick = 0; const t0 = performance.now(); $("#lhint").textContent = HINTS[0];
-    function draw() {
-      ctx.clearRect(0, 0, W, 160); ctx.fillStyle = PX.C.maze; ctx.fillRect(0, 0, W, 6); ctx.fillRect(0, 154, W, 6);
-      for (let dx = 24; dx < W - 24; dx += 36) if (dx > x + 40) { ctx.fillStyle = PX.C.white; ctx.fillRect(dx, 78, 6, 6); }
-      PX.drawGhost(ctx, x - 150, py - 6, 5.5, tick >> 1, PX.C.red); PX.drawGhost(ctx, x - 270, py - 6, 5.5, (tick >> 1) + 1, PX.C.pink);
-      PX.drawPac(ctx, x, py, n, cell, tick >> 1);
-    }
-    draw();
+    const pipe = $("#pipe"), seg = $("#seg"); pipe.replaceChildren(); seg.replaceChildren();
+    const nodes = PIPE.map(([ic, label]) => { const li = h("li", { class: "pn" }, h("span", { "data-icon": ic, "data-size": "4" }), h("b", { class: "disp" }, label)); pipe.append(li); return li; });
+    PX.mountIcons(pipe);
+    const blocks = Array.from({ length: 24 }, () => { const i = h("i"); seg.append(i); return i; });
+    let tick = 0; const t0 = performance.now(); $("#lhint").textContent = HINTS[0];
+    const paint = () => {
+      const lit = Math.floor(tick / 9) % (nodes.length + 1);
+      nodes.forEach((n, k) => n.classList.toggle("on", k < lit)); nodes.forEach((n, k) => n.classList.toggle("now", k === lit));
+      blocks.forEach((b, k) => b.classList.toggle("on", ((k - tick) % blocks.length + blocks.length) % blocks.length < 5));
+    };
+    paint();
     state.loaderTimer = setInterval(() => {
       const secs = (performance.now() - t0) / 1000;
       $("#clock").textContent = clock(secs); $("#lhint").textContent = HINTS[Math.floor(secs / 7) % HINTS.length];
-      if (PX.reduced) return; tick++; x += 12; if (x > W + 40 * cell) x = -n * cell; draw();
+      if (PX.reduced) return; tick++; paint();
     }, 80);
   }
   function stopLoader() { clearInterval(state.loaderTimer); state.loaderTimer = null; }
@@ -251,12 +254,86 @@
     buildMore(more, r);
     if (r.ok) $("#moreBtn").textContent = "DETAILS" + (r.metrics.latency_s != null ? "  " + r.metrics.latency_s.toFixed(1) + " S" : "");
   }
+  /* ------------------------------------------------------------------ the plan as a graph ------------------------------------------ */
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const sv = (tag, attrs, ...kids) => { const e = document.createElementNS(SVGNS, tag); Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v)); kids.forEach((c) => e.append(c)); return e; };
+  const STATUS_COL = { passed: "#00f0ff", low_confidence: "#ffb347", failed: "#ff3b3b", skipped: "#50507e", "": "#9a9ac4" };
+  const q4 = (n) => Math.round(n / 4) * 4;
+  function drawGraph(g) {
+    const W = 192, H = 64, GX = 56, GY = 24, PAD = 12, byId = new Map(g.nodes.map((n) => [n.id, n]));
+    const inc = new Map(g.nodes.map((n) => [n.id, []])); g.edges.forEach(([a, b]) => { if (inc.has(b) && byId.has(a)) inc.get(b).push(a); });
+    const depth = new Map();
+    const dep = (id, seen) => { if (depth.has(id)) return depth.get(id); if (seen.has(id)) return 0; seen.add(id); const d = Math.max(-1, ...inc.get(id).map((p) => dep(p, seen))) + 1; depth.set(id, d); return d; };
+    g.nodes.forEach((n) => dep(n.id, new Set()));
+    const cols = []; g.nodes.forEach((n) => { const d = depth.get(n.id); (cols[d] = cols[d] || []).push(n); });
+    const rows = Math.max(...cols.map((c) => c.length)), width = cols.length * W + (cols.length - 1) * GX + 2 * PAD, height = rows * H + (rows - 1) * GY + 2 * PAD;
+    const pos = new Map();
+    cols.forEach((c, ci) => { const top = PAD + ((rows - c.length) * (H + GY)) / 2; c.forEach((n, ri) => pos.set(n.id, { x: PAD + ci * (W + GX), y: q4(top + ri * (H + GY)) })); });
+    const svg = sv("svg", { class: "gsvg", width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "shape-rendering": "crispEdges",
+      "aria-label": "Plan graph: " + g.nodes.filter((n) => n.kind === "tool").map((n) => n.label).join(", ") });
+    g.edges.forEach(([a, b]) => {
+      const pa = pos.get(a), pb = pos.get(b); if (!pa || !pb) return;
+      const x1 = pa.x + W, y1 = pa.y + H / 2, x2 = pb.x, y2 = pb.y + H / 2, xm = q4(x2 - GX / 2);
+      svg.append(sv("path", { d: `M${x1} ${y1} H${xm} V${y2} H${x2 - 8}`, fill: "none", stroke: "#50507e", "stroke-width": 4 }), sv("rect", { x: x2 - 10, y: y2 - 6, width: 10, height: 12, fill: "#9a9ac4" }));
+    });
+    g.nodes.forEach((n) => {
+      const { x, y } = pos.get(n.id), col = n.kind === "file" ? "#50507e" : (STATUS_COL[n.status] || STATUS_COL[""]);
+      if (n.out) svg.append(sv("rect", { x: x - 8, y: y - 8, width: W + 16, height: H + 16, fill: "none", stroke: col, "stroke-width": 4 }));
+      svg.append(sv("rect", { x, y, width: W, height: H, fill: "#05051a", stroke: col, "stroke-width": 4 }));
+      const clip = (t) => (t.length > 22 ? t.slice(0, 21) + "…" : t);
+      const t1 = sv("text", { x: x + 12, y: y + 28 }); t1.textContent = clip(n.label);
+      const sub = n.kind === "file" ? "file" : [n.ms != null ? n.ms + " ms" : "", n.score != null ? "score " + n.score : "", n.tries > 1 ? n.tries + " tries" : ""].filter(Boolean).join(" · ") || "planned";
+      const t2 = sv("text", { x: x + 12, y: y + 50, class: "sub" }); t2.textContent = clip(sub);
+      svg.append(t1, t2);
+    });
+    return h("div", { class: "graphwrap" }, svg);
+  }
+  const GRAPH_KEY = "Blue = passed · orange = kept below the confidence bar · red = failed · double border = final output · “2 tries” = it escalated and was retried.";
+
+  function compareTable(r, f) {
+    const routedAns = r.outputs.filter((o) => o.kind === "text").map((o) => o.text).join("\n") || "(" + r.outputs.map((o) => o.kind).join(", ") + ")";
+    const rw = r.metrics.wall_s != null ? r.metrics.wall_s : r.metrics.latency_s, line = (a, b, c) => h("tr", {}, h("th", {}, a), h("td", { "data-col": "NEUROROUTE" }, b), h("td", { "data-col": "FIXED PIPELINE" }, c));
+    const verdict = !f.ok ? "The fixed pipeline did not finish: " + (f.errors[0] || "a stage failed") + "."
+      : rw == null ? "" : rw <= f.wall_s ? "Routed: " + rw.toFixed(1) + " s. Fixed pipeline: " + f.wall_s.toFixed(1) + " s. The routed run took " + Math.round(rw / f.wall_s * 100) + "% of the time."
+      : "Routed: " + rw.toFixed(1) + " s. Fixed pipeline: " + f.wall_s.toFixed(1) + " s. This time the fixed pipeline was faster.";
+    return h("div", {},
+      h("p", { class: "verdict" }, verdict),
+      h("div", { class: "tablewrap" }, h("table", { class: "cmp" }, h("tr", { class: "hd" }, h("th", {}, ""), h("th", {}, "NEUROROUTE"), h("th", {}, "FIXED PIPELINE")),
+        line("time, whole request", rw != null ? rw.toFixed(1) + " s" : "", f.wall_s.toFixed(1) + " s"),
+        line("GPU time", r.metrics.gpu_s != null ? r.metrics.gpu_s.toFixed(1) + " s" : "", f.gpu_s.toFixed(1) + " s"),
+        line("stages run", String(r.metrics.steps != null ? r.metrics.steps : r.steps.length), String(f.steps)),
+        line("tools", r.steps.map((s) => s.tool).join(" → "), f.tools.join(" → ")),
+        line("answer", routedAns.slice(0, 500), f.answer.slice(0, 500) || "(none)"))),
+      h("h4", {}, "THE FIXED PIPELINE'S GRAPH"), f.graph.nodes.length ? drawGraph(f.graph) : null,
+      h("p", { class: "dim" }, "One run is an anecdote. The fixed pipeline's time includes loading the large model if it was not already loaded. The evidence is the 16-task comparison on the landing page."));
+  }
+  function compareBox(r) {
+    const box = h("div", {});
+    if (!r.compare || !r.compare.ok) { box.append(h("p", { class: "dim" }, (r.compare && r.compare.why) || "Not available for this request.")); return box; }
+    const out = h("div", {}), btn = h("button", { class: "btn ghost small", type: "button" }, "RUN THE FIXED PIPELINE ON THE SAME INPUT");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      out.replaceChildren(h("p", { class: "dim" }, "Running the fixed pipeline: every stage, always the large model, no retries. It may need to load the large model, which can take a minute…"));
+      try {
+        const res = await fetch("/api/compare", { method: "POST", headers: { ...HDR, "Content-Type": "application/json" }, body: JSON.stringify({ job: state.job }) });
+        const jj = await res.json(); if (!res.ok) throw new Error(jj.error || "The server refused.");
+        for (;;) {
+          await sleep(800); const v = await (await fetch("/api/job/" + state.job)).json(), c = v.compare;
+          if (!c || c.state === "running") continue; if (c.state === "error") throw new Error(c.error);
+          out.replaceChildren(compareTable(r, c.result)); break;
+        }
+      } catch (e) { out.replaceChildren(h("p", { class: "bad" }, e.message)); btn.disabled = false; }
+    });
+    box.append(btn, out); return box;
+  }
+
   function buildMore(box, r) {
     const m = r.metrics, rows = [];
     rows.push(h("h4", {}, "SUMMARY"), h("p", {}, r.planner));
     if (r.understanding) rows.push(h("p", { class: "dim" }, "Understood as: " + r.understanding));
     if (m.latency_s != null) rows.push(h("p", {}, "Time " + m.latency_s.toFixed(1) + " s · GPU time " + m.gpu_s.toFixed(1) + " s · " + m.steps + " step" + (m.steps === 1 ? "" : "s") + " · " + m.escalations + " escalation" + (m.escalations === 1 ? "" : "s")));
-    if (r.steps.length) rows.push(h("h4", {}, "THE PLAN"), ...r.steps.map((s) => h("p", {}, s.n + ". " + s.tool + ": " + s.what + (s.from.length ? "  (from " + s.from.join(", ") + ")" : "") + (s.params ? "  [" + s.params + "]" : ""))));
+    if (r.graph && r.graph.nodes.length) rows.push(h("h4", {}, "MODEL / TOOL GRAPH"), drawGraph(r.graph), h("p", { class: "dim" }, GRAPH_KEY));
+    if (r.steps.length) rows.push(h("h4", {}, "THE PLAN IN WORDS"), ...r.steps.map((s) => h("p", {}, s.n + ". " + s.tool + ": " + s.what + (s.from.length ? "  (from " + s.from.join(", ") + ")" : "") + (s.params ? "  [" + s.params + "]" : ""))));
     if (r.step_rows.length) {
       const cols = ["node", "tool", "status", "variant", "score", "latency ms", "why it stopped"];
       rows.push(h("h4", {}, "WHAT EACH STEP DID"), h("div", { class: "tablewrap" }, h("table", {}, h("tr", {}, cols.map((c) => h("th", {}, c))),
@@ -265,6 +342,7 @@
     if (r.seen.length) rows.push(h("h4", {}, "WHAT WAS SEEN IN THE FILES FIRST"), ...r.seen.flatMap((s) => [h("p", {}, s.file + ": " + s.what), h("pre", {}, s.text)]));
     if (r.files.length) rows.push(h("h4", {}, "FILES"), ...r.files.map((f) => h("p", { class: f.ok ? "good" : "bad" }, (f.ok ? "✓ " : "✗ ") + f.name + (f.ok ? "  " + f.kind + ", " + fmtSize(f.size) : "  " + f.reason))));
     if (r.notes.length) rows.push(h("h4", {}, "NOTES"), ...r.notes.map((s) => h("p", { class: "dim" }, s)));
+    if (r.ok) rows.push(h("h4", {}, "COMPARE WITH A FIXED PIPELINE"), compareBox(r));
     box.append(...rows);
   }
   $("#moreBtn").addEventListener("click", () => { const b = $("#more"); b.hidden = !b.hidden; $("#moreBtn").setAttribute("aria-expanded", String(!b.hidden)); if (!b.hidden) b.scrollIntoView({ block: "nearest" }); });

@@ -21,7 +21,7 @@ DEFAULTS: dict[str, Any] = {
     "tts": {"model": "kokoro-v1.0.onnx", "voices": "voices-v1.0.bin", "max_chars": 1200, "chunk_chars": 280},
     "imagegen": {"folder": "sd-turbo", "repo": "stabilityai/sd-turbo", "steps": 2, "size": 512, "offload": True, "free_gpu": True},
     "imageedit": {"engine": "pix2pix", "folder": "instruct-pix2pix", "repo": "timbrooks/instruct-pix2pix", "revision": "fp16", "steps": 20,
-                  "max_side": 512, "offload": True, "free_gpu": True,
+                  "max_side": 512, "offload": True, "free_gpu": True, "verify_with_vision": True,
                   "klein": {"folder": "flux2-klein-4b", "repo": "black-forest-labs/FLUX.2-klein-4B", "steps": 4, "max_side": 512}},
     "limits": {"max_audio_seconds": 600, "doc_pages": 100, "context_chars": 7000},
 }

@@ -1,4 +1,4 @@
-/* The play page: black, one centred stage, a pac-man that eats it, a loader, a minimal result. */
+/* The play page: black, one centred stage, a pac-man that eats it, a pixel pipeline loader, a minimal result. */
 body.app { background: #000; }
 #fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
 
@@ -67,8 +67,19 @@ body.eating #err { visibility: hidden; }
 
 /* LOADER */
 .loader { width: min(760px, 100%); text-align: center; }
-.loader canvas { display: block; margin: 0 auto 24px; }
-.working { font-size: 32px; color: var(--yellow); }
+.pipe { list-style: none; display: flex; justify-content: center; align-items: stretch; gap: 0; margin: 0 auto 40px; flex-wrap: wrap; }
+.pn { width: 104px; padding: 16px 4px 12px; margin: 4px 28px 4px 4px; position: relative; background: #05051a; color: var(--grey-dim); text-align: center;
+  box-shadow: 0 -4px 0 0 var(--grey-dim), 0 4px 0 0 var(--grey-dim), -4px 0 0 0 var(--grey-dim), 4px 0 0 0 var(--grey-dim); }
+.pn span { display: block; width: 32px; margin: 0 auto 12px; } .pn b { font-weight: normal; font-size: 16px; display: block; }
+.pn.on { color: var(--cyan); box-shadow: 0 -4px 0 0 var(--cyan), 0 4px 0 0 var(--cyan), -4px 0 0 0 var(--cyan), 4px 0 0 0 var(--cyan); }
+.pn.now { color: var(--yellow); box-shadow: 0 -4px 0 0 var(--yellow), 0 4px 0 0 var(--yellow), -4px 0 0 0 var(--yellow), 4px 0 0 0 var(--yellow); animation: blink .8s steps(1) infinite; }
+.pn:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 4px); top: 50%; width: 20px; height: 4px; margin-top: -2px;
+  background: repeating-linear-gradient(90deg, var(--grey-dim) 0 8px, transparent 8px 16px); }
+.pn.on:not(:last-child)::after { background: repeating-linear-gradient(90deg, var(--cyan) 0 8px, transparent 8px 16px); }
+.seg { display: flex; gap: 4px; justify-content: center; margin: 0 auto 32px; width: min(480px, 100%); }
+.seg i { flex: 1; height: 16px; background: #14143c; } .seg i.on { background: var(--cyan); }
+@media (max-width: 640px) { .pn { width: 88px; margin-right: 12px; } .pn:not(:last-child)::after { display: none; } }
+.working { font-size: 32px; color: var(--white); }
 .working .dots::after { content: ""; animation: dots 1.2s steps(1) infinite; }
 @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
 .clock { font-size: 24px; color: var(--cyan); margin-top: 16px; }
@@ -125,4 +136,21 @@ body.eating #err { visibility: hidden; }
   .bar.px { flex-wrap: wrap; } .bar textarea { font-size: 16px; line-height: 24px; flex-basis: 70%; } .bar .btn { width: 100%; margin: 8px 8px 12px; }
   .out { padding: 20px 16px; } .out.text .ans.big { font-size: 16px; line-height: 24px; }
   .topbar { padding: 12px; } .pillbox { right: 12px; }
+}
+.pn:last-child { margin-right: 4px; }
+
+/* plan graph + comparison inside DETAILS */
+.graphwrap { overflow-x: auto; padding: 8px 0 12px; margin: 4px 0; }
+.gsvg { display: block; image-rendering: pixelated; }
+.gsvg text { font: 16px "Unifont", "NR Pixel", monospace; fill: #f2f2ff; text-rendering: optimizeSpeed; }
+.gsvg text.sub { fill: #9a9ac4; }
+.more table.cmp th { color: var(--cyan); font-weight: normal; white-space: nowrap; } .more table.cmp td { white-space: pre-wrap; word-break: break-word; max-width: 300px; }
+.more .verdict { color: var(--yellow); margin: 12px 0; } .more .bad { color: var(--red); }
+.more .dim { color: var(--grey); }
+@media (max-width: 640px) {
+  .more table.cmp, .more table.cmp tbody, .more table.cmp tr, .more table.cmp th, .more table.cmp td { display: block; width: 100%; max-width: none; }
+  .more table.cmp tr.hd { display: none; }
+  .more table.cmp tr { margin-bottom: 16px; }
+  .more table.cmp td::before { content: attr(data-col) ": "; color: var(--grey); }
+  .more table.cmp td { overflow-wrap: anywhere; word-break: normal; }
 }

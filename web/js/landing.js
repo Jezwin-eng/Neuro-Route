@@ -1,4 +1,4 @@
-/* Landing page: logo, stars, the chase strip, the fixed-vs-routed demo, the charts and the count-up. No libraries, no network. */
+/* Landing page: hero diagram, the fixed-vs-routed demo, the charts and the count-up. No libraries, no network. */
 (function () {
   "use strict";
   const $ = (s, r) => (r || document).querySelector(s);
@@ -7,21 +7,12 @@
 
   PX.mountIcons();
 
-  /* ---- logo: a small chomping pac-man ---- */
+  /* ---- hero diagram: a light steps along input > plan > run > check > answer ---- */
   (function () {
-    const cv = $("#logo"), ctx = cv.getContext("2d"); ctx.imageSmoothingEnabled = false; let f = 0;
-    const draw = () => { ctx.clearRect(0, 0, 40, 40); PX.drawPac(ctx, 4, 4, 9, 4, f); };
-    draw(); if (!PX.reduced) setInterval(() => { f++; draw(); }, 160);
+    const nodes = [...document.querySelectorAll("#diagram .dn")]; let i = 0;
+    if (PX.reduced) { nodes.forEach((n) => n.classList.add("on")); return; }
+    setInterval(() => { i = (i + 1) % (nodes.length + 1); nodes.forEach((n, k) => n.classList.toggle("on", k < i || (i === 0 && k === 0))); }, 700);
   })();
-
-  PX.stars($("#stars"), 110);
-
-  /* ---- chase strip: canvas width is the page width, rounded to a multiple of 8 so the pixels stay square ---- */
-  const chase = $("#chase");
-  function sizeChase() { chase.width = Math.floor(chase.clientWidth / 8) * 8; if (PX.sizeChase) PX.sizeChase(); }
-  chase.width = Math.floor(chase.clientWidth / 8) * 8;
-  PX.chase(chase, { cell: 4 });
-  addEventListener("resize", sizeChase);
 
   /* ---- the demo. Plans follow what the rule planner and the fixed baseline really build (rules.py, baseline.py).
           The seconds are the measured averages per kind of task, not a prediction for any one request. ---- */
@@ -126,10 +117,11 @@
     const t = setInterval(() => { k++; node.textContent = fmt(target * k / steps); if (k >= steps) clearInterval(t); }, 50);
   }
   const seen = new WeakSet();
-  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting || seen.has(e.target)) return; seen.add(e.target);
-    if (e.target.dataset.count != null) countUp(e.target); else e.target.classList.add("in");
-  }), { threshold: 0.35 }) : null;
-  document.querySelectorAll("[data-count], .bars, .hbars").forEach((n) => { if (io) io.observe(n); else n.classList.add("in"); });
-  if (!io) document.querySelectorAll("[data-count]").forEach(countUp);
+  const reveal = (n) => { if (seen.has(n)) return; seen.add(n); if (n.dataset.count != null) countUp(n); else n.classList.add("in"); };
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) reveal(e.target); }), { threshold: 0.2 }) : null;
+  document.querySelectorAll("[data-count], .bars, .hbars").forEach((n) => {
+    if (!io || n.getBoundingClientRect().top < innerHeight) { reveal(n); return; }
+    if (n.dataset.count == null) n.classList.add("arm"); io.observe(n);
+  });
+  setTimeout(() => document.querySelectorAll(".arm:not(.in)").forEach((n) => n.classList.add("in")), 5000);   // never leave a chart empty (print, screenshots)
 })();

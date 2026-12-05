@@ -25,11 +25,59 @@ def safe_name(name: str, limit: int = 120) -> str:
     return base
 
 
+GENERATIVE = {"speak", "audio_effect", "generate_image", "edit_image"}      # the fixed pipeline has no stage that makes these
+
+
+def graph_of(plan: Any, job: Any, names: dict[str, str]) -> dict[str, Any]:
+    """The plan as nodes and edges for the page to draw. File inputs are nodes too. After a run each tool node carries its status,
+    time, score and the number of attempts (more than one = it escalated)."""
+    if plan is None:
+        return {"nodes": [], "edges": []}
+    recs = {n.id: n for n in job.nodes} if job is not None else {}
+    nodes: list[dict[str, Any]] = []
+    edges: list[list[str]] = []
+    seen: set[str] = set()
+    for n in plan.nodes:
+        for r in n.inputs:
+            if r.startswith("file:") and r not in seen:
+                seen.add(r)
+                nodes.append({"id": r, "kind": "file", "label": names.get(r[5:], r[5:])})
+    for n in plan.nodes:
+        rec = recs.get(n.id)
+        nodes.append({"id": n.id, "kind": "tool", "label": n.tool, "status": rec.status if rec else "",
+                      "ms": round(rec.latency_ms) if rec else None,
+                      "score": round(rec.score, 2) if rec is not None and rec.score is not None else None,
+                      "tries": len(rec.attempts) if rec else 0, "out": n.id in plan.outputs})
+        edges += [[r, n.id] for r in n.inputs]
+    return {"nodes": nodes, "edges": edges}
+
+
+def comparable(outcome: Outcome, system: Any) -> tuple[bool, str]:
+    """Can the same request be run through the fixed pipeline for a live side by side? (Not when it makes speech, sound or pictures.)"""
+    if outcome.plan is None or outcome.job is None:
+        return False, "Nothing ran, so there is nothing to compare."
+    if getattr(system, "client", None) is None:
+        return False, "The fixed pipeline needs the language-model client, which is not connected."
+    gen = sorted({n.tool for n in outcome.plan.nodes} & GENERATIVE)
+    if gen:
+        return False, f"The fixed pipeline has no stage that makes speech, sound or pictures ({', '.join(gen)}), so this cannot be compared."
+    return True, ""
+
+
+def fixed_payload(fo: Any, wall_s: float) -> dict[str, Any]:
+    """What the page shows for the fixed pipeline run: time, GPU time, the stages it ran, its answer and its graph."""
+    job = fo.job
+    names = {f.id: f.name for f in fo.ingest.files}
+    return {"ok": bool(fo.ok), "wall_s": round(wall_s, 2), "gpu_s": round(job.gpu_ms / 1000, 2) if job else 0.0,
+            "steps": len(job.nodes) if job else 0, "tools": fo.tools_run, "answer": (fo.text or "")[:4000],
+            "errors": [str(e)[:200] for e in fo.errors[:5]], "graph": graph_of(fo.plan, job, names)}
+
+
 def outputs_of(outcome: Outcome) -> list[ml.OutputItem]:
     return ml.describe_outputs(outcome)
 
 
-def payload(outcome: Outcome, system: Any, job_id: str) -> tuple[dict[str, Any], list[Path]]:
+def payload(outcome: Outcome, system: Any, job_id: str, wall_s: float | None = None) -> tuple[dict[str, Any], list[Path]]:
     """(what the page needs, the output files in order). File URLs are /api/file/<job>/<index>: the page never sees a server path."""
     out = outcome
     names = {f.id: f.name for f in out.ingest.files}
@@ -57,12 +105,15 @@ def payload(outcome: Outcome, system: Any, job_id: str) -> tuple[dict[str, Any],
         notes += list(out.job.notes)
     notes += list(out.ingest.warnings)
     notes = list(dict.fromkeys(notes))                 # the plan and the job often carry the same sentence
+    caveats = list(out.caveats)
+    if out.job is not None and any(n.tool == "edit_image" for n in out.job.nodes):
+        caveats.append("Picture edits are checked automatically, but no check is perfect. Look at the result before you rely on it.")
     data: dict[str, Any] = {
         "status": ml.status_kind(out),
         "ok": bool(out.ok),
         "message": out.message,
         "understanding": out.understanding,
-        "caveats": list(out.caveats),
+        "caveats": caveats,
         "planner": ml.planner_line(out),
         "flags": ml.flag_lines(out),
         "proposal": {"source": out.proposal.source, "instruction": out.proposal.instruction} if out.proposal else None,
@@ -76,5 +127,10 @@ def payload(outcome: Outcome, system: Any, job_id: str) -> tuple[dict[str, Any],
                  + [{"name": r.name, "reason": r.reason, "ok": False} for r in out.ingest.rejected],
         "notes": notes,
         "seen": ml.percept_rows(out),
+        "graph": graph_of(out.plan, out.job, names),
     }
+    ok, why = comparable(out, system)
+    data["compare"] = {"ok": ok, "why": why}
+    if wall_s is not None:
+        data["metrics"]["wall_s"] = round(wall_s, 2)
     return data, files

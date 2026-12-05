@@ -225,3 +225,66 @@ def test_safe_name(raw, want):
 def test_a_very_long_name_is_cut_but_keeps_its_extension():
     n = wl.safe_name("a" * 300 + ".png")
     assert len(n) <= 120 and n.endswith(".png")
+
+
+# ---- the plan graph and the live comparison ------------------------------------------------------------------------------------
+def test_the_result_carries_the_plan_as_a_graph_with_files_tools_edges_and_per_step_numbers(web):
+    st, up = web.upload("notes.txt", b"The vault code is 4417.")
+    st, r = web.jcall("POST", "/api/run", {"text": "What is the code?", "uploads": [up["id"]]})
+    res = web.wait(r["job"])["result"]
+    g = res["graph"]
+    kinds = [n["kind"] for n in g["nodes"]]
+    assert kinds[0] == "file" and g["nodes"][0]["label"] == "notes.txt" and kinds.count("tool") == res["metrics"]["steps"]
+    last = [n for n in g["nodes"] if n["kind"] == "tool"][-1]
+    assert last["label"] == "answer_text" and last["out"] is True and last["status"] == "passed" and last["ms"] >= 0 and last["tries"] >= 1
+    ids = {n["id"] for n in g["nodes"]}
+    assert g["edges"] and all(a in ids and b in ids for a, b in g["edges"])
+    assert res["metrics"]["wall_s"] >= 0
+
+
+def test_a_request_that_cannot_run_still_shows_what_was_planned_but_cannot_be_compared(web):
+    st, up = web.upload("p.png", __import__("test_ingest").png())
+    st, r = web.jcall("POST", "/api/run", {"text": "enhance this image to 4k and sharpen it", "uploads": [up["id"]]})
+    res = web.wait(r["job"])["result"]
+    tools = [n for n in res["graph"]["nodes"] if n["kind"] == "tool"]
+    assert res["ok"] is False and res["compare"]["ok"] is False
+    assert all(n["status"] == "" and n["ms"] is None for n in tools)                  # planned, never run: no status, no time
+    st, out = web.jcall("POST", "/api/compare", {"job": r["job"]})
+    assert st == 400 and out["error"]
+
+
+def test_speech_cannot_be_compared_because_the_fixed_pipeline_has_no_stage_that_makes_sound(web):
+    st, r = web.jcall("POST", "/api/run", {"text": "Say hello world in a girl voice"})
+    res = web.wait(r["job"])["result"]
+    assert res["compare"]["ok"] is False and "speech, sound or pictures" in res["compare"]["why"]
+
+
+def test_the_same_request_can_be_run_through_the_fixed_pipeline_and_timed(web):
+    st, up = web.upload("notes.txt", b"The vault code is 4417.")
+    st, r = web.jcall("POST", "/api/run", {"text": "What is the code?", "uploads": [up["id"]]})
+    res = web.wait(r["job"])["result"]
+    assert res["compare"] == {"ok": True, "why": ""}
+    st, out = web.jcall("POST", "/api/compare", {"job": r["job"]})
+    assert st == 200
+    for _ in range(100):
+        view = web.jcall("GET", f"/api/job/{r['job']}")[1]
+        if view["compare"]["state"] != "running":
+            break
+        time.sleep(0.05)
+    f = view["compare"]["result"]
+    assert view["compare"]["state"] == "done" and f["ok"] and f["tools"] == ["extract_document", "answer_text"] and f["answer"] == "The answer."
+    assert f["wall_s"] >= 0 and f["steps"] == 2 and [n["kind"] for n in f["graph"]["nodes"]] == ["file", "tool", "tool"]
+    assert str(web.app.jobs_dir) not in json.dumps(f)
+
+
+def test_a_comparison_needs_a_finished_job_the_pages_header_and_a_free_gpu(web):
+    assert web.call("POST", "/api/compare", b'{"job":"0123456789ab"}')[0] == 403
+    assert web.jcall("POST", "/api/compare", {"job": "nope"})[0] == 400
+    assert web.jcall("POST", "/api/compare", {"job": "0123456789ab"})[0] == 404
+    st, r = web.jcall("POST", "/api/run", {"text": "What is the capital of France?"})
+    web.wait(r["job"])
+    web.app._busy.acquire()
+    try:
+        assert web.jcall("POST", "/api/compare", {"job": r["job"]})[0] == 409
+    finally:
+        web.app._busy.release()

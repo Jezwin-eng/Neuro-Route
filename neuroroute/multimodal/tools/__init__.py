@@ -73,7 +73,8 @@ def build_tools(registry: Registry, mm: dict[str, Any], client=None, router=None
     if edit is not None:
         url = mm["ollama_url"]
         t["edit_image"] = make_edit_image(registry["edit_image"], edit, active["steps"], active["max_side"],
-                                          before=(lambda: unload_ollama_models(url)) if ie.get("free_gpu", True) and eng.get("imageedit") is None else None)
+                                          before=(lambda: unload_ollama_models(url)) if ie.get("free_gpu", True) and eng.get("imageedit") is None else None,
+                                          judge=vis if ie.get("verify_with_vision", True) else None)
     if client is not None:
         t["combine"] = make_combine(registry["combine"], client, lim["context_chars"])
         if router is not None:
