@@ -403,8 +403,6 @@ def make_edit_image(spec: ToolSpec, engine: EditEngine, steps: int = 20, max_sid
                     **({"image_guidance": image_guidance, "guidance": guidance} if getattr(engine, "USES_GUIDANCE", True) else {}),
                     **({"unloaded": unloaded} if unloaded else {}))
         value_meta: dict[str, Any] = {"instruction": meta["instruction"], "size": size, "check_score": best[0], "rounds": log}
-        if judge is not None and best[0] >= 0.5 and best[2] == "unsure":
-            value_meta["note"] = "The checking model could not give a clear answer about this picture, so it is passed on the pixel check only. Look at it before you rely on it."
         if best[0] < 0.5:                                       # only a WARNING goes on the picture; a success after retries is told in the caveat line and DETAILS
             tail = f" ({stopped})" if stopped else ""
             value_meta["note"] = (f"Tried {n} time{'s' if n != 1 else ''}{tail} and the check still could not see the change that was asked for. "

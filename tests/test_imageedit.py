@@ -693,9 +693,9 @@ def test_a_description_that_echoes_the_instruction_or_repeats_itself_is_not_used
     assert verdict is None and not j.texts and "not usable" in raw                              # the comparison is never asked on junk
 
 
-def test_the_original_is_described_once_across_rounds_and_an_unusable_check_is_flagged_not_trusted(tmp_path):
+def test_an_unusable_check_is_marked_unsure_in_the_details_and_leaves_the_pixel_check_to_decide(tmp_path):
     good = "Two monkeys sit on a branch above a wooden sign in a green forest. COUNT: 2"
     j = TextJudge([good, "The instruction is about monkeys, it says add one."], ["VERDICT: YES"])
     res = judged_run(FakeEdit(), j, tmp_path)
     n = res.nodes[0]
-    assert [a["check"] for a in n.attempts] == ["unsure"] and "could not give a clear answer" in res.values["n1"].meta["note"]
+    assert [a["check"] for a in n.attempts] == ["unsure"] and "note" not in res.values["n1"].meta      # said in DETAILS, not as a warning on the picture
