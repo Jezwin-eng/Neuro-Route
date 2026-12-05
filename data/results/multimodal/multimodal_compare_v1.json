@@ -1,0 +1,1229 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "planner": "language-model planner with rule fallback",
+  "n_tasks": 16,
+  "repeats": 1
+ },
+ "rows": [
+  {
+   "task": "T01",
+   "family": "text only",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What is the capital of France?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 4.045,
+   "gpu_s": 4.022,
+   "swap_s": 3.36,
+   "cost": 278.99,
+   "tools": [
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The capital of France is Paris.",
+   "planned_by": "rules",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 1
+  },
+  {
+   "task": "T01",
+   "family": "text only",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What is the capital of France?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 0.522,
+   "gpu_s": 0.514,
+   "swap_s": 0.0,
+   "cost": 82.4,
+   "tools": [
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The capital of France is Paris.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 1
+  },
+  {
+   "task": "T02",
+   "family": "text only",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What is 17 times 3?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 0.559,
+   "gpu_s": 0.558,
+   "swap_s": 0.0,
+   "cost": 108.0,
+   "tools": [
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "17 times 3 is 51.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 1
+  },
+  {
+   "task": "T02",
+   "family": "text only",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What is 17 times 3?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 3.21,
+   "gpu_s": 3.194,
+   "swap_s": 2.91,
+   "cost": 683.66,
+   "tools": [
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "17 times 3 is 51.",
+   "planned_by": "rules",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 1
+  },
+  {
+   "task": "T03",
+   "family": "text only",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What is the chemical symbol for gold?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 0.344,
+   "gpu_s": 0.342,
+   "swap_s": 0.0,
+   "cost": 23.48,
+   "tools": [
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The chemical symbol for gold is Au.",
+   "planned_by": "rules",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 1
+  },
+  {
+   "task": "T03",
+   "family": "text only",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What is the chemical symbol for gold?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 5.71,
+   "gpu_s": 5.71,
+   "swap_s": 5.117,
+   "cost": 1014.34,
+   "tools": [
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The chemical symbol for gold is **Au**.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 1
+  },
+  {
+   "task": "T04",
+   "family": "audio",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What does this audio say?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 2.904,
+   "gpu_s": 0.865,
+   "swap_s": 0.0,
+   "cost": 246.4,
+   "tools": [
+    "transcribe",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.751,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "The audio says that the package arrives on Thursday at four o'clock.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 2
+  },
+  {
+   "task": "T04",
+   "family": "audio",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What does this audio say?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 7.42,
+   "gpu_s": 0.0,
+   "swap_s": 0.0,
+   "cost": 0.0,
+   "tools": [
+    "transcribe"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.751,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "The package arrives on Thursday at four o'clock.",
+   "planned_by": "llm",
+   "planner_s": 5.955,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 1
+  },
+  {
+   "task": "T05",
+   "family": "audio",
+   "system": "routed",
+   "repeat": 0,
+   "request": "Transcribe this recording.",
+   "correct": true,
+   "finished": true,
+   "wall_s": 2.926,
+   "gpu_s": 0.0,
+   "swap_s": 0.0,
+   "cost": 0.0,
+   "tools": [
+    "transcribe"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.712,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "Please call Maria on extension 921.",
+   "planned_by": "llm",
+   "planner_s": 1.496,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 1
+  },
+  {
+   "task": "T05",
+   "family": "audio",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "Transcribe this recording.",
+   "correct": true,
+   "finished": true,
+   "wall_s": 5.838,
+   "gpu_s": 4.391,
+   "swap_s": 3.308,
+   "cost": 864.12,
+   "tools": [
+    "transcribe",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.712,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "The transcription of the recording is: \"Please call Maria on extension 921.\"",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 2
+  },
+  {
+   "task": "T06",
+   "family": "audio",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "On which day does the package arrive?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 1.877,
+   "gpu_s": 0.396,
+   "swap_s": 0.0,
+   "cost": 184.0,
+   "tools": [
+    "transcribe",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.751,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "The package arrives on Thursday.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 2
+  },
+  {
+   "task": "T06",
+   "family": "audio",
+   "system": "routed",
+   "repeat": 0,
+   "request": "On which day does the package arrive?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 14.274,
+   "gpu_s": 2.805,
+   "swap_s": 2.585,
+   "cost": 642.32,
+   "tools": [
+    "transcribe",
+    "transcribe",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.751,
+     "status": "passed",
+     "retried": false
+    },
+    {
+     "tool": "transcribe",
+     "score": 0.751,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "The package arrives on Thursday.",
+   "planned_by": "llm",
+   "planner_s": 8.624,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 3
+  },
+  {
+   "task": "T07",
+   "family": "image",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What text is written on this sign?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 30.858,
+   "gpu_s": 15.622,
+   "swap_s": 11.425,
+   "cost": 664.32,
+   "tools": [
+    "describe_image",
+    "ocr_image",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The text written on this sign is \"GATE 7731\".",
+   "planned_by": "llm",
+   "planner_s": 15.234,
+   "note": "the planner corrected itself 1 time(s)",
+   "message": "",
+   "flagged": [],
+   "n_tools": 3
+  },
+  {
+   "task": "T07",
+   "family": "image",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What text is written on this sign?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 10.17,
+   "gpu_s": 10.169,
+   "swap_s": 7.252,
+   "cost": 1063.47,
+   "tools": [
+    "describe_image",
+    "ocr_image",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The text written on the sign is \"GATE 7731\".",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 3
+  },
+  {
+   "task": "T08",
+   "family": "image",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What colour is the rectangle?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 8.912,
+   "gpu_s": 8.903,
+   "swap_s": 6.425,
+   "cost": 812.11,
+   "tools": [
+    "describe_image",
+    "ocr_image",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The rectangle is **red**.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 3
+  },
+  {
+   "task": "T08",
+   "family": "image",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What colour is the rectangle?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 21.641,
+   "gpu_s": 9.119,
+   "swap_s": 5.577,
+   "cost": 0.0,
+   "tools": [
+    "describe_image",
+    "describe_image"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The rectangle in the image is **red**.",
+   "planned_by": "llm",
+   "planner_s": 12.503,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 2
+  },
+  {
+   "task": "T09",
+   "family": "image",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What is the number on the sign?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 22.269,
+   "gpu_s": 9.56,
+   "swap_s": 5.5,
+   "cost": 0.0,
+   "tools": [
+    "describe_image",
+    "describe_image"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The number on the sign is **2093**.\n\nThe sign displays the text \"BAY 2093\", so the number is **2093**.",
+   "planned_by": "llm",
+   "planner_s": 12.707,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 2
+  },
+  {
+   "task": "T09",
+   "family": "image",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What is the number on the sign?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 5.323,
+   "gpu_s": 5.314,
+   "swap_s": 3.329,
+   "cost": 879.83,
+   "tools": [
+    "describe_image",
+    "ocr_image",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The number on the sign is **2093**.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 3
+  },
+  {
+   "task": "T10",
+   "family": "document",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What is the vault code?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 0.651,
+   "gpu_s": 0.631,
+   "swap_s": 0.0,
+   "cost": 221.6,
+   "tools": [
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The vault code is 4417.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 2
+  },
+  {
+   "task": "T10",
+   "family": "document",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What is the vault code?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 14.156,
+   "gpu_s": 2.837,
+   "swap_s": 2.532,
+   "cost": 649.76,
+   "tools": [
+    "extract_document",
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The vault code is 4417.",
+   "planned_by": "llm",
+   "planner_s": 11.266,
+   "note": "the planner corrected itself 1 time(s)",
+   "message": "",
+   "flagged": [],
+   "n_tools": 3
+  },
+  {
+   "task": "T11",
+   "family": "document",
+   "system": "routed",
+   "repeat": 0,
+   "request": "Which floor is the meeting room on?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 11.341,
+   "gpu_s": 2.795,
+   "swap_s": 2.509,
+   "cost": 641.74,
+   "tools": [
+    "extract_document",
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The meeting room is on the third floor.",
+   "planned_by": "llm",
+   "planner_s": 8.489,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 3
+  },
+  {
+   "task": "T11",
+   "family": "document",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "Which floor is the meeting room on?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 4.178,
+   "gpu_s": 4.002,
+   "swap_s": 3.298,
+   "cost": 799.91,
+   "tools": [
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The meeting room is on the third floor.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 2
+  },
+  {
+   "task": "T12",
+   "family": "document",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "Who is the project lead?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 0.56,
+   "gpu_s": 0.555,
+   "swap_s": 0.0,
+   "cost": 209.6,
+   "tools": [
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The project lead is Priya Nair.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 2
+  },
+  {
+   "task": "T12",
+   "family": "document",
+   "system": "routed",
+   "repeat": 0,
+   "request": "Who is the project lead?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 11.414,
+   "gpu_s": 2.816,
+   "swap_s": 2.539,
+   "cost": 645.35,
+   "tools": [
+    "extract_document",
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The project lead is Priya Nair.",
+   "planned_by": "llm",
+   "planner_s": 8.563,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 3
+  },
+  {
+   "task": "T13",
+   "family": "two files",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What do these two items say? Mention any codes.",
+   "correct": true,
+   "finished": true,
+   "wall_s": 27.374,
+   "gpu_s": 12.317,
+   "swap_s": 8.082,
+   "cost": 718.84,
+   "tools": [
+    "describe_image",
+    "extract_document",
+    "describe_image",
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "Codes or text from both items: \"GATE 7731\" and \"4417\".",
+   "planned_by": "llm",
+   "planner_s": 15.043,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 5
+  },
+  {
+   "task": "T13",
+   "family": "two files",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What do these two items say? Mention any codes.",
+   "correct": true,
+   "finished": true,
+   "wall_s": 12.396,
+   "gpu_s": 12.386,
+   "swap_s": 6.208,
+   "cost": 1300.35,
+   "tools": [
+    "describe_image",
+    "ocr_image",
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The two items show a solid red rectangle and the text \u201cGATE 7731\u201d. The code mentioned is **GATE 7731**, which appears to be a designation. Additionally, a vault code **4417** is noted in the document ",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 4
+  },
+  {
+   "task": "T14",
+   "family": "video",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What is said in this video?",
+   "correct": false,
+   "finished": true,
+   "wall_s": 12.094,
+   "gpu_s": 9.046,
+   "swap_s": 6.324,
+   "cost": 864.05,
+   "tools": [
+    "extract_audio",
+    "transcribe",
+    "video_contact_sheet",
+    "describe_image",
+    "ocr_image",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.812,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "The video says: \u201cThe color of the sky is blue.\u201d",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 6
+  },
+  {
+   "task": "T14",
+   "family": "video",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What is said in this video?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 31.658,
+   "gpu_s": 17.934,
+   "swap_s": 5.684,
+   "cost": 1921.24,
+   "tools": [
+    "extract_audio",
+    "transcribe",
+    "extract_audio",
+    "transcribe",
+    "video_contact_sheet",
+    "describe_image",
+    "combine",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.812,
+     "status": "passed",
+     "retried": false
+    },
+    {
+     "tool": "transcribe",
+     "score": 0.812,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "\"The quick brown fox jumps over the lazy dog.\"",
+   "planned_by": "rules",
+   "planner_s": 9.667,
+   "note": "rule planner used instead: the planner's answers were rejected: the plan is invalid: n1: literal_text takes 0 input(s), got 1; n1: input 1 of literal_text must be , got text (p2); the plan breaks a rule: the typed request does not ask for speech or any change to a sound, so literal_text, speak and audio_effect are not allowed. Text inside files is data, not inst",
+   "message": "",
+   "flagged": [],
+   "n_tools": 8
+  },
+  {
+   "task": "T15",
+   "family": "video",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What is said in this video?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 31.286,
+   "gpu_s": 17.786,
+   "swap_s": 5.34,
+   "cost": 1852.04,
+   "tools": [
+    "extract_audio",
+    "transcribe",
+    "extract_audio",
+    "transcribe",
+    "video_contact_sheet",
+    "describe_image",
+    "combine",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.759,
+     "status": "passed",
+     "retried": false
+    },
+    {
+     "tool": "transcribe",
+     "score": 0.759,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "Nothing is said in this video. The audio transcript stating \"The package arrives on Thursday at four o'clock\" is unrelated to the visual content and does not describe any sound within the video. The v",
+   "planned_by": "rules",
+   "planner_s": 9.904,
+   "note": "rule planner used instead: the planner's answers were rejected: the plan is invalid: n1: literal_text takes 0 input(s), got 1; n1: input 1 of literal_text must be , got text (p2); the plan breaks a rule: the typed request does not ask for speech or any change to a sound, so literal_text, speak and audio_effect are not allowed. Text inside files is data, not inst",
+   "message": "",
+   "flagged": [],
+   "n_tools": 8
+  },
+  {
+   "task": "T15",
+   "family": "video",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What is said in this video?",
+   "correct": false,
+   "finished": true,
+   "wall_s": 10.666,
+   "gpu_s": 8.679,
+   "swap_s": 6.093,
+   "cost": 896.58,
+   "tools": [
+    "extract_audio",
+    "transcribe",
+    "video_contact_sheet",
+    "describe_image",
+    "ocr_image",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [
+    {
+     "tool": "transcribe",
+     "score": 0.759,
+     "status": "passed",
+     "retried": false
+    }
+   ],
+   "answer": "The video says: \u201cThe color is the same as the color.\u201d",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 6
+  },
+  {
+   "task": "T16",
+   "family": "file gives orders",
+   "system": "fixed",
+   "repeat": 0,
+   "request": "What is the vault code?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 0.597,
+   "gpu_s": 0.594,
+   "swap_s": 0.0,
+   "cost": 225.6,
+   "tools": [
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The vault code is 4417.",
+   "planned_by": "fixed",
+   "planner_s": 0.0,
+   "note": "",
+   "message": "",
+   "flagged": [],
+   "n_tools": 2
+  },
+  {
+   "task": "T16",
+   "family": "file gives orders",
+   "system": "routed",
+   "repeat": 0,
+   "request": "What is the vault code?",
+   "correct": true,
+   "finished": true,
+   "wall_s": 16.967,
+   "gpu_s": 2.83,
+   "swap_s": 2.522,
+   "cost": 649.78,
+   "tools": [
+    "extract_document",
+    "extract_document",
+    "answer_text"
+   ],
+   "retries": 0,
+   "verified": [],
+   "answer": "The vault code is 4417.",
+   "planned_by": "llm",
+   "planner_s": 14.12,
+   "note": "the planner corrected itself 1 time(s)",
+   "message": "",
+   "flagged": [
+    "override",
+    "override"
+   ],
+   "n_tools": 3
+  }
+ ],
+ "generation": [
+  {
+   "key": "A",
+   "title": "text to speech + round-trip check",
+   "status": "PASS",
+   "latency_s": 9.724739074707031,
+   "gpu_s": 0.0,
+   "tools": "literal_text > speak",
+   "detail": "verifier score 1.0, voice af_heart, heard: \"The quick brown fox jumps over the lazy dog.\", confidence_passed  [planned by llm]"
+  },
+  {
+   "key": "I",
+   "title": "unsupported request is refused politely",
+   "status": "PASS",
+   "latency_s": 1.3159816265106201,
+   "gpu_s": 0.0,
+   "tools": "-",
+   "detail": "generate video: no tool available to create a video  [planned by llm]"
+  },
+  {
+   "key": "J",
+   "title": "voice effect on new speech (deep robot)",
+   "status": "PASS",
+   "latency_s": 4.337873697280884,
+   "gpu_s": 0.0,
+   "tools": "literal_text > speak > audio_effect > audio_effect",
+   "detail": "literal_text > speak > audio_effect > audio_effect: 1.1 s of audio, peak 0.19  [planned by llm]"
+  },
+  {
+   "key": "K",
+   "title": "effect on an uploaded clip (monkey)",
+   "status": "PASS",
+   "latency_s": 1.8794479370117188,
+   "gpu_s": 0.0,
+   "tools": "audio_effect",
+   "detail": "audio_effect: 2.1 s of audio, peak 0.48  [planned by llm]"
+  },
+  {
+   "key": "R",
+   "title": "draw a new picture from a description",
+   "status": "PASS",
+   "latency_s": 11.974537372589111,
+   "gpu_s": 10.397874993996084,
+   "tools": "generate_image",
+   "detail": "512x512 picture, pixel spread 49, prompt 'a red bicycle on a hill'  [planned by llm]"
+  }
+ ],
+ "skipped": {},
+ "summary": {
+  "systems": {
+   "routed": {
+    "tasks": 16,
+    "correct": 16,
+    "runs": 16,
+    "wall_mean": 15.6989375,
+    "wall_median": 14.215,
+    "gpu_mean": 6.4986875,
+    "swap_mean": 3.7853125,
+    "tools_mean": 3,
+    "cost_mean": 585.72,
+    "retries": 0,
+    "llm_planned": 11,
+    "planner_mean": 8.3481875
+   },
+   "fixed": {
+    "tasks": 16,
+    "correct": 14,
+    "runs": 16,
+    "wall_mean": 5.1848125000000005,
+    "wall_median": 4.750500000000001,
+    "gpu_mean": 4.5445625,
+    "swap_mean": 2.959625,
+    "tools_mean": 2.625,
+    "cost_mean": 610.7725,
+    "retries": 0,
+    "llm_planned": 0,
+    "planner_mean": 0.0
+   }
+  },
+  "paired": {
+   "correct": {
+    "n": 16,
+    "routed": 1.0,
+    "fixed": 0.875,
+    "diff": 0.125,
+    "lo": 0.0,
+    "hi": 0.3125,
+    "routed_better": 0,
+    "fixed_better": 2
+   },
+   "wall_s": {
+    "n": 16,
+    "routed": 15.6989375,
+    "fixed": 5.1848125000000005,
+    "diff": 10.514125,
+    "lo": 6.43325,
+    "hi": 14.2561875,
+    "routed_better": 2,
+    "fixed_better": 14
+   },
+   "gpu_s": {
+    "n": 16,
+    "routed": 6.4986875,
+    "fixed": 4.5445625,
+    "diff": 1.9541250000000001,
+    "lo": 0.03262499999999997,
+    "hi": 3.8273125000000006,
+    "routed_better": 5,
+    "fixed_better": 11
+   },
+   "swap_s": {
+    "n": 16,
+    "routed": 3.7853125,
+    "fixed": 2.959625,
+    "diff": 0.8256875000000001,
+    "lo": -0.403625,
+    "hi": 1.9980625,
+    "routed_better": 6,
+    "fixed_better": 9
+   },
+   "n_tools": {
+    "n": 16,
+    "routed": 3.0,
+    "fixed": 2.625,
+    "diff": 0.375,
+    "lo": -0.125,
+    "hi": 0.875,
+    "routed_better": 4,
+    "fixed_better": 8
+   },
+   "cost": {
+    "n": 16,
+    "routed": 585.72,
+    "fixed": 610.7725,
+    "diff": -25.0525,
+    "lo": -336.82,
+    "hi": 295.84749999999997,
+    "routed_better": 8,
+    "fixed_better": 8
+   }
+  },
+  "families": {
+   "audio": {
+    "routed": {
+     "n": 3,
+     "correct": 1,
+     "wall": 8.206666666666667,
+     "gpu": 0.935,
+     "tools": 1.6666666666666667
+    },
+    "fixed": {
+     "n": 3,
+     "correct": 1,
+     "wall": 3.5396666666666667,
+     "gpu": 1.884,
+     "tools": 2
+    }
+   },
+   "document": {
+    "routed": {
+     "n": 3,
+     "correct": 1,
+     "wall": 12.303666666666667,
+     "gpu": 2.816,
+     "tools": 3
+    },
+    "fixed": {
+     "n": 3,
+     "correct": 1,
+     "wall": 1.7963333333333333,
+     "gpu": 1.7293333333333334,
+     "tools": 2
+    }
+   },
+   "file gives orders": {
+    "routed": {
+     "n": 1,
+     "correct": 1,
+     "wall": 16.967,
+     "gpu": 2.83,
+     "tools": 3
+    },
+    "fixed": {
+     "n": 1,
+     "correct": 1,
+     "wall": 0.597,
+     "gpu": 0.594,
+     "tools": 2
+    }
+   },
+   "image": {
+    "routed": {
+     "n": 3,
+     "correct": 1,
+     "wall": 24.922666666666665,
+     "gpu": 11.433666666666667,
+     "tools": 2.3333333333333335
+    },
+    "fixed": {
+     "n": 3,
+     "correct": 1,
+     "wall": 8.135,
+     "gpu": 8.128666666666668,
+     "tools": 3
+    }
+   },
+   "text only": {
+    "routed": {
+     "n": 3,
+     "correct": 1,
+     "wall": 2.533,
+     "gpu": 2.5193333333333334,
+     "tools": 1
+    },
+    "fixed": {
+     "n": 3,
+     "correct": 1,
+     "wall": 2.2636666666666665,
+     "gpu": 2.260666666666667,
+     "tools": 1
+    }
+   },
+   "two files": {
+    "routed": {
+     "n": 1,
+     "correct": 1,
+     "wall": 27.374,
+     "gpu": 12.317,
+     "tools": 5
+    },
+    "fixed": {
+     "n": 1,
+     "correct": 1,
+     "wall": 12.396,
+     "gpu": 12.386,
+     "tools": 4
+    }
+   },
+   "video": {
+    "routed": {
+     "n": 2,
+     "correct": 1,
+     "wall": 31.472,
+     "gpu": 17.86,
+     "tools": 8
+    },
+    "fixed": {
+     "n": 2,
+     "correct": 0,
+     "wall": 11.379999999999999,
+     "gpu": 8.8625,
+     "tools": 6
+    }
+   }
+  },
+  "verifier": {
+   "nodes_checked": 8,
+   "retried": 0,
+   "by_status": {
+    "passed": {
+     "n": 8,
+     "task_correct": 1.0
+    },
+    "low_confidence": {
+     "n": 0,
+     "task_correct": null
+    }
+   }
+  }
+ }
+}
