@@ -1,0 +1,44 @@
+# Settings for the multimodal tools. Anything omitted falls back to the defaults in neuroroute/multimodal/config.py.
+models_dir: models            # kokoro files and the whisper cache live here (git-ignored); fetch with scripts/fetch_models.py
+ollama_url: http://localhost:11434
+
+vision:
+  model: qwen3-vl:4b-instruct # Ollama model for describe_image (the -instruct tag does not think; plain qwen3-vl:4b does)
+  max_side: 1024              # images are shrunk so the longest side is at most this many pixels
+  num_predict: 400
+  keep_alive: 2m              # how long Ollama keeps it resident afterwards
+  timeout_s: 180
+
+planner:
+  enabled: true               # false = rules only (no language-model planner)
+  model: qwen3:4b-instruct-2507-q4_K_M   # Ollama model that writes the plan (JSON constrained to the tool list)
+  num_ctx: 8192
+  num_predict: 1200
+  keep_alive: 5m
+  timeout_s: 120
+  peek_chars: 700             # how much text from each file the planner may see
+
+asr:
+  device: cpu
+  compute_type: int8
+  sizes: {small: small, medium: medium}   # ladder variant -> faster-whisper model size
+  verify_size: base.en                    # model used to check text-to-speech output by transcribing it again
+
+tts:
+  model: kokoro-v1.0.onnx     # kokoro-v1.0.int8.onnx is smaller and faster, slightly lower quality
+  voices: voices-v1.0.bin
+  max_chars: 1200
+  chunk_chars: 280
+
+imagegen:                      # text to image (SD-Turbo). Needs: uv add torch diffusers transformers accelerate; then python scripts/fetch_models.py --image
+  folder: sd-turbo             # under models_dir
+  repo: stabilityai/sd-turbo   # where fetch_models.py downloads it from (Hugging Face)
+  steps: 2                     # SD-Turbo is made for 1-4 steps
+  size: 512                    # pixels, square
+  offload: true                # keep only the running part in GPU memory (slower, but fits next to the Ollama models on 6 GB)
+  free_gpu: true               # unload Ollama's models (planner, vision) before drawing so the picture has the GPU to itself; they reload on next use
+
+limits:
+  max_audio_seconds: 600      # audio longer than this is cut for transcription (the result says so)
+  doc_pages: 100
+  context_chars: 7000         # text handed to the language model as context (longer is cut, and the result says so)

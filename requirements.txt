@@ -1,10 +1,17 @@
-# Phase 0 (current)
+# NeuroRoute: install with   pip install -r requirements.txt && pip install -e .
+# Also needed outside pip: Ollama (https://ollama.com) with the models listed in README.md, and ffmpeg.
 pyyaml>=6
+numpy>=1.26
+pillow>=10
+matplotlib>=3.8
+streamlit>=1.35
+pypdf>=4
+python-docx>=1
+faster-whisper             # speech to text (Whisper, CPU int8)
+kokoro-onnx                # text to speech
+huggingface_hub           # model downloads (scripts/fetch_models.py)
 pytest>=7
 
-# Added as later phases land (kept here so the plan is visible):
-# numpy, scikit-learn        - Tier-1 gate classifier, confidence fusion
-# sentence-transformers      - embedder (MiniLM-class)
-# faiss-cpu                  - retriever index
-# streamlit, matplotlib      - demo UI and result plots
-# pytesseract / openai-whisper (or faster-whisper) - optional modality preprocessors
+# Optional: drawing new pictures (generate_image, SD-Turbo). Without these the tool is simply not offered.
+#   pip install torch diffusers transformers accelerate
+#   python scripts/fetch_models.py --image

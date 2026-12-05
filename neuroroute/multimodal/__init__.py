@@ -1,0 +1,1 @@
+"""Multimodal front door: safe ingest of uploaded files (see ingest.py)."""

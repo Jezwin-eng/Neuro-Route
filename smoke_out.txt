@@ -1,0 +1,32 @@
+working directory (outputs are kept here): /tmp/neuroroute_smoke_j0bv7ypj
+
+  key status  time s  gpu s  scenario / plan
+  A   PASS       2.0    0.0  text to speech + round-trip check
+                              plan: literal_text > speak
+                              verifier score 1.0, voice af_heart, heard: "The quick brown fox jumps over the lazy dog.", confidence_passed
+  B   PASS       1.9    0.0  speech to text
+                              plan: transcribe
+                              Done. | answer: 'The quick brown fox jumps over the lazy dog.'
+  C   PASS       5.9    5.8  image question (vision model)
+                              plan: describe_image
+                              Done. | answer: 'The text written in the image is "NEUROROUTE 4417", and the colour of the rectangle is red.'
+  D   PASS       2.9    2.8  document question
+                              plan: extract_document > answer_text
+                              Done. | answer: 'The vault code is 4417.'
+  E   PASS      44.2   42.1  video (frames + audio track)
+                              plan: extract_audio > transcribe > video_contact_sheet > describe_image > combine
+                              Done. | answer: 'The video depicts evenly spaced frames of a static color bar test pattern, showing vertical stripes (cyan, magenta, yellow, green, red, blue, black, white) and '
+  F   PASS      12.2   12.2  several files at once
+                              plan: describe_image > extract_document > answer_text
+                              Done. | answer: 'The two items say: "NEUROROUTE 4417" and the vault code is 4417. The code mentioned is 4417.'
+  G   PASS       0.9    0.3  zip bomb is refused
+                              plan: answer_text
+                              rejected as a possible decompression bomb: archive expands past the size/ratio limit
+  H   PASS       0.2    0.2  plain text question (the text router)
+                              plan: answer_text
+                              Done. | answer: 'The capital of France is Paris.'
+  I   PASS       0.0    0.0  unsupported request is refused politely
+                              plan: -
+                              I cannot generate video.
+
+9 passed, 0 failed, 0 skipped

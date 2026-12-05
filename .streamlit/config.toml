@@ -1,0 +1,10 @@
+[server]
+maxUploadSize = 500        # MB per file; the safe-ingest limits still apply to everything that is uploaded
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#4cc9a4"

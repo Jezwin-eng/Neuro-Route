@@ -12,3 +12,8 @@ data/cache/
 *.sqlite
 
 # measurements.json IS committed: it documents the hardware results
+
+
+
+models/
+mm_jobs/
