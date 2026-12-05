@@ -15,3 +15,8 @@ pytest>=7
 # Optional: drawing new pictures (generate_image, SD-Turbo). Without these the tool is simply not offered.
 #   pip install torch diffusers transformers accelerate
 #   python scripts/fetch_models.py --image
+
+# Optional: picture editing (edit_image, beta). FLUX.2 klein 4B in 4 bits needs a recent diffusers and bitsandbytes. Without these the tool is simply not offered.
+#   pip install -U torch diffusers transformers accelerate bitsandbytes
+#   python scripts/fetch_models.py --edit-klein      # about 16 GB
+#   (fallback engine, about 2 GB: python scripts/fetch_models.py --edit, then imageedit.engine: pix2pix in multimodal.yaml)

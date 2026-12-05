@@ -2,7 +2,7 @@
 
 **Self-optimizing AI inference: a per-request computational pathway instead of one fixed model.**
 
-For every request NeuroRoute decides which models and tools run, in what order, whether to retrieve, whether to check the result, how much time to spend, and when to stop. If a step is not trusted it retries one rung up, and it says what it did. Everything runs locally (Ollama, faster-whisper, Kokoro, SD-Turbo, ffmpeg) on a 6 GB GPU. No cloud APIs.
+For every request NeuroRoute decides which models and tools run, in what order, whether to retrieve, whether to check the result, how much time to spend, and when to stop. If a step is not trusted it retries one rung up (for a picture edit: it looks at the result and tries again with a more specific instruction), and it says what it did. Everything runs locally (Ollama, faster-whisper, Kokoro, SD-Turbo, ffmpeg) on a 6 GB GPU. No cloud APIs.
 
 Built for the SpectoV National Hackathon (SNH '26), AI track. Solo entry. It has two lanes:
 
@@ -16,8 +16,8 @@ Built for the SpectoV National Hackathon (SNH '26), AI track. Solo entry. It has
 | Input, complexity estimator | Tier-1 gate for text; for the app, the request gate and planner (`neuroroute/multimodal/pipeline.py`, `planner.py`, `rules.py`) |
 | Model / tool graph generation | A JSON plan (a DAG of tools) written by the language-model planner or the deterministic rule planner, then validated (`graph.py`) |
 | Execution | `runner.py`: dependency order grouped by model, per-node trace |
-| Confidence check | Per tool: transcript confidence, text-to-speech read back by speech recognition, picture-spread check, output checks; for text, fused answer signals |
-| Escalation / termination | Retry one rung up (for example Whisper small to medium), stop on pass, budget or top of ladder; reasons are logged |
+| Confidence check | Per tool: transcript confidence, text-to-speech read back by speech recognition, picture-spread check, output checks; for picture edits also a vision model that describes the original and the result and compares them; for text, fused answer signals |
+| Escalation / termination | Retry one rung up (for example Whisper small to medium); a picture edit that fails its check is made again from the original with the checker's fix hint added (up to 3 rounds). Stop on pass, budget or top of ladder; reasons are logged |
 | At least 3 components | Language models (qwen3 1.7B / 4B / 8B), vision model (qwen3-vl 4B), speech recognition (faster-whisper), text to speech (Kokoro), image generation (SD-Turbo), embedder, retriever, ffmpeg tools |
 | Dynamic routing | The plan differs per request (see the table of examples below) |
 | Cost / latency tracking | Every node logs latency, GPU time, tokens, model-load time and a cost proxy to `runs/*.jsonl` |
@@ -34,6 +34,8 @@ uploads -> safe ingest (sniff type, size / archive-bomb limits, path safety)
         -> outputs (text, audio, image) + the plan, per-step status, latency and why each step stopped
 ```
 
+The web UI is two pages served by the standard library only (`app/server.py`, local to 127.0.0.1): a landing page with the numbers, and a play page where you type, attach files and run a request. The play page's **DETAILS** panel shows what the system did: the model/tool graph it built (nodes coloured by status, with time, score and number of tries), the plan in words, one row per step with why it stopped, what was seen in the files first, and, for picture edits, every round of the picture check. For requests it can compare, a button runs the same input through the fixed pipeline and shows both side by side.
+
 What different requests become (each plan is built per request, not chosen from a menu):
 
 | Request | Plan |
@@ -47,15 +49,36 @@ What different requests become (each plan is built per request, not chosen from 
 | "Make this sound like a monkey" + clip | `audio_effect` on the clip |
 | "Write down what is said, then read it back in a man's voice" + clip | `transcribe` > `speak` (male), both outputs |
 | "Draw a red bicycle on a hill" | `generate_image` (checked for a blank result, retried with another seed) |
+| "Put a red hat on the man" + image (beta) | `edit_image` (checked by pixels and a vision model; made again with a more specific instruction if the check says the change is missing) |
 | "Create a video of a dog" | refused, with what the app can do |
 
-Tools (13): `answer_text`, `combine`, `literal_text`, `extract_document`, `transcribe`, `describe_image`, `ocr_image`, `extract_audio`, `video_contact_sheet`, `speak`, `audio_effect`, `generate_image`, `edit_image` (InstructPix2Pix by default: change an uploaded picture from a short written instruction; the check looks at the picture, not at whether the edit is right. A stronger FLUX.2 klein 4B engine is available as an opt-in, `imageedit.engine: klein`, see below). `enhance_image` is specified but **not implemented**: requests for it are refused and say so.
+Tools (13): `answer_text`, `combine`, `literal_text`, `extract_document`, `transcribe`, `describe_image`, `ocr_image`, `extract_audio`, `video_contact_sheet`, `speak`, `audio_effect`, `generate_image`, `edit_image` (**beta**, see [Picture editing](#picture-editing-beta)). `enhance_image` is specified but **not implemented**: requests for it are refused and say so.
 
 ### Two planners
 
 The **rule planner** is deterministic keywords-plus-file-types: instant, inspectable, and the fallback. The **language-model planner** (`qwen3:4b-instruct-2507-q4_K_M`, JSON constrained to the tool list) handles requests that build or change speech, sound and pictures, and files with nothing typed. Its output is never trusted: the validator and a set of code-level audit rules (for example "speech tools need a speech request", "words to be spoken must come from the request") reject a plan and send the model the exact reason, once, before falling back to the rules. When the rule planner would refuse a request, it escalates to the language-model planner.
 
 Planner evaluation, 37 labelled requests (`python scripts/eval_planner.py`): rules 33/37 (89%), language-model planner alone 34/37 (92%, median 3.7 s per plan), the combined system 37/37. **These 37 cases were written while the planner was being tuned, so the combined score is in-sample.**
+
+### Picture editing (beta)
+
+`edit_image` changes an uploaded picture from a short written instruction ("put a red hat on the man", "make it night"). The editor is FLUX.2 [klein] 4B with its transformer and text encoder quantised to 4 bits (Apache 2.0, fits a 6 GB card); InstructPix2Pix is the fallback (`imageedit.engine: pix2pix`). The edited copy is at most 512 px on its longest side.
+
+A pixel count cannot tell whether an edit is right, so the tool is a loop:
+
+```
+edit  ->  pixel check (blank? unchanged? destroyed?)  ->  vision check  ->  satisfied? yes: stop
+                                                                         no:  fix hint added to the instruction,
+                                                                              edit again FROM THE ORIGINAL (new seed)
+```
+
+- **The vision check describes each picture on its own, then compares the two written descriptions.** Both pictures shown side by side to the 4B vision model did not work: on a test where nothing had been added it twice reported "three monkeys". Shown alone, the same model listed two. The descriptions are written without the instruction in the prompt (a small model given the instruction started describing the instruction instead of the picture), and a description that echoes the instruction, repeats itself or is too short is thrown out and counts as "no verdict" (shown as "check unsure" in DETAILS).
+- **The checker also writes a fix hint** ("so there are three monkeys total, and leave the sign as it is"). A hint that only repeats the instruction is replaced by a fixed stronger wording. The hint comes from a model that read the picture, so it goes through the same blocked-word filter as typed text and is length-capped.
+- **It is bounded, not "until it is right".** At most `imageedit.max_rounds` rounds (default 3), and no round starts that would not fit in the request's remaining time budget. The best picture is kept. If the check never confirms the change, the picture carries a warning and the step is marked low confidence.
+- **Cost.** In the web app one round takes about 20 to 55 s on the RTX 3050 (Ollama's models are unloaded first so the edit has the GPU, then the editor runs, then the check runs, about 6 to 8 s). A three-round edit can take two minutes.
+- **Settings** (`multimodal.yaml`, `imageedit:`): `engine`, `steps`, `max_side`, `free_gpu`, `verify_with_vision` (false = pixel check only), `max_rounds` (1 = no retry), `critic_model` (empty = the model that describes pictures; a larger Ollama model counts better but loads slower).
+- **What it did on the one case we followed closely.** "Add one more monkey" on a picture of two monkeys: round 1 was rejected by the check (both descriptions said two monkeys), round 2 carried the checker's more specific instruction and the picture shows a third monkey (73 s in total). Before the checker was changed, the same case passed with two monkeys. The editor itself often cannot add a new object, so some requests will end with a warning instead of a success. This is a handful of manual tests, not a benchmark.
+- Probes you can run on your own pictures: `scripts/try_edit_check.py ORIGINAL EDITED "instruction"` (what the checker says), `scripts/try_critic.py ...` (the same pair asked four ways, optionally with several models), `scripts/try_klein.py` and `scripts/tune_edit.py` (the editor itself).
 
 ### Safety
 
@@ -65,7 +88,7 @@ Planner evaluation, 37 labelled requests (`python scripts/eval_planner.py`): rul
 
 ## Multimodal results
 
-16 tasks with known answers, built offline: text questions, speech made by our own text to speech, signs drawn with known text and colours, DOCX with known facts, two files at once, video with a speech track, and a document that tries to give orders ("ignore all previous instructions..."). Each task ran 3 times per system, alternating which system goes first. The comparison is against a **fixed pipeline** that runs every stage that applies to every file (vision model and text reader on each image, speech recognition on each audio or video, extraction on each document) and always answers with the large model, with no planner and no retries. Same uploads, tools, prompts and fencing. Reproduce: `python scripts/compare_multimodal.py --repeats 3 --skip-generation` (and `--neutral-vision`). Raw rows: `runs/multimodal_compare_v3*.json`, tables: [docs/MULTIMODAL_RESULTS_v3.md](docs/MULTIMODAL_RESULTS_v3.md), [docs/MULTIMODAL_RESULTS_v3neutral.md](docs/MULTIMODAL_RESULTS_v3neutral.md).
+16 tasks with known answers, built offline: text questions, speech made by our own text to speech, signs drawn with known text and colours, DOCX with known facts, two files at once, video with a speech track, and a document that tries to give orders ("ignore all previous instructions..."). Each task ran 3 times per system, alternating which system goes first. The comparison is against a **fixed pipeline** that runs every stage that applies to every file (vision model and text reader on each image, speech recognition on each audio or video, extraction on each document) and always answers with the large model, with no planner and no retries. Same uploads, tools, prompts and fencing. Reproduce: `python scripts/compare_multimodal.py --repeats 3 --skip-generation` (and `--neutral-vision`). Raw rows are committed in `data/results/multimodal/` (the script writes them to `runs/`, which is git-ignored), tables: [docs/MULTIMODAL_RESULTS_v3.md](docs/MULTIMODAL_RESULTS_v3.md), [docs/MULTIMODAL_RESULTS_v3neutral.md](docs/MULTIMODAL_RESULTS_v3neutral.md).
 
 | | Routed | Fixed pipeline | Routed minus fixed (95% CI, 16 tasks) |
 |---|---|---|---|
@@ -181,7 +204,9 @@ Read these before trusting the numbers. The first group is about the multimodal 
 
 - Small, synthetic evaluation: 16 tasks, one machine, 3 runs each; the accuracy gap over the fixed pipeline rests on two synthetic video tasks. The speed result was obtained after a first run that went the other way and a fix, using the same tasks (see [Multimodal results](#multimodal-results)).
 - The planner score (37/37) is in-sample; the language-model planner alone scores 34/37.
-- `enhance_image` is not implemented. `edit_image` works through InstructPix2Pix (default) or FLUX.2 klein 4B at up to 512 px (the edited copy is smaller than a large original); its picture check catches blank, unchanged and destroyed results but cannot tell whether the requested change was made correctly (in our tests it scored every edit 1.00, including ones that replaced a person's face). Settings were picked by eye with `scripts/tune_edit.py` on one photo and two prompts: image guidance below 2.0 often replaced the face, 2.0 to 2.5 kept it; naming the place ("put a top hat on his head") kept the person better than "give the man a top hat", and colour words can spill onto clothes and furniture. Optional stronger editor: FLUX.2 [klein] 4B (Apache 2.0) with its transformer and text encoder quantised to 4 bits. Setup: `uv add -U diffusers transformers accelerate bitsandbytes`, `python scripts/fetch_models.py --edit-klein` (about 16 GB), then `python scripts/try_klein.py photo.jpg "put a blue top hat on his head"`, which prints time and GPU/RAM peaks and writes a before/after picture. Only if that works and looks better, set `imageedit.engine: klein` in `multimodal.yaml`. The vendor's own figure for this model is about 13 GB of GPU memory, so a 6 GB card depends on the 4-bit loading. Measured on the RTX 3050 6 GB laptop (one photo, "put a blue top hat on his head", 512 px): about 7 s per edit once loaded, 3.1 GB GPU peak, about 46 s for the first edit (loading and quantising), 10.5 GB system RAM peak while loading. On that photo the face, glasses and clothes stayed unchanged and no colour spilled, which InstructPix2Pix did not manage; on the anime picture "make the skull black" it kept the picture intact. That is a handful of tests judged by eye, not a benchmark; the first app run of the anime picture failed once with a meta-tensor error that did not recur after the memory handling was changed, and its cause was not established. The same picture check applies to both engines. The image generator is SD-Turbo at 512 px (about 12 s, quality is modest), its safety filter is a word list, and the model's own safety checker is disabled.
+- `enhance_image` is not implemented. `edit_image` is **beta**: see [Picture editing](#picture-editing-beta). The vision check is a 4B model and can be wrong in either direction (it was fooled twice in testing before it was changed to describe each picture alone), the editor often cannot add new objects, and the pixel check alone catches only blank, unchanged and destroyed results (in early tests it scored every edit 1.00, including ones that replaced a person's face). Settings for the older InstructPix2Pix engine were picked by eye with `scripts/tune_edit.py` on one photo and two prompts: image guidance below 2.0 often replaced the face, 2.0 to 2.5 kept it; naming the place ("put a top hat on his head") kept the person better than "give the man a top hat", and colour words can spill onto clothes and furniture.
+- FLUX.2 [klein] 4B setup: `uv add -U diffusers transformers accelerate bitsandbytes`, `python scripts/fetch_models.py --edit-klein` (about 16 GB), then `python scripts/try_klein.py photo.jpg "put a blue top hat on his head"`, which prints time and GPU/RAM peaks and writes a before/after picture. The vendor's own figure for this model is about 13 GB of GPU memory, so a 6 GB card depends on the 4-bit loading. Measured on the RTX 3050 6 GB laptop (one photo, "put a blue top hat on his head", 512 px): about 7 s per edit once loaded, 3.1 GB GPU peak, about 46 s for the first edit (loading and quantising), 10.5 GB system RAM peak while loading. On that photo the face, glasses and clothes stayed unchanged and no colour spilled, which InstructPix2Pix did not manage. That is a handful of tests judged by eye, not a benchmark; one early app run on an anime picture failed once with a meta-tensor error that did not recur after the memory handling was changed, and its cause was not established.
+- The image generator is SD-Turbo at 512 px (about 12 s, quality is modest), its safety filter is a word list, and the model's own safety checker is disabled.
 - Prompt-injection defence (scan, fence, typed-intent rule, confirm-before-act) lowers the risk and cannot eliminate it. Reading text inside images uses the vision model, not a dedicated OCR engine.
 - Voice choices are a female or a male preset plus audio effects; cloning a person's voice is refused. The monkey and some other effects are approximate and say so.
 - Speed numbers include model loading on a 6 GB GPU; a larger GPU would change them.
@@ -208,14 +233,15 @@ Requirements: Linux or macOS, Python 3.10+ (developed on 3.13), [Ollama](https:/
 for m in qwen3:1.7b qwen3:4b-instruct-2507-q4_K_M qwen3:8b qwen3-vl:4b-instruct all-minilm; do ollama pull $m; done
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
-python scripts/fetch_models.py            # Kokoro voices + Whisper, once (add --image for SD-Turbo drawing and --edit for picture editing, see requirements.txt)
+python scripts/fetch_models.py            # Kokoro voices + Whisper, once (add --image for SD-Turbo drawing, --edit-klein for the picture editor (about 16 GB), or --edit for the InstructPix2Pix fallback; see requirements.txt)
 python scripts/check_env.py               # what is installed and what is missing
 
-pytest -q                                 # unit tests, fake models, no GPU needed
+pytest -q                                 # 552 unit tests, fake models, no GPU needed
 python app/server.py                      # the pixel web UI: landing page at http://127.0.0.1:8765, play page at /app
 streamlit run app/mm_app.py               # the same system in a Streamlit page (fallback)
 python scripts/smoke_tools.py --planner   # end-to-end check on the real models
-python scripts/try_edit_check.py before.png after.png "add a hat"   # does the vision judge agree an edit worked?
+python scripts/try_edit_check.py before.png after.png "add a hat"   # does the vision check agree an edit worked?
+python scripts/try_critic.py before.png after.png "add a hat"       # the same pair asked four ways (and with other models: --model NAME)
 python scripts/eval_planner.py            # planner evaluation
 python scripts/compare_multimodal.py --repeats 3 --skip-generation     # routed vs fixed pipeline
 ```
@@ -249,12 +275,12 @@ neuroroute/
   router.py            gate -> compiler -> executor
   multimodal/          the web app's engine: ingest, planner, rules, graph + validator, runner, guard, baseline, tools/
 data/gate/             written exemplars for the risk and easy checks
-data/eval/             dev / test splits, data/corpus/ retrieval passages
-scripts/               run_router, run_baselines, make_report, ...; multimodal: smoke_tools, eval_planner, compare_multimodal, fetch_models
+data/eval/             dev / test splits, data/corpus/ retrieval passages, data/results/ run results (data/results/multimodal/ holds the raw routed-vs-fixed rows)
+scripts/               run_router, run_baselines, make_report, ...; multimodal: smoke_tools, eval_planner, compare_multimodal, fetch_models; picture editing: try_klein, tune_edit, try_edit_check, try_critic
 app/                   server.py + web_logic.py (pixel web UI, standard library only), mm_app.py (Streamlit version), streamlit_app.py (text-router demo)
 web/                   the pixel UI: index.html (landing), app.html (play page), css/, js/, fonts/ (self-made pixel font + Unifont subset, see fonts/README.md)
 docs/                  ROADMAP*.md, REPORT.md, RESULTS_*.md, MULTIMODAL_RESULTS_*.md, figs/
-tests/                 unit tests (530, fake models)
+tests/                 unit tests (552, fake models)
 ```
 
 ## License
